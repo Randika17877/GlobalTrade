@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.globaltrade.scm</groupId>
+        <artifactId>globaltrade-scm</artifactId>
+        <version>1.0.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>globaltrade-scm-ear</artifactId>
+    <packaging>ear</packaging>
+    <name>GlobalTrade SCM :: EAR</name>
+    <description>
+        Enterprise Archive packaging both the EJB and Web modules for
+        deployment to Payara/GlassFish as a single modular unit, per the
+        assignment's "split directory structure" and "professional
+        deployment architecture" requirements.
+    </description>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.globaltrade.scm</groupId>
+            <artifactId>globaltrade-scm-ejb</artifactId>
+            <type>ejb</type>
+        </dependency>
+        <dependency>
+            <groupId>com.globaltrade.scm</groupId>
+            <artifactId>globaltrade-scm-web</artifactId>
+            <type>war</type>
+        </dependency>
+        <!-- Bundled once at the EAR /lib level rather than duplicated inside
+             each module, since both the EJB and Web tiers reference these DTOs. -->
+        <dependency>
+            <groupId>com.globaltrade.scm</groupId>
+            <artifactId>globaltrade-scm-common</artifactId>
+        </dependency>
+        <!-- MySQL driver bundled in the EAR's shared /lib so both the EJB
+             persistence unit and any direct JDBC diagnostics in the web
+             tier resolve the same driver version. -->
+        <dependency>
+            <groupId>com.mysql</groupId>
+            <artifactId>mysql-connector-j</artifactId>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <finalName>globaltrade-scm</finalName>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-ear-plugin</artifactId>
+                <configuration>
+                    <modules>
+                        <ejbModule>
+                            <groupId>com.globaltrade.scm</groupId>
+                            <artifactId>globaltrade-scm-ejb</artifactId>
+                            <bundleFileName>globaltrade-scm-ejb.jar</bundleFileName>
+                        </ejbModule>
+                        <webModule>
+                            <groupId>com.globaltrade.scm</groupId>
+                            <artifactId>globaltrade-scm-web</artifactId>
+                            <bundleFileName>globaltrade-scm-web.war</bundleFileName>
+                            <contextRoot>/globaltrade-scm</contextRoot>
+                        </webModule>
+                        <jarModule>
+                            <groupId>com.globaltrade.scm</groupId>
+                            <artifactId>globaltrade-scm-common</artifactId>
+                            <bundleFileName>globaltrade-scm-common.jar</bundleFileName>
+                            <includeInApplicationXml>false</includeInApplicationXml>
+                        </jarModule>
+                    </modules>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

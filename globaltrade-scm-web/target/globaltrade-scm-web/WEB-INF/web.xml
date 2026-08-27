@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee
+         https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+         version="6.0">
+
+    <display-name>GlobalTrade SCM Logistics API</display-name>
+
+    <!-- All roles used by @RolesAllowed on the JAX-RS resources and the EJB
+         security manager must be declared here so the container can map
+         them against the configured realm (JAAS custom login module). -->
+    <security-role>
+        <role-name>LOGISTICS_COORDINATOR</role-name>
+    </security-role>
+    <security-role>
+        <role-name>CUSTOMS_AGENT</role-name>
+    </security-role>
+    <security-role>
+        <role-name>WAREHOUSE_MANAGER</role-name>
+    </security-role>
+    <security-role>
+        <role-name>VENDOR_REPRESENTATIVE</role-name>
+    </security-role>
+    <security-role>
+        <role-name>SYSTEM_ADMIN</role-name>
+    </security-role>
+
+    <!-- Every request under /api/* must be authenticated; per-method
+         @RolesAllowed on the JAX-RS resources then narrows this further. -->
+    <security-constraint>
+        <display-name>Logistics API - authenticated access</display-name>
+        <web-resource-collection>
+            <web-resource-name>Logistics API</web-resource-name>
+            <url-pattern>/api/*</url-pattern>
+        </web-resource-collection>
+        <auth-constraint>
+            <role-name>LOGISTICS_COORDINATOR</role-name>
+            <role-name>CUSTOMS_AGENT</role-name>
+            <role-name>WAREHOUSE_MANAGER</role-name>
+            <role-name>VENDOR_REPRESENTATIVE</role-name>
+            <role-name>SYSTEM_ADMIN</role-name>
+        </auth-constraint>
+        <!-- CONFIDENTIAL forces HTTPS/SSL for every call, protecting vendor
+             data and trade documents in transit per the assignment's
+             international-trade data-protection requirement. -->
+        <user-data-constraint>
+            <transport-guarantee>CONFIDENTIAL</transport-guarantee>
+        </user-data-constraint>
+    </security-constraint>
+
+    <login-config>
+        <auth-method>BASIC</auth-method>
+        <realm-name>globaltrade-scm-realm</realm-name>
+    </login-config>
+
+    <session-config>
+        <session-timeout>15</session-timeout>
+        <cookie-config>
+            <http-only>true</http-only>
+            <secure>true</secure>
+        </cookie-config>
+    </session-config>
+
+</web-app>

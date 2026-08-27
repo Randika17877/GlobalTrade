@@ -1,0 +1,7 @@
+com\globaltrade\scm\web\api\LogisticsApiApplication.class
+com\globaltrade\scm\web\api\ShipmentResource$StatusUpdateRequest.class
+com\globaltrade\scm\web\api\ShipmentResource.class
+com\globaltrade\scm\web\api\MetricsResource.class
+com\globaltrade\scm\web\api\ShipmentResource$DispatchRequest.class
+com\globaltrade\scm\web\api\ShipmentResource$ShipmentCreateRequest.class
+com\globaltrade\scm\web\api\VendorResource.class

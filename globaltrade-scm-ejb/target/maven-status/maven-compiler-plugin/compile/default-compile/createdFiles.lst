@@ -1,0 +1,14 @@
+com\globaltrade\scm\ejb\entity\Vendor.class
+com\globaltrade\scm\ejb\interceptor\VendorValidationInterceptor.class
+com\globaltrade\scm\ejb\security\LogisticsSecurityManagerBean.class
+com\globaltrade\scm\ejb\service\TransactionalOrderProcessorBean.class
+com\globaltrade\scm\ejb\timer\InventoryReplenishTimerBean.class
+com\globaltrade\scm\ejb\security\LogisticsSecurityManagerLocal.class
+com\globaltrade\scm\ejb\service\ShipmentServiceBean.class
+com\globaltrade\scm\ejb\entity\CustomsRecord.class
+com\globaltrade\scm\ejb\interceptor\LogisticsAuditInterceptor.class
+com\globaltrade\scm\ejb\service\OrderProcessorLocal.class
+com\globaltrade\scm\ejb\service\ShipmentServiceRemote.class
+com\globaltrade\scm\ejb\timer\ShipmentTrackingTimerBean.class
+com\globaltrade\scm\ejb\entity\Shipment.class
+com\globaltrade\scm\ejb\service\ShipmentServiceLocal.class

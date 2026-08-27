@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ejb-jar xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee
+         https://jakarta.ee/xml/ns/jakartaee/ejb-jar_4_0.xsd"
+         version="4.0">
+
+    <description>
+        GlobalTrade SCM :: EJB module deployment descriptor. Annotations
+        (@Interceptors, @TransactionAttribute, @RolesAllowed) already
+        declare most of the module's cross-cutting behaviour in code;
+        this descriptor is used specifically for concerns that are either
+        clearer expressed declaratively across the whole module
+        (security-role catalogue, interceptor firing order) or that a
+        reviewer would expect to find in a deployment descriptor as part
+        of a "professional deployment architecture" per the assignment
+        brief, independent of the annotated source.
+    </description>
+    <enterprise-beans>
+        <session>
+            <ejb-name>ShipmentServiceBean</ejb-name>
+            <ejb-class>com.globaltrade.scm.ejb.service.ShipmentServiceBean</ejb-class>
+            <session-type>Stateless</session-type>
+        </session>
+        <session>
+            <ejb-name>TransactionalOrderProcessorBean</ejb-name>
+            <ejb-class>com.globaltrade.scm.ejb.service.TransactionalOrderProcessorBean</ejb-class>
+            <session-type>Stateless</session-type>
+        </session>
+        <session>
+            <ejb-name>LogisticsSecurityManagerBean</ejb-name>
+            <ejb-class>com.globaltrade.scm.ejb.security.LogisticsSecurityManagerBean</ejb-class>
+            <session-type>Stateless</session-type>
+        </session>
+    </enterprise-beans>
+
+    <interceptors>
+        <interceptor>
+            <interceptor-class>com.globaltrade.scm.ejb.interceptor.LogisticsAuditInterceptor</interceptor-class>
+        </interceptor>
+        <interceptor>
+            <interceptor-class>com.globaltrade.scm.ejb.interceptor.VendorValidationInterceptor</interceptor-class>
+        </interceptor>
+    </interceptors>
+
+    <assembly-descriptor>
+
+        <security-role>
+            <role-name>LOGISTICS_COORDINATOR</role-name>
+        </security-role>
+        <security-role>
+            <role-name>CUSTOMS_AGENT</role-name>
+        </security-role>
+        <security-role>
+            <role-name>WAREHOUSE_MANAGER</role-name>
+        </security-role>
+        <security-role>
+            <role-name>VENDOR_REPRESENTATIVE</role-name>
+        </security-role>
+        <security-role>
+            <role-name>SYSTEM_ADMIN</role-name>
+        </security-role>
+
+        <!-- Declarative role-based method permissions, complementing the
+             @RolesAllowed annotations already present on the security bean. -->
+        <method-permission>
+            <role-name>LOGISTICS_COORDINATOR</role-name>
+            <role-name>WAREHOUSE_MANAGER</role-name>
+            <role-name>SYSTEM_ADMIN</role-name>
+            <method>
+                <ejb-name>ShipmentServiceBean</ejb-name>
+                <method-name>createShipment</method-name>
+            </method>
+            <method>
+                <ejb-name>ShipmentServiceBean</ejb-name>
+                <method-name>dispatchShipment</method-name>
+            </method>
+        </method-permission>
+
+        <method-permission>
+            <unchecked/>
+            <method>
+                <ejb-name>ShipmentServiceBean</ejb-name>
+                <method-name>findByTrackingNumber</method-name>
+            </method>
+            <method>
+                <ejb-name>ShipmentServiceBean</ejb-name>
+                <method-name>findByStatus</method-name>
+            </method>
+        </method-permission>
+
+        <method-permission>
+            <role-name>CUSTOMS_AGENT</role-name>
+            <role-name>SYSTEM_ADMIN</role-name>
+            <method>
+                <ejb-name>ShipmentServiceBean</ejb-name>
+                <method-name>updateStatus</method-name>
+            </method>
+        </method-permission>
+
+        <!-- Declarative interceptor ordering: the audit interceptor must be
+             OUTERMOST so its timing measurement includes the cost of vendor
+             validation plus the business method itself (see
+             LogisticsAuditInterceptor's Javadoc for the rationale). -->
+        <interceptor-binding>
+            <ejb-name>ShipmentServiceBean</ejb-name>
+            <interceptor-order>
+                <interceptor-class>com.globaltrade.scm.ejb.interceptor.LogisticsAuditInterceptor</interceptor-class>
+                <interceptor-class>com.globaltrade.scm.ejb.interceptor.VendorValidationInterceptor</interceptor-class>
+            </interceptor-order>
+        </interceptor-binding>
+
+        <interceptor-binding>
+            <ejb-name>TransactionalOrderProcessorBean</ejb-name>
+            <interceptor-order>
+                <interceptor-class>com.globaltrade.scm.ejb.interceptor.LogisticsAuditInterceptor</interceptor-class>
+            </interceptor-order>
+        </interceptor-binding>
+
+    </assembly-descriptor>
+</ejb-jar>

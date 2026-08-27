@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.globaltrade.scm</groupId>
+    <artifactId>globaltrade-scm</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
+
+    <name>GlobalTrade SCM :: Parent</name>
+    <description>
+        Global Supply Chain Management System Modernization Project.
+        Jakarta EE 10 multi-module enterprise application demonstrating EJB Timer
+        Services, Interceptors, Transaction Management, Security and Exception
+        Handling for GlobalTrade Logistics Corporation.
+    </description>
+
+    <modules>
+        <module>globaltrade-scm-common</module>
+        <module>globaltrade-scm-ejb</module>
+        <module>globaltrade-scm-web</module>
+        <module>globaltrade-scm-ear</module>
+    </modules>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+
+        <jakarta.ee.version>10.0.0</jakarta.ee.version>
+        <junit.version>5.10.2</junit.version>
+        <arquillian.version>1.9.1.Final</arquillian.version>
+        <mysql.connector.version>8.3.0</mysql.connector.version>
+
+        <!-- Version each module publishes into the EAR -->
+        <finalName.ejb>globaltrade-scm-ejb</finalName.ejb>
+        <finalName.web>globaltrade-scm-web</finalName.web>
+    </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <!-- Inter-module dependencies -->
+            <dependency>
+                <groupId>com.globaltrade.scm</groupId>
+                <artifactId>globaltrade-scm-common</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.globaltrade.scm</groupId>
+                <artifactId>globaltrade-scm-ejb</artifactId>
+                <version>${project.version}</version>
+                <type>ejb</type>
+            </dependency>
+            <dependency>
+                <groupId>com.globaltrade.scm</groupId>
+                <artifactId>globaltrade-scm-ejb</artifactId>
+                <version>${project.version}</version>
+                <type>ejb-client</type>
+            </dependency>
+            <dependency>
+                <groupId>com.globaltrade.scm</groupId>
+                <artifactId>globaltrade-scm-web</artifactId>
+                <version>${project.version}</version>
+                <type>war</type>
+            </dependency>
+            <dependency>
+                <groupId>org.jboss.shrinkwrap</groupId>
+                <artifactId>shrinkwrap-api</artifactId>
+                <version>1.2.6</version>
+                <scope>test</scope>
+            </dependency>
+
+            <!-- Jakarta EE 10 Full Platform API (provided by Payara/GlassFish at runtime) -->
+            <dependency>
+                <groupId>jakarta.platform</groupId>
+                <artifactId>jakarta.jakartaee-api</artifactId>
+                <version>${jakarta.ee.version}</version>
+                <scope>provided</scope>
+            </dependency>
+
+            <!-- Testing -->
+            <dependency>
+                <groupId>org.junit.jupiter</groupId>
+                <artifactId>junit-jupiter</artifactId>
+                <version>${junit.version}</version>
+                <scope>test</scope>
+            </dependency>
+            <dependency>
+                <groupId>org.jboss.arquillian</groupId>
+                <artifactId>arquillian-bom</artifactId>
+                <version>${arquillian.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
+            <!-- MySQL driver (runtime, registered as a JDBC pool on the app server) -->
+            <dependency>
+                <groupId>com.mysql</groupId>
+                <artifactId>mysql-connector-j</artifactId>
+                <version>${mysql.connector.version}</version>
+                <scope>provided</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-compiler-plugin</artifactId>
+                    <version>3.13.0</version>
+                    <configuration>
+                        <release>17</release>
+                    </configuration>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-ejb-plugin</artifactId>
+                    <version>3.2.1</version>
+                    <configuration>
+                        <ejbVersion>4.0</ejbVersion>
+                        <generateClient>true</generateClient>
+                    </configuration>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-war-plugin</artifactId>
+                    <version>3.4.0</version>
+                    <configuration>
+                        <failOnMissingWebXml>true</failOnMissingWebXml>
+                    </configuration>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-ear-plugin</artifactId>
+                    <version>3.3.0</version>
+                    <configuration>
+                        <version>9</version>
+                        <defaultLibBundleDir>lib</defaultLibBundleDir>
+                        <generateApplicationXml>false</generateApplicationXml>
+                    </configuration>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
+</project>

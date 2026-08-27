@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.globaltrade.scm</groupId>
+        <artifactId>globaltrade-scm</artifactId>
+        <version>1.0.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>globaltrade-scm-web</artifactId>
+    <packaging>war</packaging>
+    <name>GlobalTrade SCM :: Web</name>
+    <description>JAX-RS Logistics API exposed to internal portals, carrier systems, and vendor portals.</description>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.globaltrade.scm</groupId>
+            <artifactId>globaltrade-scm-common</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.globaltrade.scm</groupId>
+            <artifactId>globaltrade-scm-ejb</artifactId>
+            <type>ejb</type>
+            <!-- provided: at runtime both modules are packaged side by side in the
+                 same EAR and the EJB module's local interfaces are on the shared
+                 classpath, so the JAR itself must not be duplicated into the WAR. -->
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>jakarta.platform</groupId>
+            <artifactId>jakarta.jakartaee-api</artifactId>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <finalName>${finalName.web}</finalName>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-war-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+</project>
