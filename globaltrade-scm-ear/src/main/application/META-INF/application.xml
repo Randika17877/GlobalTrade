@@ -5,17 +5,10 @@
              https://jakarta.ee/xml/ns/jakartaee/application_10.xsd"
              version="10">
 
-    <application-name>GlobalTrade Supply Chain Management System</application-name>
+    <application-name>globaltrade-scm-ear</application-name>
     <description>
         Modernised, modular Jakarta EE deployment for GlobalTrade Logistics
-        Corporation, replacing the legacy monolithic supply chain
-        platform. Packaged as a split-directory, multi-module EAR so the
-        EJB business-logic tier and the Web/API tier can be updated,
-        tested and (where the target application server supports hot
-        redeployment of individual sub-modules) deployed independently,
-        per the business requirement for a modular deployment
-        architecture supporting independent updates of different supply
-        chain service modules.
+        Corporation, replacing the legacy monolithic supply chain platform.
     </description>
 
     <module>

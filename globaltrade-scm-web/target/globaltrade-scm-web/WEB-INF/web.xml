@@ -5,11 +5,27 @@
          https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
          version="6.0">
 
-    <display-name>GlobalTrade SCM Logistics API</display-name>
+    <display-name>GlobalTrade SCM Logistics Web Portal &amp; API</display-name>
 
-    <!-- All roles used by @RolesAllowed on the JAX-RS resources and the EJB
-         security manager must be declared here so the container can map
-         them against the configured realm (JAAS custom login module). -->
+    <welcome-file-list>
+        <welcome-file>index.jsp</welcome-file>
+    </welcome-file-list>
+
+    <!-- Error Page Mappings -->
+    <error-page>
+        <error-code>404</error-code>
+        <location>/error.jsp</location>
+    </error-page>
+    <error-page>
+        <error-code>403</error-code>
+        <location>/error.jsp</location>
+    </error-page>
+    <error-page>
+        <error-code>500</error-code>
+        <location>/error.jsp</location>
+    </error-page>
+
+    <!-- Security Roles -->
     <security-role>
         <role-name>LOGISTICS_COORDINATOR</role-name>
     </security-role>
@@ -26,12 +42,11 @@
         <role-name>SYSTEM_ADMIN</role-name>
     </security-role>
 
-    <!-- Every request under /api/* must be authenticated; per-method
-         @RolesAllowed on the JAX-RS resources then narrows this further. -->
+    <!-- REST API Security Constraint -->
     <security-constraint>
-        <display-name>Logistics API - authenticated access</display-name>
+        <display-name>Logistics REST API Security Constraint</display-name>
         <web-resource-collection>
-            <web-resource-name>Logistics API</web-resource-name>
+            <web-resource-name>Logistics REST API</web-resource-name>
             <url-pattern>/api/*</url-pattern>
         </web-resource-collection>
         <auth-constraint>
@@ -41,9 +56,6 @@
             <role-name>VENDOR_REPRESENTATIVE</role-name>
             <role-name>SYSTEM_ADMIN</role-name>
         </auth-constraint>
-        <!-- CONFIDENTIAL forces HTTPS/SSL for every call, protecting vendor
-             data and trade documents in transit per the assignment's
-             international-trade data-protection requirement. -->
         <user-data-constraint>
             <transport-guarantee>CONFIDENTIAL</transport-guarantee>
         </user-data-constraint>
@@ -55,10 +67,10 @@
     </login-config>
 
     <session-config>
-        <session-timeout>15</session-timeout>
+        <session-timeout>30</session-timeout>
         <cookie-config>
             <http-only>true</http-only>
-            <secure>true</secure>
+            <secure>false</secure>
         </cookie-config>
     </session-config>
 

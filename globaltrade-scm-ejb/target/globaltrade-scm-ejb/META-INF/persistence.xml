@@ -18,18 +18,16 @@
         <properties>
             <!-- EclipseLink on Payara/GlassFish -->
             <property name="eclipselink.target-database" value="MySQL"/>
-            <property name="eclipselink.ddl-generation" value="create-or-extend-tables"/>
-            <property name="eclipselink.ddl-generation.output-mode" value="database"/>
+            <property name="eclipselink.ddl-generation" value="none"/>
             <property name="eclipselink.logging.level" value="INFO"/>
             <property name="eclipselink.logging.level.sql" value="FINE"/>
             <property name="eclipselink.logging.parameters" value="true"/>
 
-            <!-- Connection pool sizing tuned for the 99.9% uptime / high-availability requirement -->
+            <!-- Connection pool sizing tuned for high availability -->
             <property name="eclipselink.jdbc.batch-writing" value="JDBC"/>
             <property name="eclipselink.jdbc.cache-statements" value="true"/>
 
-            <!-- Optimistic locking (see @Version fields) protects concurrent updates
-                 from the timer services and REST clients without holding DB locks. -->
+            <!-- Optimistic locking reference mode -->
             <property name="eclipselink.persistence-context.reference-mode" value="WEAK"/>
         </properties>
     </persistence-unit>

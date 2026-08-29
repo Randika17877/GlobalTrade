@@ -40,4 +40,8 @@ public class SupplyChainRollbackException extends RuntimeException {
     public String getFailureCategory() {
         return failureCategory;
     }
+
+    public String getErrorCode() {
+        return failureCategory;
+    }
 }

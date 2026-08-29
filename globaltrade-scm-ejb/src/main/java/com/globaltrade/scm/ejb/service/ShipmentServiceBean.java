@@ -1,8 +1,10 @@
 package com.globaltrade.scm.ejb.service;
 
+import com.globaltrade.scm.common.dto.CustomsDTO;
 import com.globaltrade.scm.common.dto.ShipmentDTO;
 import com.globaltrade.scm.common.enums.ShipmentStatus;
 import com.globaltrade.scm.common.exception.LogisticsSystemException;
+import com.globaltrade.scm.ejb.entity.CustomsRecord;
 import com.globaltrade.scm.ejb.entity.Shipment;
 import com.globaltrade.scm.ejb.entity.Vendor;
 import com.globaltrade.scm.ejb.interceptor.LogisticsAuditInterceptor;
@@ -115,6 +117,39 @@ public class ShipmentServiceBean implements ShipmentServiceLocal, ShipmentServic
                 .collect(Collectors.toList());
     }
 
+    @Override
+    @TransactionAttribute(TransactionAttributeType.SUPPORTS)
+    public CustomsDTO findCustomsRecord(String declarationNumber) throws LogisticsSystemException {
+        try {
+            CustomsRecord record = em.createNamedQuery("CustomsRecord.findByDeclarationNumber", CustomsRecord.class)
+                    .setParameter("declarationNumber", declarationNumber)
+                    .getSingleResult();
+            return toCustomsDto(record);
+        } catch (NoResultException ex) {
+            throw new LogisticsSystemException("CUSTOMS_RECORD_NOT_FOUND",
+                    "No customs record found with declaration number '" + declarationNumber + "'.", ex);
+        }
+    }
+
+    @Override
+    @TransactionAttribute(TransactionAttributeType.REQUIRED)
+    public CustomsDTO clearCustomsRecord(String declarationNumber, String notes) throws LogisticsSystemException {
+        try {
+            CustomsRecord record = em.createNamedQuery("CustomsRecord.findByDeclarationNumber", CustomsRecord.class)
+                    .setParameter("declarationNumber", declarationNumber)
+                    .getSingleResult();
+            record.setCleared(true);
+            record.setClearanceDate(LocalDateTime.now());
+            if (notes != null && !notes.isBlank()) {
+                record.setNotes(notes);
+            }
+            return toCustomsDto(record);
+        } catch (NoResultException ex) {
+            throw new LogisticsSystemException("CUSTOMS_RECORD_NOT_FOUND",
+                    "No customs record found with declaration number '" + declarationNumber + "'.", ex);
+        }
+    }
+
     private Shipment requireShipment(String trackingNumber) throws LogisticsSystemException {
         try {
             return em.createNamedQuery("Shipment.findByTrackingNumber", Shipment.class)
@@ -137,6 +172,18 @@ public class ShipmentServiceBean implements ShipmentServiceLocal, ShipmentServic
                 s.getEstimatedDelivery(),
                 s.getLastUpdated(),
                 s.getCustomsRecord() != null && s.getCustomsRecord().isCleared()
+        );
+    }
+
+    private CustomsDTO toCustomsDto(CustomsRecord c) {
+        return new CustomsDTO(
+                c.getDeclarationNumber(),
+                c.getShipment() != null ? c.getShipment().getTrackingNumber() : null,
+                c.getTariffCode(),
+                c.isCleared(),
+                c.getClearanceDeadline(),
+                c.getClearanceDate(),
+                c.getNotes()
         );
     }
 }

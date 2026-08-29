@@ -5,35 +5,38 @@
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
-        <groupId>com.globaltrade.scm</groupId>
+        <groupId>lk.randika</groupId>
         <artifactId>globaltrade-scm</artifactId>
-        <version>1.0.0-SNAPSHOT</version>
+        <version>1.0</version>
     </parent>
 
     <artifactId>globaltrade-scm-ejb</artifactId>
     <packaging>ejb</packaging>
-    <name>GlobalTrade SCM :: EJB</name>
-    <description>
-        Core business logic: JPA entities, EJB Timer Services, Interceptors,
-        transactional services and programmatic security for the GlobalTrade
-        supply chain platform.
-    </description>
+    <name>globaltrade-scm-ejb</name>
+
+    <properties>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
 
     <dependencies>
         <dependency>
-            <groupId>com.globaltrade.scm</groupId>
+            <groupId>lk.randika</groupId>
             <artifactId>globaltrade-scm-common</artifactId>
         </dependency>
         <dependency>
             <groupId>jakarta.platform</groupId>
             <artifactId>jakarta.jakartaee-api</artifactId>
+            <version>10.0.0</version>
+            <scope>provided</scope>
         </dependency>
         <dependency>
             <groupId>com.mysql</groupId>
             <artifactId>mysql-connector-j</artifactId>
         </dependency>
 
-        <!-- Testing -->
+        <!-- Testing Dependencies -->
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
@@ -42,13 +45,11 @@
         <dependency>
             <groupId>org.mockito</groupId>
             <artifactId>mockito-core</artifactId>
-            <version>5.11.0</version>
             <scope>test</scope>
         </dependency>
         <dependency>
             <groupId>org.mockito</groupId>
             <artifactId>mockito-junit-jupiter</artifactId>
-            <version>5.11.0</version>
             <scope>test</scope>
         </dependency>
         <dependency>
@@ -70,7 +71,7 @@
     </dependencies>
 
     <build>
-        <finalName>${finalName.ejb}</finalName>
+        <finalName>${project.name}</finalName>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
@@ -78,4 +79,5 @@
             </plugin>
         </plugins>
     </build>
+
 </project>

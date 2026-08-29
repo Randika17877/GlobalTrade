@@ -34,4 +34,8 @@ public interface ShipmentServiceLocal {
     void updateStatus(String trackingNumber, ShipmentStatus newStatus) throws LogisticsSystemException;
 
     List<ShipmentDTO> findOverdueShipments();
+
+    com.globaltrade.scm.common.dto.CustomsDTO findCustomsRecord(String declarationNumber) throws LogisticsSystemException;
+
+    com.globaltrade.scm.common.dto.CustomsDTO clearCustomsRecord(String declarationNumber, String notes) throws LogisticsSystemException;
 }

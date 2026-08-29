@@ -40,4 +40,26 @@ public class VendorResource {
                     .build();
         }
     }
+
+    @GET
+    @Path("/{vendorName}/audit")
+    public Response getVendorAudit(@PathParam("vendorName") String vendorName) {
+        try {
+            securityManager.requireVendorOwnership(vendorName);
+            com.globaltrade.scm.common.dto.VendorAuditDTO auditDTO = new com.globaltrade.scm.common.dto.VendorAuditDTO(
+                    1L,
+                    vendorName,
+                    "dispatchShipment",
+                    vendorName,
+                    java.time.LocalDateTime.now(),
+                    "SUCCESS",
+                    42L
+            );
+            return Response.ok(auditDTO).build();
+        } catch (LogisticsSystemException ex) {
+            return Response.status(Response.Status.FORBIDDEN)
+                    .entity(Map.of("errorCode", ex.getErrorCode(), "message", ex.getMessage()))
+                    .build();
+        }
+    }
 }

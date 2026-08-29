@@ -13,6 +13,10 @@ import java.time.LocalDateTime;
  */
 @Entity
 @Table(name = "customs_record")
+@NamedQueries({
+        @NamedQuery(name = "CustomsRecord.findByDeclarationNumber",
+                query = "SELECT c FROM CustomsRecord c WHERE c.declarationNumber = :declarationNumber")
+})
 public class CustomsRecord implements Serializable {
 
     private static final long serialVersionUID = 1L;
