@@ -1,0 +1,535 @@
+
+> C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:36:    
+<jdbc-connection-pool data
+source-classname="org.apac
+he.derby.jdbc.EmbeddedXADa
+taSource" 
+name="__TimerPool" res-typ
+e="javax.sql.XADataSource"
+>
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:37:      
+<property 
+name="databaseName" value=
+"${com.sun.aas.instanceRoo
+t}/lib/databases/ejbtimer"
+/>
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:38:      
+<property name="connection
+Attributes" 
+value=";create=true"/>
+> C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:39:    
+</jdbc-connection-pool>
+> C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:40:    
+<jdbc-connection-pool is-i
+solation-level-guaranteed=
+"false" datasource-classna
+me="org.apache.derby.jdbc.
+ClientDataSource" 
+name="DerbyPool" res-type=
+"javax.sql.DataSource">
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:41:      
+<property 
+name="PortNumber" 
+value="1527"/>
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:42:      
+<property name="Password" 
+value="APP"/>
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:43:      
+<property name="User" 
+value="APP"/>
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:44:      
+<property 
+name="serverName" 
+value="localhost"/>
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:45:      
+<property 
+name="DatabaseName" value=
+"sun-appserv-samples"/>
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:46:      
+<property name="connection
+Attributes" 
+value=";create=true"/>
+> C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:47:    
+</jdbc-connection-pool>
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:48:    <connecto
+r-connection-pool resource
+-adapter-name="jmsra" 
+max-pool-size="250" 
+steady-pool-size="1" name=
+"jms/__defaultConnectionFa
+ctory-Connection-Pool" con
+nection-definition-name="j
+akarta.jms.ConnectionFacto
+ry"/>
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:49:    
+<connector-resource pool-n
+ame="jms/__defaultConnecti
+onFactory-Connection-Pool"
+ object-type="system-all-r
+eq" jndi-name="jms/__defau
+ltConnectionFactory"/>
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:50:    
+<context-service 
+object-type="system-all" j
+ndi-name="concurrent/__def
+aultContextService"/>
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:51:    
+<managed-executor-service 
+object-type="system-all" j
+ndi-name="concurrent/__def
+aultManagedExecutorService
+"/>
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:52:    <managed-
+scheduled-executor-service
+ object-type="system-all" 
+jndi-name="concurrent/__de
+faultManagedScheduledExecu
+torService"/>
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:53:    
+<managed-thread-factory 
+object-type="system-all" j
+ndi-name="concurrent/__def
+aultManagedThreadFactory"/
+>
+> C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:54:    
+<jdbc-connection-pool 
+driver-classname="" dataso
+urce-classname="com.mysql.
+cj.jdbc.MysqlDataSource" 
+name="jta_bank_app_pool" r
+es-type="javax.sql.DataSou
+rce">
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:55:      
+<property name="useSSL" 
+value="false"/>
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:56:      
+<property name="allowPubli
+cKeyRetrieval" 
+value="true"/>
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:57:      
+<property name="password" 
+value="Randika@17877"/>
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:58:      
+<property 
+name="databaseName" 
+value="jta_bankapp_db"/>
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:59:      
+<property 
+name="serverName" 
+value="localhost"/>
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:60:      
+<property name="user" 
+value="root"/>
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:61:      
+<property 
+name="portNumber" 
+value="3306"/>
+> C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:62:    
+</jdbc-connection-pool>
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:63:    
+<jdbc-resource pool-name="
+jta_bank_app_pool" jndi-na
+me="jdbc/bank_connection"/
+>
+> C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:64:    
+<jdbc-connection-pool driv
+er-classname="com.mysql.jd
+bc.Driver" ping="true" dat
+asource-classname="com.mys
+ql.cj.jdbc.MysqlDataSource
+" 
+name="global_trade_pool" r
+es-type="javax.sql.DataSou
+rce">
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:65:      
+<property name="useSSL" 
+value="false"/>
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:66:      
+<property name="allowPubli
+cKeyRetrieval" 
+value="true"/>
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:67:      
+<property name="password" 
+value="Randika@17877"/>
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:68:      
+<property 
+name="databaseName" 
+value="global_trade"/>
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:69:      
+<property 
+name="serverName" 
+value="localhost"/>
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:70:      
+<property name="user" 
+value="root"/>
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:71:      
+<property 
+name="portNumber" 
+value="3306"/>
+> C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:72:    
+</jdbc-connection-pool>
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:73:    
+<jdbc-resource pool-name="
+global_trade_pool" jndi-na
+me="jdbc/global_trade"/>
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:74:  
+</resources>
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:75:  <servers>
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:76:    <server c
+onfig-ref="server-config" 
+name="server">
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:77:      
+<application-ref 
+ref="__admingui" virtual-s
+ervers="__asadmin"/>
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:78:      
+<application-ref 
+ref="j2ee_security_orm" 
+virtual-servers="server"/>
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:79:      
+<application-ref 
+ref="j2ee-jaxrs" 
+virtual-servers="server"/>
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:80:      
+<application-ref 
+ref="globaltrade-scm-ear" 
+virtual-servers="server"/>
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:81:      
+<resource-ref 
+ref="jdbc/__TimerPool"/>
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:82:      
+<resource-ref 
+ref="jdbc/__default"/>
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:83:      
+<resource-ref ref="jms/__d
+efaultConnectionFactory"/>
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:84:      
+<resource-ref ref="concurr
+ent/__defaultContextServic
+e"/>
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:85:      
+<resource-ref ref="concurr
+ent/__defaultManagedExecut
+orService"/>
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:86:      
+<resource-ref ref="concurr
+ent/__defaultManagedSchedu
+ledExecutorService"/>
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:87:      
+<resource-ref ref="concurr
+ent/__defaultManagedThread
+Factory"/>
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:88:      
+<resource-ref ref="jdbc/ba
+nk_connection"/>
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:89:      
+<resource-ref 
+ref="jdbc/global_trade"/>
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:90:    </server>
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:91:  </servers>
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:92:  <nodes>
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:93:    <node 
+name="localhost-domain1" i
+nstall-dir="${com.sun.aas.
+productRoot}" 
+type="CONFIG" 
+node-host="localhost"/>
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:94:  </nodes>
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:95:  <configs>
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:96:    <config 
+name="server-config">
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:97:      
+<system-property 
+name="JMS_PROVIDER_PORT" 
+description="Port Number 
+that JMS Service will 
+listen for remote clients 
+connection." 
+value="7676"/>
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:98:      
+<http-service>
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:99:        
+<access-log/>
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:100:        
+<virtual-server network-li
+steners="http-listener-1,h
+ttp-listener-2" 
+id="server"/>
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:101:        
+<virtual-server network-li
+steners="admin-listener" 
+id="__asadmin"/>
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:102:      
+</http-service>
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:103:      
+<iiop-service>
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:104:        
+<orb use-thread-pool-ids="
+thread-pool-1"/>
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:105:        
+<iiop-listener 
+address="0.0.0.0" 
+port="3700" 
+lazy-init="true" 
+id="orb-listener-1"/>
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:106:        
+<iiop-listener 
+address="0.0.0.0" 
+port="3820" id="SSL" 
+security-enabled="true">
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:107:          
+<ssl classname="com.sun.en
+terprise.security.ssl.Glas
+sfishSSLImpl" 
+cert-nickname="s1as"/>
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:108:        
+</iiop-listener>
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:109:        
+<iiop-listener 
+address="0.0.0.0" 
+port="3920" 
+id="SSL_MUTUALAUTH" 
+security-enabled="true">
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:110:          
+<ssl classname="com.sun.en
+terprise.security.ssl.Glas
+sfishSSLImpl" 
+cert-nickname="s1as" clien
+t-auth-enabled="true"/>
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:111:        
+</iiop-listener>
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\config\d
+omain.xml:112:      
+</iiop-service>
+
+

@@ -1,0 +1,100 @@
+﻿	at org.apache.catalina.core.ApplicationDispatcher.dispatch(ApplicationDispatcher.java:346)
+	at org.apache.catalina.core.ApplicationDispatcher.forward(ApplicationDispatcher.java:296)
+	at com.globaltrade.scm.web.servlet.InventoryManagementServlet.handleVendorPerformance(InventoryManagementServlet.java:114)
+	at com.globaltrade.scm.web.servlet.InventoryManagementServlet.doGet(InventoryManagementServlet.java:46)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:527)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:614)
+	at org.apache.catalina.core.StandardWrapper.service(StandardWrapper.java:1368)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:302)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:172)
+	at com.globaltrade.scm.web.filter.AuthenticationFilter.doFilter(AuthenticationFilter.java:61)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:214)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:172)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:198)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:123)
+	at org.apache.catalina.core.StandardPipeline.doInvoke(StandardPipeline.java:563)
+	at org.apache.catalina.core.StandardPipeline.invoke(StandardPipeline.java:504)
+	at com.sun.enterprise.web.WebPipeline.invoke(WebPipeline.java:71)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:121)
+	at org.apache.catalina.connector.CoyoteAdapter.doService(CoyoteAdapter.java:293)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:186)
+	at com.sun.enterprise.v3.services.impl.ContainerMapper$HttpHandlerCallable.call(ContainerMapper.java:429)
+	at com.sun.enterprise.v3.services.impl.ContainerMapper.service(ContainerMapper.java:143)
+	at org.glassfish.grizzly.http.server.HttpHandler.runService(HttpHandler.java:174)
+	at org.glassfish.grizzly.http.server.HttpHandler.doHandle(HttpHandler.java:153)
+	at org.glassfish.grizzly.http.server.HttpServerFilter.handleRead(HttpServerFilter.java:196)
+	at org.glassfish.grizzly.filterchain.ExecutorResolver$9.execute(ExecutorResolver.java:88)
+	at org.glassfish.grizzly.filterchain.DefaultFilterChain.executeFilter(DefaultFilterChain.java:246)
+	at org.glassfish.grizzly.filterchain.DefaultFilterChain.executeChainPart(DefaultFilterChain.java:178)
+	at org.glassfish.grizzly.filterchain.DefaultFilterChain.execute(DefaultFilterChain.java:118)
+	at org.glassfish.grizzly.filterchain.DefaultFilterChain.process(DefaultFilterChain.java:96)
+	at org.glassfish.grizzly.ProcessorExecutor.execute(ProcessorExecutor.java:51)
+	at org.glassfish.grizzly.nio.transport.TCPNIOTransport.fireIOEvent(TCPNIOTransport.java:510)
+	at org.glassfish.grizzly.strategies.AbstractIOStrategy.fireIOEvent(AbstractIOStrategy.java:82)
+	at org.glassfish.grizzly.strategies.WorkerThreadIOStrategy.run0(WorkerThreadIOStrategy.java:83)
+	at org.glassfish.grizzly.strategies.WorkerThreadIOStrategy$WorkerThreadRunnable.run(WorkerThreadIOStrategy.java:101)
+	at org.glassfish.grizzly.threadpool.AbstractThreadPool$Worker.doWork(AbstractThreadPool.java:535)
+	at org.glassfish.grizzly.threadpool.AbstractThreadPool$Worker.run(AbstractThreadPool.java:515)
+	at java.base/java.lang.Thread.run(Unknown Source)
+]]
+
+[2026-08-30T12:10:30.016885+05:30] [GF 7.0.21] [FINE] [] [org.eclipse.persistence.session./file:/C:/Users/User/IdeaProjects/BCD/glassfish7/glassfish/domains/domain1/applications/globaltrade-scm-ear/globaltrade-scm-ejb_jar/_globaltrade-scm-PU.sql] [tid: _ThreadID=274 _ThreadName=__ejb-thread-pool11] [levelValue: 500] [[
+  SELECT ID, destination_country, estimated_delivery, last_updated, origin_country, STATUS, TRACKINGNUMBER, version_no, vendor_id FROM shipment WHERE ((estimated_delivery < ?) AND (STATUS NOT IN (?, ?)))
+	bind => [2026-08-30T12:10:30.015642400, DELIVERED, CANCELLED]]]
+
+[2026-08-30T12:11:00.007470+05:30] [GF 7.0.21] [FINE] [] [org.eclipse.persistence.session./file:/C:/Users/User/IdeaProjects/BCD/glassfish7/glassfish/domains/domain1/applications/globaltrade-scm-ear/globaltrade-scm-ejb_jar/_globaltrade-scm-PU.sql] [tid: _ThreadID=275 _ThreadName=__ejb-thread-pool12] [levelValue: 500] [[
+  SELECT ID, destination_country, estimated_delivery, last_updated, origin_country, STATUS, TRACKINGNUMBER, version_no, vendor_id FROM shipment WHERE ((estimated_delivery < ?) AND (STATUS NOT IN (?, ?)))
+	bind => [2026-08-30T12:11:00.006376, DELIVERED, CANCELLED]]]
+
+[2026-08-30T12:11:30.016548+05:30] [GF 7.0.21] [FINE] [] [org.eclipse.persistence.session./file:/C:/Users/User/IdeaProjects/BCD/glassfish7/glassfish/domains/domain1/applications/globaltrade-scm-ear/globaltrade-scm-ejb_jar/_globaltrade-scm-PU.sql] [tid: _ThreadID=276 _ThreadName=__ejb-thread-pool13] [levelValue: 500] [[
+  SELECT ID, destination_country, estimated_delivery, last_updated, origin_country, STATUS, TRACKINGNUMBER, version_no, vendor_id FROM shipment WHERE ((estimated_delivery < ?) AND (STATUS NOT IN (?, ?)))
+	bind => [2026-08-30T12:11:30.016548200, DELIVERED, CANCELLED]]]
+
+[2026-08-30T12:12:00.011117+05:30] [GF 7.0.21] [FINE] [] [org.eclipse.persistence.session./file:/C:/Users/User/IdeaProjects/BCD/glassfish7/glassfish/domains/domain1/applications/globaltrade-scm-ear/globaltrade-scm-ejb_jar/_globaltrade-scm-PU.sql] [tid: _ThreadID=277 _ThreadName=__ejb-thread-pool14] [levelValue: 500] [[
+  SELECT ID, destination_country, estimated_delivery, last_updated, origin_country, STATUS, TRACKINGNUMBER, version_no, vendor_id FROM shipment WHERE ((estimated_delivery < ?) AND (STATUS NOT IN (?, ?)))
+	bind => [2026-08-30T12:12:00.009609200, DELIVERED, CANCELLED]]]
+
+[2026-08-30T12:12:30.004581+05:30] [GF 7.0.21] [FINE] [] [org.eclipse.persistence.session./file:/C:/Users/User/IdeaProjects/BCD/glassfish7/glassfish/domains/domain1/applications/globaltrade-scm-ear/globaltrade-scm-ejb_jar/_globaltrade-scm-PU.sql] [tid: _ThreadID=278 _ThreadName=__ejb-thread-pool15] [levelValue: 500] [[
+  SELECT ID, destination_country, estimated_delivery, last_updated, origin_country, STATUS, TRACKINGNUMBER, version_no, vendor_id FROM shipment WHERE ((estimated_delivery < ?) AND (STATUS NOT IN (?, ?)))
+	bind => [2026-08-30T12:12:30.003364500, DELIVERED, CANCELLED]]]
+
+[2026-08-30T12:13:00.003215+05:30] [GF 7.0.21] [FINE] [] [org.eclipse.persistence.session./file:/C:/Users/User/IdeaProjects/BCD/glassfish7/glassfish/domains/domain1/applications/globaltrade-scm-ear/globaltrade-scm-ejb_jar/_globaltrade-scm-PU.sql] [tid: _ThreadID=279 _ThreadName=__ejb-thread-pool16] [levelValue: 500] [[
+  SELECT ID, destination_country, estimated_delivery, last_updated, origin_country, STATUS, TRACKINGNUMBER, version_no, vendor_id FROM shipment WHERE ((estimated_delivery < ?) AND (STATUS NOT IN (?, ?)))
+	bind => [2026-08-30T12:13:00.003215400, DELIVERED, CANCELLED]]]
+
+[2026-08-30T12:13:30.004656+05:30] [GF 7.0.21] [FINE] [] [org.eclipse.persistence.session./file:/C:/Users/User/IdeaProjects/BCD/glassfish7/glassfish/domains/domain1/applications/globaltrade-scm-ear/globaltrade-scm-ejb_jar/_globaltrade-scm-PU.sql] [tid: _ThreadID=264 _ThreadName=__ejb-thread-pool1] [levelValue: 500] [[
+  SELECT ID, destination_country, estimated_delivery, last_updated, origin_country, STATUS, TRACKINGNUMBER, version_no, vendor_id FROM shipment WHERE ((estimated_delivery < ?) AND (STATUS NOT IN (?, ?)))
+	bind => [2026-08-30T12:13:30.004071800, DELIVERED, CANCELLED]]]
+
+[2026-08-30T12:14:00.002398+05:30] [GF 7.0.21] [FINE] [] [org.eclipse.persistence.session./file:/C:/Users/User/IdeaProjects/BCD/glassfish7/glassfish/domains/domain1/applications/globaltrade-scm-ear/globaltrade-scm-ejb_jar/_globaltrade-scm-PU.sql] [tid: _ThreadID=265 _ThreadName=__ejb-thread-pool2] [levelValue: 500] [[
+  SELECT ID, destination_country, estimated_delivery, last_updated, origin_country, STATUS, TRACKINGNUMBER, version_no, vendor_id FROM shipment WHERE ((estimated_delivery < ?) AND (STATUS NOT IN (?, ?)))
+	bind => [2026-08-30T12:14:00.002398800, DELIVERED, CANCELLED]]]
+
+[2026-08-30T12:14:30.012922+05:30] [GF 7.0.21] [FINE] [] [org.eclipse.persistence.session./file:/C:/Users/User/IdeaProjects/BCD/glassfish7/glassfish/domains/domain1/applications/globaltrade-scm-ear/globaltrade-scm-ejb_jar/_globaltrade-scm-PU.sql] [tid: _ThreadID=266 _ThreadName=__ejb-thread-pool3] [levelValue: 500] [[
+  SELECT ID, destination_country, estimated_delivery, last_updated, origin_country, STATUS, TRACKINGNUMBER, version_no, vendor_id FROM shipment WHERE ((estimated_delivery < ?) AND (STATUS NOT IN (?, ?)))
+	bind => [2026-08-30T12:14:30.012922800, DELIVERED, CANCELLED]]]
+
+[2026-08-30T12:15:00.008430+05:30] [GF 7.0.21] [FINE] [] [org.eclipse.persistence.session./file:/C:/Users/User/IdeaProjects/BCD/glassfish7/glassfish/domains/domain1/applications/globaltrade-scm-ear/globaltrade-scm-ejb_jar/_globaltrade-scm-PU.sql] [tid: _ThreadID=268 _ThreadName=__ejb-thread-pool5] [levelValue: 500] [[
+  SELECT ID, destination_country, estimated_delivery, last_updated, origin_country, STATUS, TRACKINGNUMBER, version_no, vendor_id FROM shipment WHERE ((estimated_delivery < ?) AND (STATUS NOT IN (?, ?)))
+	bind => [2026-08-30T12:15:00.008430400, DELIVERED, CANCELLED]]]
+
+[2026-08-30T12:15:30.015634+05:30] [GF 7.0.21] [FINE] [] [org.eclipse.persistence.session./file:/C:/Users/User/IdeaProjects/BCD/glassfish7/glassfish/domains/domain1/applications/globaltrade-scm-ear/globaltrade-scm-ejb_jar/_globaltrade-scm-PU.sql] [tid: _ThreadID=267 _ThreadName=__ejb-thread-pool4] [levelValue: 500] [[
+  SELECT ID, destination_country, estimated_delivery, last_updated, origin_country, STATUS, TRACKINGNUMBER, version_no, vendor_id FROM shipment WHERE ((estimated_delivery < ?) AND (STATUS NOT IN (?, ?)))
+	bind => [2026-08-30T12:15:30.015634500, DELIVERED, CANCELLED]]]
+
+[2026-08-30T12:16:00.002703+05:30] [GF 7.0.21] [FINE] [] [org.eclipse.persistence.session./file:/C:/Users/User/IdeaProjects/BCD/glassfish7/glassfish/domains/domain1/applications/globaltrade-scm-ear/globaltrade-scm-ejb_jar/_globaltrade-scm-PU.sql] [tid: _ThreadID=269 _ThreadName=__ejb-thread-pool6] [levelValue: 500] [[
+  SELECT ID, destination_country, estimated_delivery, last_updated, origin_country, STATUS, TRACKINGNUMBER, version_no, vendor_id FROM shipment WHERE ((estimated_delivery < ?) AND (STATUS NOT IN (?, ?)))
+	bind => [2026-08-30T12:16:00.002152500, DELIVERED, CANCELLED]]]
+
+[2026-08-30T12:16:30.003765+05:30] [GF 7.0.21] [FINE] [] [org.eclipse.persistence.session./file:/C:/Users/User/IdeaProjects/BCD/glassfish7/glassfish/domains/domain1/applications/globaltrade-scm-ear/globaltrade-scm-ejb_jar/_globaltrade-scm-PU.sql] [tid: _ThreadID=270 _ThreadName=__ejb-thread-pool7] [levelValue: 500] [[
+  SELECT ID, destination_country, estimated_delivery, last_updated, origin_country, STATUS, TRACKINGNUMBER, version_no, vendor_id FROM shipment WHERE ((estimated_delivery < ?) AND (STATUS NOT IN (?, ?)))
+	bind => [2026-08-30T12:16:30.003141, DELIVERED, CANCELLED]]]
+
+[2026-08-30T12:17:00.013188+05:30] [GF 7.0.21] [FINE] [] [org.eclipse.persistence.session./file:/C:/Users/User/IdeaProjects/BCD/glassfish7/glassfish/domains/domain1/applications/globaltrade-scm-ear/globaltrade-scm-ejb_jar/_globaltrade-scm-PU.sql] [tid: _ThreadID=271 _ThreadName=__ejb-thread-pool8] [levelValue: 500] [[
+  SELECT ID, destination_country, estimated_delivery, last_updated, origin_country, STATUS, TRACKINGNUMBER, version_no, vendor_id FROM shipment WHERE ((estimated_delivery < ?) AND (STATUS NOT IN (?, ?)))
+	bind => [2026-08-30T12:17:00.013188100, DELIVERED, CANCELLED]]]
+
+[2026-08-30T12:17:30.004160+05:30] [GF 7.0.21] [FINE] [] [org.eclipse.persistence.session./file:/C:/Users/User/IdeaProjects/BCD/glassfish7/glassfish/domains/domain1/applications/globaltrade-scm-ear/globaltrade-scm-ejb_jar/_globaltrade-scm-PU.sql] [tid: _ThreadID=272 _ThreadName=__ejb-thread-pool9] [levelValue: 500] [[
+  SELECT ID, destination_country, estimated_delivery, last_updated, origin_country, STATUS, TRACKINGNUMBER, version_no, vendor_id FROM shipment WHERE ((estimated_delivery < ?) AND (STATUS NOT IN (?, ?)))
+	bind => [2026-08-30T12:17:30.003157100, DELIVERED, CANCELLED]]]
+

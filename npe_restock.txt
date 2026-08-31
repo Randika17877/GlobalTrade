@@ -1,0 +1,905 @@
+
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44377:	bind => 
+[GERMANY, 2026-08-30T16:09
+:52.348288, WH-EU-002, 
+European Central 
+Warehouse]]]
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44378:
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44379:[2026-08-30T
+16:09:52.380643+05:30] 
+[GF 7.0.21] [FINE] [] [org
+.eclipse.persistence.sessi
+on./file:/C:/Users/User/Id
+eaProjects/BCD/glassfish7/
+glassfish/domains/domain1/
+applications/globaltrade-s
+cm-ear/globaltrade-scm-ejb
+_jar/_globaltrade-scm-PU.s
+ql] [tid: _ThreadID=82 _Th
+readName=http-listener-1(4
+)] [levelValue: 500] [[
+> C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44380:  INSERT 
+INTO inventory_item 
+(available_qty, 
+last_restocked, 
+last_updated, 
+product_name, 
+reorder_threshold, 
+reserved_qty, sku_code, 
+version_no, warehouse_id) 
+VALUES (?, ?, ?, ?, ?, ?, 
+?, ?, ?)
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44381:	bind => 
+[3, null, 2026-08-30T16:09
+:52.352355700, Car 
+Steering Assembly Unit, 
+10, 1, SKU-AUTO-4711, 1, 
+1]]]
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44382:
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44383:[2026-08-30T
+16:09:52.381648+05:30] 
+[GF 7.0.21] [FINE] [] [org
+.eclipse.persistence.sessi
+on./file:/C:/Users/User/Id
+eaProjects/BCD/glassfish7/
+glassfish/domains/domain1/
+applications/globaltrade-s
+cm-ear/globaltrade-scm-ejb
+_jar/_globaltrade-scm-PU.s
+ql] [tid: _ThreadID=82 _Th
+readName=http-listener-1(4
+)] [levelValue: 500] [[
+> C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44384:  INSERT 
+INTO inventory_item 
+(available_qty, 
+last_restocked, 
+last_updated, 
+product_name, 
+reorder_threshold, 
+reserved_qty, sku_code, 
+version_no, warehouse_id) 
+VALUES (?, ?, ?, ?, ?, ?, 
+?, ?, ?)
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44385:	bind => 
+[4, null, 2026-08-30T16:09
+:52.352355700, Industrial 
+Controller PLC-9, 8, 2, 
+SKU-ELEC-9923, 1, 2]]]
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44386:
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44387:[2026-08-30T
+16:09:52.384159+05:30] 
+[GF 7.0.21] [FINE] [] [org
+.eclipse.persistence.sessi
+on./file:/C:/Users/User/Id
+eaProjects/BCD/glassfish7/
+glassfish/domains/domain1/
+applications/globaltrade-s
+cm-ear/globaltrade-scm-ejb
+_jar/_globaltrade-scm-PU.s
+ql] [tid: _ThreadID=82 _Th
+readName=http-listener-1(4
+)] [levelValue: 500] [[
+> C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44388:  INSERT 
+INTO inventory_item 
+(available_qty, 
+last_restocked, 
+last_updated, 
+product_name, 
+reorder_threshold, 
+reserved_qty, sku_code, 
+version_no, warehouse_id) 
+VALUES (?, ?, ?, ?, ?, ?, 
+?, ?, ?)
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44389:	bind => 
+[22, null, 2026-08-30T16:0
+9:52.352355700, Automated 
+Vaccine Synthesizer, 5, 
+0, SKU-MED-3004, 1, 3]]]
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44390:
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44391:[2026-08-30T
+16:09:52.405725+05:30] 
+[GF 7.0.21] [INFO] [] [com
+.globaltrade.scm.ejb.inter
+ceptor.LogisticsAuditInter
+ceptor] [tid: 
+_ThreadID=82 _ThreadName=h
+ttp-listener-1(4)] 
+[levelValue: 800] [[
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44392:  [AUDIT] Sh
+ipmentServiceBean.findBySt
+atus invoked by 
+'ANONYMOUS' [UNKNOWN] at 2
+026-08-30T16:09:52.4057254
+00]]
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44393:
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44394:[2026-08-30T
+16:09:52.408021+05:30] 
+[GF 7.0.21] [FINE] [] [org
+.eclipse.persistence.sessi
+on./file:/C:/Users/User/Id
+eaProjects/BCD/glassfish7/
+glassfish/domains/domain1/
+applications/globaltrade-s
+cm-ear/globaltrade-scm-ejb
+_jar/_globaltrade-scm-PU.s
+ql] [tid: _ThreadID=82 _Th
+readName=http-listener-1(4
+)] [levelValue: 500] [[
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44395:  SELECT 
+ID, destination_country, 
+estimated_delivery, 
+last_updated, 
+origin_country, STATUS, 
+TRACKINGNUMBER, 
+version_no, vendor_id 
+FROM shipment WHERE 
+(STATUS = ?)
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44396:	bind => 
+[IN_TRANSIT]]]
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44397:
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44398:[2026-08-30T
+16:09:52.411691+05:30] 
+[GF 7.0.21] [INFO] [] [com
+.globaltrade.scm.ejb.inter
+ceptor.LogisticsAuditInter
+ceptor] [tid: 
+_ThreadID=82 _ThreadName=h
+ttp-listener-1(4)] 
+[levelValue: 800] [[
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44523:  [AUDIT] In
+ventoryServiceBean.findAll
+Inventory invoked by 
+'ANONYMOUS' [UNKNOWN] at 2
+026-08-30T16:10:11.7050434
+00]]
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44524:
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44525:[2026-08-30T
+16:10:11.706288+05:30] 
+[GF 7.0.21] [FINE] [] [org
+.eclipse.persistence.sessi
+on./file:/C:/Users/User/Id
+eaProjects/BCD/glassfish7/
+glassfish/domains/domain1/
+applications/globaltrade-s
+cm-ear/globaltrade-scm-ejb
+_jar/_globaltrade-scm-PU.s
+ql] [tid: _ThreadID=79 _Th
+readName=http-listener-1(1
+)] [levelValue: 500] [[
+> C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44526:  SELECT 
+ID, available_qty, 
+last_restocked, 
+last_updated, 
+product_name, 
+reorder_threshold, 
+reserved_qty, sku_code, 
+version_no, warehouse_id 
+FROM inventory_item ORDER 
+BY sku_code]]
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44527:
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44528:[2026-08-30T
+16:10:11.706288+05:30] 
+[GF 7.0.21] [FINE] [] [org
+.eclipse.persistence.sessi
+on./file:/C:/Users/User/Id
+eaProjects/BCD/glassfish7/
+glassfish/domains/domain1/
+applications/globaltrade-s
+cm-ear/globaltrade-scm-ejb
+_jar/_globaltrade-scm-PU.s
+ql] [tid: _ThreadID=330 _T
+hreadName=__ejb-thread-poo
+l15] [levelValue: 500] [[
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44529:  INSERT 
+INTO audit_log 
+(action_name, 
+compliance_status, 
+error_detail, 
+event_timestamp, 
+execution_duration_ms, 
+principal_name, 
+target_entity, user_role) 
+VALUES (?, ?, ?, ?, ?, ?, 
+?, ?)
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44530:	bind => [Sh
+ipmentServiceBean.findOver
+dueShipments, SUCCESS, 
+null, 2026-08-30T16:10:11.
+705043400, 3, ANONYMOUS, 
+null, UNKNOWN]]]
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44531:
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44532:[2026-08-30T
+16:10:11.708213+05:30] 
+[GF 7.0.21] [INFO] [] [com
+.globaltrade.scm.ejb.inter
+ceptor.LogisticsAuditInter
+ceptor] [tid: 
+_ThreadID=79 _ThreadName=h
+ttp-listener-1(1)] 
+[levelValue: 800] [[
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44533:  [AUDIT] In
+ventoryServiceBean.findAll
+Inventory completed in 3 
+ms]]
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44534:
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44535:[2026-08-30T
+16:10:11.709229+05:30] 
+[GF 7.0.21] [INFO] [] [com
+.globaltrade.scm.ejb.inter
+ceptor.LogisticsAuditInter
+ceptor] [tid: 
+_ThreadID=79 _ThreadName=h
+ttp-listener-1(1)] 
+[levelValue: 800] [[
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44536:  [AUDIT] In
+ventoryServiceBean.findAll
+Warehouses invoked by 
+'ANONYMOUS' [UNKNOWN] at 2
+026-08-30T16:10:11.7092293
+00]]
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44570:  Delay 
+sweep complete: 1 
+shipment(s) flagged.]]
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44571:
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44572:[2026-08-30T
+16:11:14.264108+05:30] 
+[GF 7.0.21] [WARNING] 
+[AS-EJB-00056] [jakarta.en
+terprise.ejb.container] 
+[tid: _ThreadID=79 _Thread
+Name=http-listener-1(1)] 
+[levelValue: 900] [[
+> C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44573:  A system 
+exception occurred during 
+an invocation on EJB 
+InventoryServiceBean, 
+method: public com.globalt
+rade.scm.ejb.entity.Invent
+oryItem com.globaltrade.sc
+m.ejb.service.InventorySer
+viceBean.restockItem(java.
+lang.String,java.lang.Stri
+ng,int)]]
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44574:
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44575:[2026-08-30T
+16:11:14.264108+05:30] 
+[GF 7.0.21] [WARNING] [] [
+jakarta.enterprise.ejb.con
+tainer] [tid: 
+_ThreadID=79 _ThreadName=h
+ttp-listener-1(1)] 
+[levelValue: 900] [[
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44576:  jakarta.ej
+b.AccessLocalException: 
+Client not authorized for 
+this invocation
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44577:	at com.sun.
+ejb.containers.BaseContain
+er.preInvoke(BaseContainer
+.java:1699)
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44578:	at com.sun.
+ejb.containers.EJBLocalObj
+ectInvocationHandler.invok
+e(EJBLocalObjectInvocation
+Handler.java:168)
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44579:	at com.sun.
+ejb.containers.EJBLocalObj
+ectInvocationHandlerDelega
+te.invoke(EJBLocalObjectIn
+vocationHandlerDelegate.ja
+va:61)
+> C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44580:	at jdk.prox
+y66/jdk.proxy66.$Proxy455.
+restockItem(Unknown 
+Source)
+> C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44581:	at com.glob
+altrade.scm.ejb.service.__
+EJB31_Generated__Inventory
+ServiceBean__Intf____Bean_
+_.restockItem(Unknown 
+Source)
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44582:	at com.glob
+altrade.scm.web.servlet.In
+ventoryManagementServlet.d
+oPost(InventoryManagementS
+ervlet.java:83)
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44583:	at jakarta.
+servlet.http.HttpServlet.s
+ervice(HttpServlet.java:54
+7)
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44584:	at jakarta.
+servlet.http.HttpServlet.s
+ervice(HttpServlet.java:61
+4)
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44585:	at org.apac
+he.catalina.core.StandardW
+rapper.service(StandardWra
+pper.java:1368)
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44586:	at org.apac
+he.catalina.core.Applicati
+onFilterChain.internalDoFi
+lter(ApplicationFilterChai
+n.java:302)
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44587:	at org.apac
+he.catalina.core.Applicati
+onFilterChain.doFilter(App
+licationFilterChain.java:1
+72)
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44588:	at com.glob
+altrade.scm.web.filter.Aut
+henticationFilter.doFilter
+(AuthenticationFilter.java
+:61)
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44589:	at org.apac
+he.catalina.core.Applicati
+onFilterChain.internalDoFi
+lter(ApplicationFilterChai
+n.java:214)
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44590:	at org.apac
+he.catalina.core.Applicati
+onFilterChain.doFilter(App
+licationFilterChain.java:1
+72)
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44591:	at org.apac
+he.catalina.core.StandardW
+rapperValve.invoke(Standar
+dWrapperValve.java:198)
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44688:  [AUDIT] In
+ventoryServiceBean.findAll
+Inventory invoked by 
+'ANONYMOUS' [UNKNOWN] at 2
+026-08-30T16:11:14.3182748
+00]]
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44689:
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44690:[2026-08-30T
+16:11:14.318274+05:30] 
+[GF 7.0.21] [FINE] [] [org
+.eclipse.persistence.sessi
+on./file:/C:/Users/User/Id
+eaProjects/BCD/glassfish7/
+glassfish/domains/domain1/
+applications/globaltrade-s
+cm-ear/globaltrade-scm-ejb
+_jar/_globaltrade-scm-PU.s
+ql] [tid: _ThreadID=79 _Th
+readName=http-listener-1(1
+)] [levelValue: 500] [[
+> C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44691:  SELECT 
+ID, available_qty, 
+last_restocked, 
+last_updated, 
+product_name, 
+reorder_threshold, 
+reserved_qty, sku_code, 
+version_no, warehouse_id 
+FROM inventory_item ORDER 
+BY sku_code]]
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44692:
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44693:[2026-08-30T
+16:11:14.319666+05:30] 
+[GF 7.0.21] [FINE] [] [org
+.eclipse.persistence.sessi
+on./file:/C:/Users/User/Id
+eaProjects/BCD/glassfish7/
+glassfish/domains/domain1/
+applications/globaltrade-s
+cm-ear/globaltrade-scm-ejb
+_jar/_globaltrade-scm-PU.s
+ql] [tid: _ThreadID=270 _T
+hreadName=__ejb-thread-poo
+l8] [levelValue: 500] [[
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44694:  INSERT 
+INTO audit_log 
+(action_name, 
+compliance_status, 
+error_detail, 
+event_timestamp, 
+execution_duration_ms, 
+principal_name, 
+target_entity, user_role) 
+VALUES (?, ?, ?, ?, ?, ?, 
+?, ?)
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44695:	bind => [Sh
+ipmentServiceBean.findOver
+dueShipments, SUCCESS, 
+null, 2026-08-30T16:11:14.
+318274800, 2, ANONYMOUS, 
+null, UNKNOWN]]]
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44696:
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44697:[2026-08-30T
+16:11:14.320829+05:30] 
+[GF 7.0.21] [INFO] [] [com
+.globaltrade.scm.ejb.inter
+ceptor.LogisticsAuditInter
+ceptor] [tid: 
+_ThreadID=79 _ThreadName=h
+ttp-listener-1(1)] 
+[levelValue: 800] [[
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44698:  [AUDIT] In
+ventoryServiceBean.findAll
+Inventory completed in 2 
+ms]]
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44699:
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44700:[2026-08-30T
+16:11:14.321834+05:30] 
+[GF 7.0.21] [INFO] [] [com
+.globaltrade.scm.ejb.inter
+ceptor.LogisticsAuditInter
+ceptor] [tid: 
+_ThreadID=79 _ThreadName=h
+ttp-listener-1(1)] 
+[levelValue: 800] [[
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44701:  [AUDIT] In
+ventoryServiceBean.findAll
+Warehouses invoked by 
+'ANONYMOUS' [UNKNOWN] at 2
+026-08-30T16:11:14.3218349
+00]]
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44966:  [AUDIT] In
+ventoryServiceBean.checkRe
+orderLevels invoked by 
+'ANONYMOUS' [UNKNOWN] at 2
+026-08-30T16:12:14.2550459
+00]]
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44967:
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44968:[2026-08-30T
+16:12:14.256140+05:30] 
+[GF 7.0.21] [FINE] [] [org
+.eclipse.persistence.sessi
+on./file:/C:/Users/User/Id
+eaProjects/BCD/glassfish7/
+glassfish/domains/domain1/
+applications/globaltrade-s
+cm-ear/globaltrade-scm-ejb
+_jar/_globaltrade-scm-PU.s
+ql] [tid: _ThreadID=80 _Th
+readName=http-listener-1(2
+)] [levelValue: 500] [[
+> C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44969:  SELECT 
+ID, available_qty, 
+last_restocked, 
+last_updated, 
+product_name, 
+reorder_threshold, 
+reserved_qty, sku_code, 
+version_no, warehouse_id 
+FROM inventory_item WHERE 
+(available_qty <= 
+reorder_threshold) ORDER 
+BY available_qty ASC]]
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44970:
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44971:[2026-08-30T
+16:12:14.256140+05:30] 
+[GF 7.0.21] [FINE] [] [org
+.eclipse.persistence.sessi
+on./file:/C:/Users/User/Id
+eaProjects/BCD/glassfish7/
+glassfish/domains/domain1/
+applications/globaltrade-s
+cm-ear/globaltrade-scm-ejb
+_jar/_globaltrade-scm-PU.s
+ql] [tid: _ThreadID=328 _T
+hreadName=__ejb-thread-poo
+l13] [levelValue: 500] [[
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44972:  INSERT 
+INTO audit_log 
+(action_name, 
+compliance_status, 
+error_detail, 
+event_timestamp, 
+execution_duration_ms, 
+principal_name, 
+target_entity, user_role) 
+VALUES (?, ?, ?, ?, ?, ?, 
+?, ?)
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44973:	bind => [Sh
+ipmentServiceBean.findOver
+dueShipments, SUCCESS, 
+null, 2026-08-30T16:12:14.
+255552200, 24, ANONYMOUS, 
+null, UNKNOWN]]]
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44974:
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44975:[2026-08-30T
+16:12:14.257190+05:30] 
+[GF 7.0.21] [WARNING] [] [
+com.globaltrade.scm.ejb.se
+rvice.InventoryServiceBean
+] [tid: _ThreadID=80 _Thre
+adName=http-listener-1(2)]
+ [levelValue: 900] [[
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44976:  
+[INVENTORY] 2 SKU(s) are 
+below reorder threshold 
+and require 
+replenishment.]]
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44977:
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44978:[2026-08-30T
+16:12:14.257190+05:30] 
+[GF 7.0.21] [INFO] [] [com
+.globaltrade.scm.ejb.inter
+ceptor.LogisticsAuditInter
+ceptor] [tid: 
+_ThreadID=80 _ThreadName=h
+ttp-listener-1(2)] 
+[levelValue: 800] [[
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:44979:  [AUDIT] In
+ventoryServiceBean.checkRe
+orderLevels completed in 
+2 ms]]
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:45088:  [AUDIT] In
+ventoryServiceBean.checkRe
+orderLevels invoked by 
+'ANONYMOUS' [UNKNOWN] at 2
+026-08-30T16:12:35.0214048
+00]]
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:45089:
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:45090:[2026-08-30T
+16:12:35.021919+05:30] 
+[GF 7.0.21] [FINE] [] [org
+.eclipse.persistence.sessi
+on./file:/C:/Users/User/Id
+eaProjects/BCD/glassfish7/
+glassfish/domains/domain1/
+applications/globaltrade-s
+cm-ear/globaltrade-scm-ejb
+_jar/_globaltrade-scm-PU.s
+ql] [tid: _ThreadID=83 _Th
+readName=http-listener-1(5
+)] [levelValue: 500] [[
+> C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:45091:  SELECT 
+ID, available_qty, 
+last_restocked, 
+last_updated, 
+product_name, 
+reorder_threshold, 
+reserved_qty, sku_code, 
+version_no, warehouse_id 
+FROM inventory_item WHERE 
+(available_qty <= 
+reorder_threshold) ORDER 
+BY available_qty ASC]]
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:45092:
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:45093:[2026-08-30T
+16:12:35.023532+05:30] 
+[GF 7.0.21] [WARNING] [] [
+com.globaltrade.scm.ejb.se
+rvice.InventoryServiceBean
+] [tid: _ThreadID=83 _Thre
+adName=http-listener-1(5)]
+ [levelValue: 900] [[
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:45094:  
+[INVENTORY] 2 SKU(s) are 
+below reorder threshold 
+and require 
+replenishment.]]
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:45095:
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:45096:[2026-08-30T
+16:12:35.024056+05:30] 
+[GF 7.0.21] [INFO] [] [com
+.globaltrade.scm.ejb.inter
+ceptor.LogisticsAuditInter
+ceptor] [tid: 
+_ThreadID=83 _ThreadName=h
+ttp-listener-1(5)] 
+[levelValue: 800] [[
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:45097:  [AUDIT] In
+ventoryServiceBean.checkRe
+orderLevels completed in 
+2 ms]]
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:45098:
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:45099:[2026-08-30T
+16:12:35.024584+05:30] 
+[GF 7.0.21] [WARNING] [] [
+com.globaltrade.scm.ejb.ti
+mer.InventoryReplenishTime
+rBean] [tid: _ThreadID=83 
+_ThreadName=http-listener-
+1(5)] [levelValue: 900] [[
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:45100:  [TIMER] 2 
+inventory SKU(s) are 
+below reorder threshold 
+and require 
+replenishment.]]
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:45101:
+
+

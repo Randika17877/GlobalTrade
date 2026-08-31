@@ -1,0 +1,560 @@
+
+> C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:3100:  Unable to 
+undeploy resource [org.gla
+ssfish.resourcebase.resour
+ces.api.ResourceInfo@52755
+ba9[jndiName=jms/__default
+ConnectionFactory, 
+applicationName=null, 
+moduleName=null]] due to 
+following exception: [java
+.lang.NullPointerException
+: Cannot invoke 
+"String.equals(Object)" 
+because the return value 
+of "org.glassfish.api.admi
+n.config.ApplicationName.g
+etName()" is null].]]
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:3101:
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:3102:[2026-08-21T1
+5:51:14.719206+05:30] [GF 
+7.0.21] [INFO] [] [jakarta
+.enterprise.logging.stdout
+] [tid: _ThreadID=217 _Thr
+eadName=RunLevelController
+Thread-1787307674550] 
+[levelValue: 800] [[
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:3103:  
+JdbcRuntimeExtension,  get
+AllSystemRAResourcesAndPoo
+ls = [GlassFishConfigBean.
+org.glassfish.jdbc.config.
+JdbcResource(pool-name=__T
+imerPool,object-type=syste
+m-all,jndi-name=jdbc/__Tim
+erPool), GlassFishConfigBe
+an.org.glassfish.jdbc.conf
+ig.JdbcResource(pool-name=
+DerbyPool,object-type=syst
+em-all-req,jndi-name=jdbc/
+__default), GlassFishConfi
+gBean.org.glassfish.jdbc.c
+onfig.JdbcConnectionPool(d
+atasource-classname=org.ap
+ache.derby.jdbc.EmbeddedXA
+DataSource,name=__TimerPoo
+l,res-type=javax.sql.XADat
+aSource), GlassFishConfigB
+ean.org.glassfish.jdbc.con
+fig.JdbcConnectionPool(is-
+isolation-level-guaranteed
+=false,datasource-classnam
+e=org.apache.derby.jdbc.Cl
+ientDataSource,name=DerbyP
+ool,res-type=javax.sql.Dat
+aSource), GlassFishConfigB
+ean.org.glassfish.jdbc.con
+fig.JdbcConnectionPool(dri
+ver-classname=,datasource-
+classname=com.mysql.cj.jdb
+c.MysqlDataSource,name=jta
+_bank_app_pool,res-type=ja
+vax.sql.DataSource), Glass
+FishConfigBean.org.glassfi
+sh.jdbc.config.JdbcResourc
+e(pool-name=jta_bank_app_p
+ool,jndi-name=jdbc/bank_co
+nnection)]]]
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:3104:
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:3105:[2026-08-21T1
+5:51:14.745576+05:30] [GF 
+7.0.21] [SEVERE] [] [jakar
+ta.enterprise.system.core]
+ [tid: _ThreadID=77 _Threa
+dName=admin-listener(4)] 
+[levelValue: 1000] [[
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:3106:  Cannot 
+invoke "org.glassfish.api.
+ActionReport.failure(java.
+util.logging.Logger, 
+String, 
+java.lang.Throwable)" 
+because "report" is null]]
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:3107:
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:3108:[2026-08-21T1
+5:51:14.755582+05:30] [GF 
+7.0.21] [INFO] 
+[ra.stop-successful] [jaka
+rta.enterprise.resource.re
+sourceadapter.com.sun.ente
+rprise.connectors.service]
+ [tid: _ThreadID=224 
+_ThreadName=Thread-48] 
+[levelValue: 800] [[
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:3109:  RAR7094: 
+__ds_jdbc_ra shutdown 
+successful.]]
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:3110:
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:3111:[2026-08-21T1
+5:51:14.758395+05:30] [GF 
+7.0.21] [INFO] 
+[NCLS-CORE-00013] [jakarta
+.enterprise.system.core] 
+[tid: _ThreadID=216 
+_ThreadName=Thread-45] 
+[levelValue: 800] [[
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:3112:  Shutdown 
+procedure finished]]
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:3113:
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:3114:[2026-08-21T1
+5:51:14.759402+05:30] [GF 
+7.0.21] [INFO] [] [jakarta
+.enterprise.logging.stdout
+] [tid: _ThreadID=25 
+_ThreadName=GlassFish 
+Shutdown Hook] 
+[levelValue: 800] [[
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:3115:  Completed 
+shutdown of GlassFish 
+runtime]]
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:3116:
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:3117:[2026-08-21T1
+5:51:14.771876+05:30] [GF 
+7.0.21] [WARNING] 
+[NCLS-CORE-00090] [jakarta
+.enterprise.system.core] 
+[tid: _ThreadID=77 _Thread
+Name=admin-listener(4)] 
+[levelValue: 900] [[
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:3118:  Internal 
+Server error: 
+/__asadmin/deploy
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:3119:java.lang.Run
+timeException: 
+java.io.IOException: 
+Connection is closed
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:3120:	at com.sun.e
+nterprise.v3.admin.AdminAd
+apter.onMissingResource(Ad
+minAdapter.java:265)
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:3121:	at org.glass
+fish.grizzly.http.server.S
+taticHttpHandlerBase.servi
+ce(StaticHttpHandlerBase.j
+ava:150)
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:3122:	at com.sun.e
+nterprise.v3.services.impl
+.ContainerMapper$HttpHandl
+erCallable.call(ContainerM
+apper.java:429)
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:3123:	at com.sun.e
+nterprise.v3.services.impl
+.ContainerMapper.service(C
+ontainerMapper.java:143)
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:3124:	at org.glass
+fish.grizzly.http.server.H
+ttpHandler.runService(Http
+Handler.java:174)
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:3125:	at org.glass
+fish.grizzly.http.server.H
+ttpHandler.doHandle(HttpHa
+ndler.java:153)
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:3126:	at org.glass
+fish.grizzly.http.server.H
+ttpServerFilter.handleRead
+(HttpServerFilter.java:196
+)
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:3127:	at org.glass
+fish.grizzly.filterchain.E
+xecutorResolver$9.execute(
+ExecutorResolver.java:88)
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:3128:	at org.glass
+fish.grizzly.filterchain.D
+efaultFilterChain.executeF
+ilter(DefaultFilterChain.j
+ava:246)
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:3129:	at org.glass
+fish.grizzly.filterchain.D
+efaultFilterChain.executeC
+hainPart(DefaultFilterChai
+n.java:178)
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:3130:	at org.glass
+fish.grizzly.filterchain.D
+efaultFilterChain.execute(
+DefaultFilterChain.java:11
+8)
+> C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:17202:java.lang.Nu
+llPointerException: 
+Cannot invoke "org.glassfi
+sh.api.deployment.archive.
+ReadableArchive.setParentA
+rchive(org.glassfish.api.d
+eployment.archive.Readable
+Archive)" because 
+"subArchive" is null
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:17203:	at org.glas
+sfish.javaee.full.deployme
+nt.EarDeployer.subContext(
+EarDeployer.java:310)
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:17204:	at org.glas
+sfish.javaee.full.deployme
+nt.EarDeployer$CompositeAp
+plicationInfo.getSubContex
+t(EarDeployer.java:196)
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:17205:	at org.glas
+sfish.internal.data.Applic
+ationInfo.stop(Application
+Info.java:372)
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:17206:	at com.sun.
+enterprise.v3.server.Appli
+cationLifecycle.unload(App
+licationLifecycle.java:111
+2)
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:17207:	at com.sun.
+enterprise.v3.server.Appli
+cationLifecycle.disable(Ap
+plicationLifecycle.java:21
+40)
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:17208:	at com.sun.
+enterprise.v3.server.Appli
+cationLifecycle.disable(Ap
+plicationLifecycle.java:15
+2)
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:17209:	at com.sun.
+enterprise.v3.server.Appli
+cationLoaderService.stopAp
+plication(ApplicationLoade
+rService.java:497)
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:17210:	at com.sun.
+enterprise.v3.server.Appli
+cationLoaderService.preDes
+troy(ApplicationLoaderServ
+ice.java:480)
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:17211:	at org.jvne
+t.hk2.internal.ClazzCreato
+r.preDestroyMe(ClazzCreato
+r.java:369)
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:17212:	at org.jvne
+t.hk2.internal.ClazzCreato
+r.dispose(ClazzCreator.jav
+a:440)
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:17213:	at org.jvne
+t.hk2.internal.SystemDescr
+iptor.dispose(SystemDescri
+ptor.java:534)
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:17214:	at org.glas
+sfish.hk2.runlevel.interna
+l.AsyncRunLevelContext.des
+troyOne(AsyncRunLevelConte
+xt.java:422)
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:17215:	at org.glas
+sfish.hk2.runlevel.RunLeve
+lContext.destroyOne(RunLev
+elContext.java:81)
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:17216:	at org.jvne
+t.hk2.internal.ServiceHand
+leImpl.close(ServiceHandle
+Impl.java:176)
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:17217:	at org.glas
+sfish.hk2.api.ServiceHandl
+e.destroy(ServiceHandle.ja
+va:63)
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:17218:	at org.glas
+sfish.hk2.runlevel.interna
+l.CurrentTaskFuture$DownQu
+eueRunner.run(CurrentTaskF
+uture.java:1429)
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:17219:	at java.bas
+e/java.util.concurrent.Thr
+eadPoolExecutor.runWorker(
+Unknown Source)
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:17220:	at java.bas
+e/java.util.concurrent.Thr
+eadPoolExecutor$Worker.run
+(Unknown Source)
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:17221:	at java.bas
+e/java.lang.Thread.run(Unk
+nown Source)
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:17222:]]
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:17223:
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:17224:[2026-08-29T
+11:15:16.052664+05:30] 
+[GF 7.0.21] [INFO] [ejb.ti
+mer_service_shutdown_msg] 
+[jakarta.enterprise.system
+.container.ejb.com.sun.ejb
+.containers] [tid: 
+_ThreadID=320 _ThreadName=
+RunLevelControllerThread-1
+787982315931] 
+[levelValue: 800] [[
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:17225:  
+EJB5122:EJB Timer Service 
+shutdown at [2026/08/29 
+11:15:16]]]
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:17226:
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:17227:[2026-08-29T
+11:15:16.097352+05:30] 
+[GF 7.0.21] [INFO] [] [jak
+arta.enterprise.logging.st
+dout] [tid: _ThreadID=321 
+_ThreadName=RunLevelContro
+llerThread-1787982315932] 
+[levelValue: 800] [[
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:17228:  
+JdbcRuntimeExtension,  get
+AllSystemRAResourcesAndPoo
+ls = [GlassFishConfigBean.
+org.glassfish.jdbc.config.
+JdbcResource(pool-name=__T
+imerPool,object-type=syste
+m-all,jndi-name=jdbc/__Tim
+erPool), GlassFishConfigBe
+an.org.glassfish.jdbc.conf
+ig.JdbcResource(pool-name=
+DerbyPool,object-type=syst
+em-all-req,jndi-name=jdbc/
+__default), GlassFishConfi
+gBean.org.glassfish.jdbc.c
+onfig.JdbcConnectionPool(d
+atasource-classname=org.ap
+ache.derby.jdbc.EmbeddedXA
+DataSource,name=__TimerPoo
+l,res-type=javax.sql.XADat
+aSource), GlassFishConfigB
+ean.org.glassfish.jdbc.con
+fig.JdbcConnectionPool(is-
+isolation-level-guaranteed
+=false,datasource-classnam
+e=org.apache.derby.jdbc.Cl
+ientDataSource,name=DerbyP
+ool,res-type=javax.sql.Dat
+aSource), GlassFishConfigB
+ean.org.glassfish.jdbc.con
+fig.JdbcConnectionPool(dri
+ver-classname=,datasource-
+classname=com.mysql.cj.jdb
+c.MysqlDataSource,name=jta
+_bank_app_pool,res-type=ja
+vax.sql.DataSource), Glass
+FishConfigBean.org.glassfi
+sh.jdbc.config.JdbcResourc
+e(pool-name=jta_bank_app_p
+ool,jndi-name=jdbc/bank_co
+nnection), GlassFishConfig
+Bean.org.glassfish.jdbc.co
+nfig.JdbcConnectionPool(dr
+iver-classname=com.mysql.j
+dbc.Driver,ping=true,datas
+ource-classname=com.mysql.
+cj.jdbc.MysqlDataSource,na
+me=global_trade_pool,res-t
+ype=javax.sql.DataSource),
+ GlassFishConfigBean.org.g
+lassfish.jdbc.config.JdbcR
+esource(pool-name=global_t
+rade_pool,jndi-name=jdbc/g
+lobal_trade)]]]
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:17229:
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:17230:[2026-08-29T
+11:15:16.204737+05:30] 
+[GF 7.0.21] [INFO] 
+[ra.stop-successful] [jaka
+rta.enterprise.resource.re
+sourceadapter.com.sun.ente
+rprise.connectors.service]
+ [tid: _ThreadID=325 
+_ThreadName=Thread-62] 
+[levelValue: 800] [[
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:17231:  RAR7094: 
+__ds_jdbc_ra shutdown 
+successful.]]
+  C:\Users\User\IdeaProjec
+ts\BCD\glassfish7\glassfis
+h\domains\domain1\logs\ser
+ver.log:17232:
+
+
