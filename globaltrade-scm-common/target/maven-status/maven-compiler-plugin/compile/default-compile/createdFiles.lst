@@ -2,6 +2,9 @@ com\globaltrade\scm\common\dto\CustomsDTO.class
 com\globaltrade\scm\common\enums\ShipmentStatus.class
 com\globaltrade\scm\common\exception\SupplyChainRollbackException.class
 com\globaltrade\scm\common\exception\LogisticsSystemException.class
+com\globaltrade\scm\common\enums\ComplianceStatus.class
+com\globaltrade\scm\common\exception\InsufficientStockException.class
 com\globaltrade\scm\common\dto\ShipmentDTO.class
 com\globaltrade\scm\common\enums\UserRole.class
+com\globaltrade\scm\common\exception\CarrierServiceUnavailableException.class
 com\globaltrade\scm\common\dto\VendorAuditDTO.class

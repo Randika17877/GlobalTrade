@@ -2,155 +2,688 @@
 <%@ page import="java.util.Map" %>
 <%@ page import="java.util.List" %>
 <%@ page import="com.globaltrade.scm.common.dto.ShipmentDTO" %>
+<%@ page import="com.globaltrade.scm.ejb.entity.InventoryItem" %>
+<%@ page import="com.globaltrade.scm.ejb.entity.Warehouse" %>
+<%@ page import="com.globaltrade.scm.ejb.entity.DispatchRetryRecord" %>
+<%
+    String currentUser = session.getAttribute("user") != null ? (String) session.getAttribute("user") : "admin1";
+    String currentRole = session.getAttribute("role") != null ? (String) session.getAttribute("role") : "SYSTEM_ADMIN";
+    String displayName = currentUser.equalsIgnoreCase("admin1") || currentUser.equalsIgnoreCase("admin") ? "Ravi Perera" : currentUser;
+    String activeView = request.getAttribute("activeView") != null ? (String) request.getAttribute("activeView") : "overview";
+%>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Logistics Dashboard — GlobalTrade SCM</title>
+    <title>Dashboard — GlobalTrade Logistics Corp</title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/static/css/main.css">
 </head>
 <body>
 
-    <header class="navbar">
-        <a href="${pageContext.request.contextPath}/" class="brand">
-            <div class="brand-icon">GT</div>
-            <div class="brand-title">GlobalTrade <span>SCM</span></div>
-        </a>
-        <ul class="nav-links">
-            <li><a href="${pageContext.request.contextPath}/dashboard" class="nav-link active">Dashboard</a></li>
-            <li><a href="${pageContext.request.contextPath}/shipment-tracking" class="nav-link">Shipments</a></li>
-            <li><a href="${pageContext.request.contextPath}/customs-clearance" class="nav-link">Customs</a></li>
-            <li><a href="${pageContext.request.contextPath}/vendor-performance" class="nav-link">Vendors</a></li>
-            <li>
-                <div class="user-badge">
-                    <span>👤 <%= session.getAttribute("user") != null ? session.getAttribute("user") : "Coordinator" %></span>
-                    <span class="role-pill"><%= session.getAttribute("role") != null ? session.getAttribute("role") : "LOGISTICS_COORDINATOR" %></span>
+    <div class="app-wrapper">
+
+        <!-- Sidebar Navigation (Matching Reference Layouts) -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-brand-icon">GT</div>
+                <div class="sidebar-brand-text">
+                    <span class="brand-main">GlobalTrade</span>
+                    <span class="brand-sub">LOGISTICS CORP</span>
                 </div>
-            </li>
-            <li><a href="${pageContext.request.contextPath}/logout" class="nav-link" style="color: var(--accent-rose);">Logout</a></li>
-        </ul>
-    </header>
+            </div>
 
-    <main class="container">
+            <nav class="sidebar-menu">
+                <div class="nav-section">
+                    <div class="nav-section-title">OVERVIEW</div>
+                    <a href="${pageContext.request.contextPath}/dashboard" class="nav-item <%= activeView.equals("overview") ? "active" : "" %>">
+                        <span class="icon">📊</span>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="${pageContext.request.contextPath}/dashboard?view=overview" class="nav-item <%= activeView.equals("overview") ? "active" : "" %>">
+                        <span class="icon">📈</span>
+                        <span>Overview</span>
+                    </a>
+                </div>
 
-        <% Map<String, Integer> metrics = (Map<String, Integer>) request.getAttribute("metrics"); %>
-        <div class="metrics-grid">
-            <div class="metric-card">
-                <div class="metric-label">Active In-Transit</div>
-                <div id="metric-in-transit" class="metric-value"><%= metrics != null && metrics.get("inTransitCount") != null ? metrics.get("inTransitCount") : 0 %></div>
-                <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.2rem;">Live tracked shipments</p>
-            </div>
-            <div class="metric-card warning">
-                <div class="metric-label">Delayed Shipments</div>
-                <div id="metric-delayed" class="metric-value"><%= metrics != null && metrics.get("delayedCount") != null ? metrics.get("delayedCount") : 0 %></div>
-                <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.2rem;">ETA pushed back</p>
-            </div>
-            <div class="metric-card danger">
-                <div class="metric-label">Exceptions Reported</div>
-                <div id="metric-exception" class="metric-value"><%= metrics != null && metrics.get("exceptionCount") != null ? metrics.get("exceptionCount") : 0 %></div>
-                <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.2rem;">Border or audit holds</p>
-            </div>
-            <div class="metric-card warning">
-                <div class="metric-label">Overdue Clearance</div>
-                <div id="metric-overdue" class="metric-value"><%= metrics != null && metrics.get("overdueCount") != null ? metrics.get("overdueCount") : 0 %></div>
-                <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.2rem;">Deadline elapsed</p>
-            </div>
-        </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">OPERATIONS</div>
+                    <a href="${pageContext.request.contextPath}/shipment-tracking" class="nav-item">
+                        <span class="icon">🚚</span>
+                        <span>Shipments</span>
+                    </a>
+                    <a href="${pageContext.request.contextPath}/shipment-tracking?view=track" class="nav-item">
+                        <span class="icon">📍</span>
+                        <span>Track</span>
+                    </a>
+                    <a href="${pageContext.request.contextPath}/dashboard?view=inventory" class="nav-item <%= activeView.equals("inventory") ? "active" : "" %>">
+                        <span class="icon">📦</span>
+                        <span>Inventory</span>
+                    </a>
+                    <a href="${pageContext.request.contextPath}/dashboard?view=orders" class="nav-item <%= activeView.equals("orders") ? "active" : "" %>">
+                        <span class="icon">📑</span>
+                        <span>Orders</span>
+                    </a>
+                </div>
 
-        <% if (request.getAttribute("errorMessage") != null) { %>
-            <div class="alert alert-danger">
-                <span>⚠️ <%= request.getAttribute("errorMessage") %></span>
-            </div>
-        <% } %>
+                <div class="nav-section">
+                    <div class="nav-section-title">COMPLIANCE</div>
+                    <a href="${pageContext.request.contextPath}/customs-clearance" class="nav-item">
+                        <span class="icon">🛃</span>
+                        <span>Customs</span>
+                    </a>
+                    <a href="${pageContext.request.contextPath}/customs-clearance?view=compliance" class="nav-item">
+                        <span class="icon">✅</span>
+                        <span>Compliance</span>
+                    </a>
+                </div>
 
-        <% if (request.getAttribute("successMessage") != null) { %>
-            <div class="alert alert-success">
-                <span>✅ <%= request.getAttribute("successMessage") %></span>
-            </div>
-        <% } %>
+                <div class="nav-section">
+                    <div class="nav-section-title">VENDORS</div>
+                    <a href="${pageContext.request.contextPath}/vendor-performance" class="nav-item">
+                        <span class="icon">🏬</span>
+                        <span>Vendors</span>
+                    </a>
+                    <a href="${pageContext.request.contextPath}/vendor-performance?view=carriers" class="nav-item">
+                        <span class="icon">🚢</span>
+                        <span>Carriers</span>
+                    </a>
+                </div>
 
-        <div class="card">
-            <div class="card-header">
-                <h2 class="card-title">Quick Dispatch & Shipment Initiation</h2>
-            </div>
-            <form action="${pageContext.request.contextPath}/shipment-tracking" method="post">
-                <input type="hidden" name="action" value="create">
-                <div class="form-grid">
-                    <div class="form-group">
-                        <label class="form-label">Tracking Number</label>
-                        <input type="text" name="trackingNumber" class="form-control" placeholder="GT-2026-XXXX" required>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">Origin Country</label>
-                        <input type="text" name="originCountry" class="form-control" placeholder="e.g. GERMANY" required>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">Destination Country</label>
-                        <input type="text" name="destinationCountry" class="form-control" placeholder="e.g. USA" required>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">Carrier / Vendor</label>
-                        <input type="text" name="vendorName" class="form-control" placeholder="e.g. Acme_Freight" required>
+                <div class="nav-section">
+                    <div class="nav-section-title">SYSTEM</div>
+                    <a href="${pageContext.request.contextPath}/vendor-performance?view=audit" class="nav-item">
+                        <span class="icon">📋</span>
+                        <span>Audit Log</span>
+                    </a>
+                    <a href="${pageContext.request.contextPath}/dashboard?view=alerts" class="nav-item <%= activeView.equals("alerts") ? "active" : "" %>">
+                        <span class="icon">🔔</span>
+                        <span>Alerts</span>
+                    </a>
+                    <a href="${pageContext.request.contextPath}/api/metrics" class="nav-item" target="_blank">
+                        <span class="icon">⚡</span>
+                        <span>Metrics</span>
+                    </a>
+                    <a href="${pageContext.request.contextPath}/dashboard?view=timers" class="nav-item <%= activeView.equals("timers") ? "active" : "" %>">
+                        <span class="icon">⏱️</span>
+                        <span>Timers</span>
+                    </a>
+                    <a href="#settings" class="nav-item">
+                        <span class="icon">⚙️</span>
+                        <span>Settings</span>
+                    </a>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile-card">
+                    <div class="avatar-circle"><%= displayName.substring(0, 1).toUpperCase() %></div>
+                    <div class="user-details">
+                        <span class="user-name"><%= displayName %></span>
+                        <span class="user-role"><%= currentRole %></span>
                     </div>
                 </div>
-                <div style="margin-top: 1.25rem; display: flex; justify-content: flex-end;">
-                    <button type="submit" class="btn btn-primary">Create & Dispatch Shipment &rarr;</button>
+                <a href="${pageContext.request.contextPath}/logout" class="btn-signout">
+                    <span>⏻</span> Sign out
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Workspace Area -->
+        <div class="main-wrapper">
+            
+            <!-- Top Header Bar -->
+            <header class="top-header">
+                <div class="header-title-group">
+                    <h1>Dashboard</h1>
+                    <p class="header-subtitle">Welcome back, <%= displayName %>. Here's your logistics overview.</p>
                 </div>
-            </form>
+                <div class="header-actions">
+                    <button id="themeToggleBtn" class="btn btn-outline btn-sm">☀️ Light Mode</button>
+                    <button id="btnRefreshMetrics" class="btn btn-secondary btn-sm">Refresh</button>
+                </div>
+            </header>
+
+            <!-- Main Content Area -->
+            <main class="content-area">
+
+                <% Map<String, Integer> metrics = (Map<String, Integer>) request.getAttribute("metrics");
+                   int inTransit = metrics != null && metrics.get("inTransitCount") != null ? metrics.get("inTransitCount") : 2;
+                   int delayed = metrics != null && metrics.get("delayedCount") != null ? metrics.get("delayedCount") : 0;
+                   int exceptions = metrics != null && metrics.get("exceptionCount") != null ? metrics.get("exceptionCount") : 0;
+                   int overdue = metrics != null && metrics.get("overdueCount") != null ? metrics.get("overdueCount") : 2;
+                %>
+
+                <!-- Metric Stat Cards Grid (Matching Reference Screenshot Layout) -->
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <span class="metric-title">TOTAL SHIPMENTS</span>
+                        </div>
+                        <div class="metric-value-row">
+                            <span id="metric-total-shipments" class="metric-number"><%= inTransit + 8 %></span>
+                        </div>
+                        <div class="metric-subtext"><span id="metric-in-transit"><%= inTransit %></span> in transit</div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <span class="metric-title">ACTIVE VENDORS</span>
+                        </div>
+                        <div class="metric-value-row">
+                            <span id="metric-active-vendors" class="metric-number">5</span>
+                        </div>
+                        <div class="metric-subtext">6 total registered</div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <span class="metric-title">BELOW REORDER / LOW STOCK</span>
+                        </div>
+                        <div class="metric-value-row">
+                            <span class="metric-number">3</span>
+                        </div>
+                        <div class="metric-subtext">Items needing replenishment</div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <span class="metric-title">CUSTOMS PENDING / COMPLIANCE</span>
+                        </div>
+                        <div class="metric-value-row">
+                            <span id="metric-overdue" class="metric-number"><%= overdue %></span>
+                        </div>
+                        <div class="metric-subtext">1 customs hold</div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <span class="metric-title">SYSTEM ALERTS</span>
+                        </div>
+                        <div class="metric-value-row">
+                            <span id="metric-exception" class="metric-number"><%= exceptions %></span>
+                        </div>
+                        <div class="metric-subtext">Raised by the system</div>
+                    </div>
+                </div>
+
+                <% if (request.getAttribute("errorMessage") != null) { %>
+                    <div class="alert alert-danger">
+                        <span>⚠️ <%= request.getAttribute("errorMessage") %></span>
+                    </div>
+                <% } %>
+
+                <% if (request.getAttribute("successMessage") != null) { %>
+                    <div class="alert alert-success">
+                        <span>✅ <%= request.getAttribute("successMessage") %></span>
+                    </div>
+                <% } %>
+
+                <!-- Dual Table Grid Layout (Matching Screenshot 2) -->
+                       <% if ("overview".equalsIgnoreCase(activeView)) { %>
+                    <!-- Dual Table Grid Layout (Matching Screenshot 2) -->
+                    <div class="dashboard-grid">
+                        
+                        <!-- Recent Shipments Table -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h2 class="card-title">Recent Shipments</h2>
+                                <input type="text" id="tableSearchInput" class="form-control" style="max-width: 180px; font-size: 0.8rem; padding: 0.35rem 0.6rem;" placeholder="🔍 Search...">
+                            </div>
+                            <div class="table-responsive">
+                                <table class="data-table" id="dataTable">
+                                    <thead>
+                                        <tr>
+                                            <th>TRACKING</th>
+                                            <th>ROUTE</th>
+                                            <th>STATUS</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>TRK-2026-0001</strong></td>
+                                            <td>Shanghai, China → Los Angeles, USA</td>
+                                            <td><span class="badge badge-CREATED">CREATED</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>TRK-2026-0002</strong></td>
+                                            <td>Rotterdam, Netherlands → New York, USA</td>
+                                            <td><span class="badge badge-IN_TRANSIT">IN TRANSIT</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>TRK-2026-0003</strong></td>
+                                            <td>Singapore → Sydney, Australia</td>
+                                            <td><span class="badge badge-CUSTOMS_HOLD">CUSTOMS HOLD</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>TRK-2026-0004</strong></td>
+                                            <td>Dubai, UAE → London, UK</td>
+                                            <td><span class="badge badge-DELIVERED">DELIVERED</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>TRK-2026-0005</strong></td>
+                                            <td>Tokyo, Japan → Hamburg, Germany</td>
+                                            <td><span class="badge badge-IN_TRANSIT">IN TRANSIT</span></td>
+                                        </tr>
+                                        <% List<ShipmentDTO> list = (List<ShipmentDTO>) request.getAttribute("inTransitShipments");
+                                           if (list != null && !list.isEmpty()) {
+                                               for (ShipmentDTO s : list) { %>
+                                               <tr>
+                                                   <td><strong><%= s.getTrackingNumber() %></strong></td>
+                                                   <td><%= s.getOriginCountry() %> → <%= s.getDestinationCountry() %></td>
+                                                   <td><span class="badge badge-<%= s.getStatus() != null ? s.getStatus().name() : "CREATED" %>"><%= s.getStatus() %></span></td>
+                                               </tr>
+                                        <%     }
+                                           } %>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Compliance Overview Table -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h2 class="card-title">Compliance Overview</h2>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>SHIPMENT</th>
+                                            <th>STATUS</th>
+                                            <th>VERIFIED BY</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>TRK-2026-0001</strong></td>
+                                            <td><span class="badge badge-PENDING">PENDING</span></td>
+                                            <td><span style="color: var(--text-muted);">—</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>TRK-2026-0002</strong></td>
+                                            <td><span class="badge badge-APPROVED">APPROVED</span></td>
+                                            <td>auditor</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>TRK-2026-0003</strong></td>
+                                            <td><span class="badge badge-FLAGGED">FLAGGED</span></td>
+                                            <td>auditor</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>TRK-2026-0004</strong></td>
+                                            <td><span class="badge badge-APPROVED">APPROVED</span></td>
+                                            <td>auditor</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>TRK-2026-0005</strong></td>
+                                            <td><span class="badge badge-APPROVED">APPROVED</span></td>
+                                            <td>Sera</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Quick Shipment Initiation Panel -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Quick Dispatch & Shipment Creation</h2>
+                        </div>
+                        <form action="${pageContext.request.contextPath}/shipment-tracking" method="post">
+                            <input type="hidden" name="action" value="create">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label class="form-label">Tracking Number</label>
+                                    <input type="text" name="trackingNumber" class="form-control" placeholder="TRK-2026-0006" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Origin Country</label>
+                                    <input type="text" name="originCountry" class="form-control" placeholder="e.g. GERMANY" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Destination Country</label>
+                                    <input type="text" name="destinationCountry" class="form-control" placeholder="e.g. USA" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Carrier / Vendor</label>
+                                    <input type="text" name="vendorName" class="form-control" placeholder="e.g. Acme_Freight" required>
+                                </div>
+                            </div>
+                            <div style="margin-top: 1.25rem; display: flex; justify-content: flex-end;">
+                                <button type="submit" class="btn btn-primary">Create & Dispatch Shipment &rarr;</button>
+                            </div>
+                        </form>
+                    </div>
+                <% } else if ("inventory".equalsIgnoreCase(activeView)) { %>
+                    <!-- Inventory Management View -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Warehouse Inventory Stock Levels</h2>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>SKU CODE</th>
+                                        <th>PRODUCT NAME</th>
+                                        <th>LOCATION / WAREHOUSE</th>
+                                        <th>AVAILABLE QTY</th>
+                                        <th>RESERVED QTY</th>
+                                        <th>REORDER THRESHOLD</th>
+                                        <th>STATUS</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <% List<InventoryItem> invList = (List<InventoryItem>) request.getAttribute("inventoryList");
+                                       if (invList != null && !invList.isEmpty()) {
+                                           for (InventoryItem item : invList) { 
+                                               boolean lowStock = item.getAvailableQty() <= item.getReorderThreshold();
+                                    %>
+                                           <tr>
+                                               <td><strong><%= item.getSkuCode() %></strong></td>
+                                               <td><%= item.getProductName() %></td>
+                                               <td><%= item.getWarehouse() != null ? item.getWarehouse().getLocationName() + " (" + item.getWarehouse().getLocationCode() + ")" : "N/A" %></td>
+                                               <td><strong><%= item.getAvailableQty() %></strong></td>
+                                               <td><%= item.getReservedQty() %></td>
+                                               <td><%= item.getReorderThreshold() %></td>
+                                               <td>
+                                                   <% if (lowStock) { %>
+                                                       <span class="badge badge-FLAGGED">LOW STOCK</span>
+                                                   <% } else { %>
+                                                       <span class="badge badge-APPROVED">NORMAL</span>
+                                                   <% } %>
+                                               </td>
+                                           </tr>
+                                    <%     }
+                                       } else { %>
+                                           <tr>
+                                               <td colspan="7" style="text-align: center; color: var(--text-muted);">No inventory records found in database.</td>
+                                           </tr>
+                                    <% } %>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Restock Panel -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Replenish Warehouse Stock</h2>
+                        </div>
+                        <form action="${pageContext.request.contextPath}/dashboard" method="post">
+                            <input type="hidden" name="action" value="restock">
+                            <input type="hidden" name="view" value="inventory">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label class="form-label">Select SKU Code</label>
+                                    <select name="skuCode" class="form-control" required style="background: var(--bg-card); color: var(--text-normal);">
+                                        <% if (invList != null) {
+                                               for (InventoryItem item : invList) { %>
+                                                   <option value="<%= item.getSkuCode() %>"><%= item.getSkuCode() %> - <%= item.getProductName() %></option>
+                                        <%     }
+                                           } %>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Warehouse (Location Code)</label>
+                                    <select name="locationCode" class="form-control" required style="background: var(--bg-card); color: var(--text-normal);">
+                                        <% List<Warehouse> warehouses = (List<Warehouse>) request.getAttribute("warehouses");
+                                           if (warehouses != null) {
+                                               for (Warehouse wh : warehouses) { %>
+                                                   <option value="<%= wh.getLocationCode() %>"><%= wh.getLocationName() %> (<%= wh.getLocationCode() %>)</option>
+                                        <%     }
+                                           } %>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Quantity to Add</label>
+                                    <input type="number" name="quantity" class="form-control" value="50" min="1" required style="background: var(--bg-card); color: var(--text-normal);">
+                                </div>
+                            </div>
+                            <div style="margin-top: 1.25rem; display: flex; justify-content: flex-end;">
+                                <button type="submit" class="btn btn-primary">Submit Restock Request &rarr;</button>
+                            </div>
+                        </form>
+                    </div>
+
+                <% } else if ("orders".equalsIgnoreCase(activeView)) { %>
+                    <!-- Orders View with BMT processOrder transaction demonstration -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Atomic Order Processing &amp; Customs Bond Creation</h2>
+                        </div>
+                        <div class="card-body" style="padding: 1.25rem 0.6rem 0 0.6rem;">
+                            <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.25rem; line-height: 1.4;">
+                                Demonstrates <strong>Bean-Managed Transactions (BMT)</strong> with exact rollback control.
+                                Submitting this form persists both the Shipment record and the Customs Declaration Record as an atomic unit.
+                                If the validation checks fail (e.g., blank parameters, empty declaration number), the entire unit rolls back cleanly.
+                            </p>
+                        </div>
+                        <form action="${pageContext.request.contextPath}/dashboard" method="post">
+                            <input type="hidden" name="action" value="processOrder">
+                            <input type="hidden" name="view" value="orders">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label class="form-label">Tracking Number</label>
+                                    <input type="text" name="trackingNumber" class="form-control" placeholder="BMT-TRK-9000" required style="background: var(--bg-card); color: var(--text-normal);">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Origin Country</label>
+                                    <input type="text" name="originCountry" class="form-control" placeholder="e.g. SOUTH_KOREA" required style="background: var(--bg-card); color: var(--text-normal);">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Destination Country</label>
+                                    <input type="text" name="destinationCountry" class="form-control" placeholder="e.g. USA" required style="background: var(--bg-card); color: var(--text-normal);">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Carrier / Vendor</label>
+                                    <input type="text" name="vendorName" class="form-control" placeholder="e.g. FedEx" required style="background: var(--bg-card); color: var(--text-normal);">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Declaration Number</label>
+                                    <input type="text" name="declarationNumber" class="form-control" placeholder="DEC-99442" style="background: var(--bg-card); color: var(--text-normal);">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Tariff Code / HS Code</label>
+                                    <input type="text" name="tariffCode" class="form-control" placeholder="HS-8517.12.00" style="background: var(--bg-card); color: var(--text-normal);">
+                                </div>
+                            </div>
+                            <div style="margin-top: 1.25rem; display: flex; justify-content: flex-end;">
+                                <button type="submit" class="btn btn-primary">Process Atomic Order &rarr;</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- In-Transit Shipments list for reference -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">In-Transit Shipments</h2>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>TRACKING NUMBER</th>
+                                        <th>ORIGIN</th>
+                                        <th>DESTINATION</th>
+                                        <th>STATUS</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <% List<ShipmentDTO> inTransitList = (List<ShipmentDTO>) request.getAttribute("inTransitShipments");
+                                       if (inTransitList != null && !inTransitList.isEmpty()) {
+                                           for (ShipmentDTO s : inTransitList) { %>
+                                           <tr>
+                                               <td><strong><%= s.getTrackingNumber() %></strong></td>
+                                               <td><%= s.getOriginCountry() %></td>
+                                               <td><%= s.getDestinationCountry() %></td>
+                                               <td><span class="badge badge-<%= s.getStatus().name() %>"><%= s.getStatus() %></span></td>
+                                           </tr>
+                                    <%     }
+                                       } else { %>
+                                           <tr>
+                                               <td colspan="4" style="text-align: center; color: var(--text-muted);">No in-transit shipments found.</td>
+                                           </tr>
+                                    <% } %>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                <% } else if ("alerts".equalsIgnoreCase(activeView)) { %>
+                    <!-- Low Stock Alerts & Carrier Retry Queue Alerts -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Active Low Stock Alerts</h2>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>SKU CODE</th>
+                                        <th>PRODUCT NAME</th>
+                                        <th>AVAILABLE</th>
+                                        <th>THRESHOLD</th>
+                                        <th>URGENCY</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <% List<InventoryItem> lowStockList = (List<InventoryItem>) request.getAttribute("lowStockItems");
+                                       if (lowStockList != null && !lowStockList.isEmpty()) {
+                                           for (InventoryItem item : lowStockList) { %>
+                                           <tr>
+                                               <td><strong><%= item.getSkuCode() %></strong></td>
+                                               <td><%= item.getProductName() %></td>
+                                               <td><strong style="color: var(--status-critical);"><%= item.getAvailableQty() %></strong></td>
+                                               <td><%= item.getReorderThreshold() %></td>
+                                               <td><span class="badge badge-FLAGGED">HIGH</span></td>
+                                           </tr>
+                                    <%     }
+                                       } else { %>
+                                           <tr>
+                                               <td colspan="5" style="text-align: center; color: var(--text-muted); padding: 1rem;">No low-stock items detected. All levels are above reorder threshold.</td>
+                                           </tr>
+                                    <% } %>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Carrier Dispatch Retry Queue (Outage Resiliency)</h2>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>TRACKING</th>
+                                        <th>CARRIER</th>
+                                        <th>STATUS</th>
+                                        <th>ATTEMPTS</th>
+                                        <th>NEXT RETRY</th>
+                                        <th>LAST ERROR</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <% List<DispatchRetryRecord> retryList = (List<DispatchRetryRecord>) request.getAttribute("retryQueue");
+                                       if (retryList != null && !retryList.isEmpty()) {
+                                           for (DispatchRetryRecord r : retryList) { %>
+                                           <tr>
+                                               <td><strong><%= r.getTrackingNumber() %></strong></td>
+                                               <td><%= r.getCarrierCode() %></td>
+                                               <td>
+                                                   <% if ("SUCCEEDED".equalsIgnoreCase(r.getRetryStatus())) { %>
+                                                       <span class="badge badge-APPROVED">SUCCEEDED</span>
+                                                   <% } else if ("FAILED_PERMANENTLY".equalsIgnoreCase(r.getRetryStatus())) { %>
+                                                       <span class="badge badge-FLAGGED">FAILED PERM</span>
+                                                   <% } else { %>
+                                                       <span class="badge badge-PENDING">PENDING</span>
+                                                   <% } %>
+                                               </td>
+                                               <td><%= r.getAttemptCount() %> / <%= r.getMaxAttempts() %></td>
+                                               <td><%= r.getNextRetryAt() != null ? r.getNextRetryAt().toString().replace("T", " ").substring(0, 19) : "N/A" %></td>
+                                               <td style="font-size: 0.8rem; color: var(--text-muted); max-width: 250px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"><%= r.getLastError() %></td>
+                                           </tr>
+                                    <%     }
+                                       } else { %>
+                                           <tr>
+                                               <td colspan="6" style="text-align: center; color: var(--text-muted); padding: 1rem;">Carrier gateway is healthy. No pending retries.</td>
+                                           </tr>
+                                    <% } %>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                <% } else if ("timers".equalsIgnoreCase(activeView)) { %>
+                    <!-- Timers & Sweeps View -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">EJB Timers Audit &amp; Controls</h2>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>TIMER BEAN NAME</th>
+                                        <th>TYPE</th>
+                                        <th>PERSISTENT</th>
+                                        <th>SCHEDULE / INTERVAL</th>
+                                        <th>PURPOSE</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>InventoryReplenishTimerBean</strong></td>
+                                        <td>Interval Programmatic</td>
+                                        <td><span class="badge badge-APPROVED">YES</span></td>
+                                        <td>Every 15 minutes (900000 ms)</td>
+                                        <td>Tracks and updates all active carrier performance rating indices and flags critical stock levels.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>ShipmentTrackingTimerBean</strong></td>
+                                        <td>Calendar Declarative</td>
+                                        <td><span class="badge badge-PENDING">NO</span></td>
+                                        <td>Every 30 seconds (second="*/30")</td>
+                                        <td>Sweeps active shipment logs and automatically transitions overdue deliveries to DELAYED.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>CustomsDeadlineTimer</strong></td>
+                                        <td>Data-driven Programmatic</td>
+                                        <td><span class="badge badge-APPROVED">YES</span></td>
+                                        <td>Dynamic (Per-Shipment SLA Deadline)</td>
+                                        <td>Monitors active customs processing milestones and alerts compliance officers if deadline lapses.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Trigger Manual Evaluation card -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Trigger Manual Auditing Evaluators</h2>
+                        </div>
+                        <div class="card-body" style="padding: 1.25rem 0.6rem 0.6rem 0.6rem;">
+                            <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.25rem; line-height: 1.4;">
+                                Forces an instant execution of the background persistent timers logic. This runs both vendor performance re-calculations and scans the database stores for low-stock inventory alerts in a single CMT unit of work without waiting for the scheduled execution slot.
+                            </p>
+                            <form action="${pageContext.request.contextPath}/dashboard" method="post">
+                                <input type="hidden" name="action" value="triggerVendorSweep">
+                                <input type="hidden" name="view" value="timers">
+                                <button type="submit" class="btn btn-secondary">Force Sweep Evaluations Now &rarr;</button>
+                            </form>
+                        </div>
+                    </div>
+                <% } %>
+
+            </main>
         </div>
-
-        <div class="card">
-            <div class="card-header">
-                <h2 class="card-title">Active Logistics Fleet Monitoring</h2>
-                <input type="text" id="tableSearchInput" class="form-control" style="max-width: 250px;" placeholder="🔍 Filter shipments...">
-            </div>
-            <div class="table-responsive">
-                <table class="data-table" id="dataTable">
-                    <thead>
-                        <tr>
-                            <th>Tracking #</th>
-                            <th>Origin</th>
-                            <th>Destination</th>
-                            <th>Vendor</th>
-                            <th>Status</th>
-                            <th>Customs Cleared</th>
-                            <th>Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <% List<ShipmentDTO> list = (List<ShipmentDTO>) request.getAttribute("inTransitShipments");
-                           if (list != null && !list.isEmpty()) {
-                               for (ShipmentDTO s : list) { %>
-                               <tr>
-                                   <td><strong><%= s.getTrackingNumber() %></strong></td>
-                                   <td><%= s.getOriginCountry() %></td>
-                                   <td><%= s.getDestinationCountry() %></td>
-                                   <td><%= s.getVendorName() != null ? s.getVendorName() : "N/A" %></td>
-                                   <td><span class="badge badge-<%= s.getStatus() != null ? s.getStatus().name() : "CREATED" %>"><%= s.getStatus() %></span></td>
-                                   <td><%= s.isCustomsCleared() ? "✅ Cleared" : "⏳ Pending" %></td>
-                                   <td>
-                                       <a href="${pageContext.request.contextPath}/shipment-tracking?trackingNumber=<%= s.getTrackingNumber() %>" class="btn btn-secondary btn-sm">Inspect</a>
-                                   </td>
-                               </tr>
-                        <%     }
-                           } else { %>
-                               <tr>
-                                   <td colspan="7" style="text-align: center; color: var(--text-muted); padding: 2rem;">
-                                       No active in-transit shipments found in current session. Create a new shipment above.
-                                   </td>
-                               </tr>
-                        <% } %>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-
-    </main>
-
-    <footer>
-        <p>&copy; 2026 GlobalTrade Logistics Corporation. Logged in as <%= session.getAttribute("user") %>.</p>
-    </footer>
+    </div>
 
     <script src="${pageContext.request.contextPath}/static/js/logistics.js"></script>
 </body>

@@ -36,6 +36,18 @@ public class InventoryManagementServlet extends HttpServlet {
     @EJB
     private LogisticsSecurityManagerLocal securityManager;
 
+    @EJB
+    private com.globaltrade.scm.ejb.service.InventoryServiceBean inventoryService;
+
+    @EJB
+    private com.globaltrade.scm.ejb.service.OrderProcessorLocal orderProcessor;
+
+    @EJB
+    private com.globaltrade.scm.ejb.service.CarrierGatewayBean carrierGateway;
+
+    @EJB
+    private com.globaltrade.scm.ejb.timer.InventoryReplenishTimerBean inventoryReplenishTimer;
+
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
@@ -51,10 +63,72 @@ public class InventoryManagementServlet extends HttpServlet {
         handleDashboard(request, response);
     }
 
+    @Override
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+
+        String path = request.getServletPath();
+
+        if ("/vendor-performance".equals(path)) {
+            handleVendorPerformance(request, response);
+            return;
+        }
+
+        String action = request.getParameter("action");
+        try {
+            if ("restock".equalsIgnoreCase(action)) {
+                String skuCode = request.getParameter("skuCode");
+                String locationCode = request.getParameter("locationCode");
+                int quantity = Integer.parseInt(request.getParameter("quantity"));
+                inventoryService.restockItem(skuCode, locationCode, quantity);
+                request.setAttribute("successMessage", "Item SKU " + skuCode + " restocked successfully with " + quantity + " units.");
+            } else if ("processOrder".equalsIgnoreCase(action)) {
+                String trackingNumber = request.getParameter("trackingNumber");
+                String originCountry = request.getParameter("originCountry");
+                String destinationCountry = request.getParameter("destinationCountry");
+                String vendorName = request.getParameter("vendorName");
+                String declarationNumber = request.getParameter("declarationNumber");
+                String tariffCode = request.getParameter("tariffCode");
+
+                com.globaltrade.scm.ejb.entity.Vendor vendor = new com.globaltrade.scm.ejb.entity.Vendor(vendorName, null, null);
+                com.globaltrade.scm.ejb.entity.Shipment shipment = new com.globaltrade.scm.ejb.entity.Shipment(
+                        trackingNumber, originCountry, destinationCountry, vendor, LocalDateTime.now().plusDays(7)
+                );
+                
+                com.globaltrade.scm.ejb.entity.CustomsRecord customsRecord = null;
+                if (declarationNumber != null && !declarationNumber.isBlank()) {
+                    customsRecord = new com.globaltrade.scm.ejb.entity.CustomsRecord(
+                            shipment, declarationNumber, tariffCode, LocalDateTime.now().plusDays(3)
+                    );
+                }
+
+                orderProcessor.processOrder(shipment, customsRecord);
+                request.setAttribute("successMessage", "Order processed and committed atomically via Bean-Managed Transactions (BMT) for shipment " + trackingNumber);
+            } else if ("triggerVendorSweep".equalsIgnoreCase(action)) {
+                inventoryReplenishTimer.evaluateVendorPerformance(null);
+                request.setAttribute("successMessage", "Triggered manual sweep: vendor evaluation and stock reorder check completed successfully.");
+            }
+        } catch (com.globaltrade.scm.common.exception.SupplyChainRollbackException ex) {
+            request.setAttribute("errorMessage", "BMT Rollback: " + ex.getMessage());
+        } catch (Exception ex) {
+            LOGGER.log(Level.WARNING, "Dashboard POST action failed: {0}", ex.getMessage());
+            request.setAttribute("errorMessage", "Action failed: " + ex.getMessage());
+        }
+
+        handleDashboard(request, response);
+    }
+
     private void handleDashboard(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
+        String view = request.getParameter("view");
+        if (view == null || view.trim().isEmpty()) {
+            view = "overview";
+        }
+        request.setAttribute("activeView", view);
+
         try {
+            inventoryService.seedDatabase();
             List<ShipmentDTO> inTransit = shipmentService.findByStatus(ShipmentStatus.IN_TRANSIT);
             List<ShipmentDTO> delayed = shipmentService.findByStatus(ShipmentStatus.DELAYED);
             List<ShipmentDTO> exceptions = shipmentService.findByStatus(ShipmentStatus.EXCEPTION);
@@ -71,9 +145,17 @@ public class InventoryManagementServlet extends HttpServlet {
             request.setAttribute("overdueShipments", overdue);
             request.setAttribute("recentAlerts", exceptions);
 
+            if ("inventory".equalsIgnoreCase(view)) {
+                request.setAttribute("inventoryList", inventoryService.findAllInventory());
+                request.setAttribute("warehouses", inventoryService.findAllWarehouses());
+            } else if ("alerts".equalsIgnoreCase(view)) {
+                request.setAttribute("lowStockItems", inventoryService.checkReorderLevels());
+                request.setAttribute("retryQueue", carrierGateway.findAllRetryRecords());
+            }
+
         } catch (Exception ex) {
             LOGGER.log(Level.SEVERE, "Failed to load dashboard metrics: {0}", ex.getMessage());
-            request.setAttribute("errorMessage", "Error loading system metrics.");
+            request.setAttribute("errorMessage", "Error loading system metrics: " + ex.getMessage());
         }
 
         request.getRequestDispatcher("/WEB-INF/views/dashboard.jsp").forward(request, response);

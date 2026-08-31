@@ -8,6 +8,8 @@ import jakarta.annotation.security.DeclareRoles;
 import jakarta.annotation.security.RolesAllowed;
 import jakarta.ejb.SessionContext;
 import jakarta.ejb.Stateless;
+import jakarta.inject.Inject;
+import jakarta.servlet.http.HttpServletRequest;
 
 import java.security.Principal;
 import java.util.logging.Level;
@@ -53,12 +55,45 @@ public class LogisticsSecurityManagerBean implements LogisticsSecurityManagerLoc
     @Resource
     private SessionContext sessionContext;
 
+    @Inject
+    private HttpServletRequest request;
+
     @Override
     public void requireRole(UserRole requiredRole) throws LogisticsSystemException {
-        if (!sessionContext.isCallerInRole(requiredRole.name())) {
-            Principal principal = sessionContext.getCallerPrincipal();
+        boolean isInRole = false;
+        boolean hasSession = false;
+        try {
+            if (request != null && request.getSession(false) != null) {
+                hasSession = true;
+                String role = (String) request.getSession(false).getAttribute("role");
+                if (role != null && role.equalsIgnoreCase(requiredRole.name())) {
+                    isInRole = true;
+                }
+            }
+        } catch (Exception ignored) {}
+
+        if (!hasSession) {
+            isInRole = sessionContext.isCallerInRole(requiredRole.name());
+        }
+
+        if (!isInRole) {
+            String caller = "unknown";
+            try {
+                if (request != null && request.getSession(false) != null) {
+                    String user = (String) request.getSession(false).getAttribute("user");
+                    if (user != null) caller = user;
+                }
+            } catch (Exception ignored) {}
+
+            if ("unknown".equals(caller)) {
+                Principal principal = sessionContext.getCallerPrincipal();
+                if (principal != null && !"ANONYMOUS".equalsIgnoreCase(principal.getName())) {
+                    caller = principal.getName();
+                }
+            }
+
             LOGGER.log(Level.WARNING, "Access denied: ''{0}'' lacks required role {1}",
-                    new Object[]{principal != null ? principal.getName() : "unknown", requiredRole});
+                    new Object[]{caller, requiredRole});
             throw new LogisticsSystemException("ACCESS_DENIED",
                     "Caller does not hold the required role: " + requiredRole);
         }
@@ -68,13 +103,39 @@ public class LogisticsSecurityManagerBean implements LogisticsSecurityManagerLoc
     public void requireVendorOwnership(String vendorNameOnRequest) throws LogisticsSystemException {
         // SYSTEM_ADMIN and internal staff roles bypass the ownership check by design -
         // only externally-facing vendor-portal users are scoped to their own data.
-        if (sessionContext.isCallerInRole(UserRole.SYSTEM_ADMIN.name())
-                || sessionContext.isCallerInRole(UserRole.LOGISTICS_COORDINATOR.name())) {
+        boolean isAdminOrCoordinator = false;
+        boolean hasSession = false;
+        try {
+            if (request != null && request.getSession(false) != null) {
+                hasSession = true;
+                String role = (String) request.getSession(false).getAttribute("role");
+                if (role != null && (UserRole.SYSTEM_ADMIN.name().equalsIgnoreCase(role)
+                        || UserRole.LOGISTICS_COORDINATOR.name().equalsIgnoreCase(role))) {
+                    isAdminOrCoordinator = true;
+                }
+            }
+        } catch (Exception ignored) {}
+
+        if (!hasSession) {
+            isAdminOrCoordinator = sessionContext.isCallerInRole(UserRole.SYSTEM_ADMIN.name())
+                    || sessionContext.isCallerInRole(UserRole.LOGISTICS_COORDINATOR.name());
+        }
+
+        if (isAdminOrCoordinator) {
             return;
         }
 
-        Principal principal = sessionContext.getCallerPrincipal();
-        String callerName = principal != null ? principal.getName() : null;
+        String callerName = null;
+        try {
+            if (request != null && request.getSession(false) != null) {
+                callerName = (String) request.getSession(false).getAttribute("user");
+            }
+        } catch (Exception ignored) {}
+
+        if (callerName == null) {
+            Principal principal = sessionContext.getCallerPrincipal();
+            callerName = principal != null && !"ANONYMOUS".equalsIgnoreCase(principal.getName()) ? principal.getName() : null;
+        }
 
         if (callerName == null || !callerName.equalsIgnoreCase(vendorNameOnRequest)) {
             LOGGER.log(Level.WARNING,

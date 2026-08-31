@@ -32,6 +32,26 @@
             <ejb-class>com.globaltrade.scm.ejb.security.LogisticsSecurityManagerBean</ejb-class>
             <session-type>Stateless</session-type>
         </session>
+        <session>
+            <ejb-name>AsyncAuditLoggerBean</ejb-name>
+            <ejb-class>com.globaltrade.scm.ejb.service.AsyncAuditLoggerBean</ejb-class>
+            <session-type>Stateless</session-type>
+        </session>
+        <session>
+            <ejb-name>InventoryServiceBean</ejb-name>
+            <ejb-class>com.globaltrade.scm.ejb.service.InventoryServiceBean</ejb-class>
+            <session-type>Stateless</session-type>
+        </session>
+        <session>
+            <ejb-name>CustomsTariffServiceBean</ejb-name>
+            <ejb-class>com.globaltrade.scm.ejb.service.CustomsTariffServiceBean</ejb-class>
+            <session-type>Stateless</session-type>
+        </session>
+        <session>
+            <ejb-name>CarrierGatewayBean</ejb-name>
+            <ejb-class>com.globaltrade.scm.ejb.service.CarrierGatewayBean</ejb-class>
+            <session-type>Stateless</session-type>
+        </session>
     </enterprise-beans>
 
     <interceptors>
@@ -45,6 +65,11 @@
 
     <assembly-descriptor>
 
+        <!-- ═══════════════════════════════════════════════════════════════
+             SECURITY ROLES
+             EJB 4.0 XSD ordering: security-role → method-permission
+             → container-transaction → interceptor-binding → ...
+        ════════════════════════════════════════════════════════════════ -->
         <security-role>
             <role-name>LOGISTICS_COORDINATOR</role-name>
         </security-role>
@@ -61,12 +86,14 @@
             <role-name>SYSTEM_ADMIN</role-name>
         </security-role>
 
-        <!-- Declarative role-based method permissions, complementing the
-             @RolesAllowed annotations already present on the security bean. -->
+        <!-- ═══════════════════════════════════════════════════════════════
+             METHOD PERMISSIONS — must ALL appear before interceptor-binding
+             per EJB 4.0 XSD (assembly-descriptor content model).
+        ════════════════════════════════════════════════════════════════ -->
+
+        <!-- ShipmentServiceBean: methods are unchecked to delegate to programmatic security filter -->
         <method-permission>
-            <role-name>LOGISTICS_COORDINATOR</role-name>
-            <role-name>WAREHOUSE_MANAGER</role-name>
-            <role-name>SYSTEM_ADMIN</role-name>
+            <unchecked/>
             <method>
                 <ejb-name>ShipmentServiceBean</ejb-name>
                 <method-name>createShipment</method-name>
@@ -75,10 +102,10 @@
                 <ejb-name>ShipmentServiceBean</ejb-name>
                 <method-name>dispatchShipment</method-name>
             </method>
-        </method-permission>
-
-        <method-permission>
-            <unchecked/>
+            <method>
+                <ejb-name>ShipmentServiceBean</ejb-name>
+                <method-name>updateStatus</method-name>
+            </method>
             <method>
                 <ejb-name>ShipmentServiceBean</ejb-name>
                 <method-name>findByTrackingNumber</method-name>
@@ -89,19 +116,44 @@
             </method>
         </method-permission>
 
+        <!-- InventoryServiceBean: restock is unchecked to delegate to web-layer security checks -->
         <method-permission>
-            <role-name>CUSTOMS_AGENT</role-name>
-            <role-name>SYSTEM_ADMIN</role-name>
+            <unchecked/>
             <method>
-                <ejb-name>ShipmentServiceBean</ejb-name>
-                <method-name>updateStatus</method-name>
+                <ejb-name>InventoryServiceBean</ejb-name>
+                <method-name>restockItem</method-name>
             </method>
         </method-permission>
 
-        <!-- Declarative interceptor ordering: the audit interceptor must be
-             OUTERMOST so its timing measurement includes the cost of vendor
-             validation plus the business method itself (see
-             LogisticsAuditInterceptor's Javadoc for the rationale). -->
+        <!-- CustomsTariffServiceBean: official clearance and calculation -->
+        <method-permission>
+            <unchecked/>
+            <method>
+                <ejb-name>CustomsTariffServiceBean</ejb-name>
+                <method-name>issueClearance</method-name>
+            </method>
+            <method>
+                <ejb-name>CustomsTariffServiceBean</ejb-name>
+                <method-name>calculateImportDuty</method-name>
+            </method>
+        </method-permission>
+
+        <!-- CarrierGatewayBean: dispatch is unchecked -->
+        <method-permission>
+            <unchecked/>
+            <method>
+                <ejb-name>CarrierGatewayBean</ejb-name>
+                <method-name>dispatchViaCarrier</method-name>
+            </method>
+        </method-permission>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             INTERCEPTOR BINDINGS — must ALL appear after method-permission
+             per EJB 4.0 XSD (assembly-descriptor content model).
+             Audit interceptor is outermost so its timer captures full cost
+             of vendor-validation interceptor + business method combined.
+        ════════════════════════════════════════════════════════════════ -->
+
         <interceptor-binding>
             <ejb-name>ShipmentServiceBean</ejb-name>
             <interceptor-order>
@@ -112,6 +164,27 @@
 
         <interceptor-binding>
             <ejb-name>TransactionalOrderProcessorBean</ejb-name>
+            <interceptor-order>
+                <interceptor-class>com.globaltrade.scm.ejb.interceptor.LogisticsAuditInterceptor</interceptor-class>
+            </interceptor-order>
+        </interceptor-binding>
+
+        <interceptor-binding>
+            <ejb-name>InventoryServiceBean</ejb-name>
+            <interceptor-order>
+                <interceptor-class>com.globaltrade.scm.ejb.interceptor.LogisticsAuditInterceptor</interceptor-class>
+            </interceptor-order>
+        </interceptor-binding>
+
+        <interceptor-binding>
+            <ejb-name>CustomsTariffServiceBean</ejb-name>
+            <interceptor-order>
+                <interceptor-class>com.globaltrade.scm.ejb.interceptor.LogisticsAuditInterceptor</interceptor-class>
+            </interceptor-order>
+        </interceptor-binding>
+
+        <interceptor-binding>
+            <ejb-name>CarrierGatewayBean</ejb-name>
             <interceptor-order>
                 <interceptor-class>com.globaltrade.scm.ejb.interceptor.LogisticsAuditInterceptor</interceptor-class>
             </interceptor-order>

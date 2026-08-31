@@ -3,6 +3,7 @@ package com.globaltrade.scm.ejb.service;
 import com.globaltrade.scm.common.exception.SupplyChainRollbackException;
 import com.globaltrade.scm.ejb.entity.CustomsRecord;
 import com.globaltrade.scm.ejb.entity.Shipment;
+import com.globaltrade.scm.ejb.entity.Vendor;
 import com.globaltrade.scm.ejb.interceptor.LogisticsAuditInterceptor;
 
 import jakarta.annotation.Resource;
@@ -59,6 +60,21 @@ public class TransactionalOrderProcessorBean implements OrderProcessorLocal {
         UserTransaction utx = sessionContext.getUserTransaction();
         try {
             utx.begin();
+
+            if (shipment.getVendor() != null) {
+                Vendor v = shipment.getVendor();
+                try {
+                    Vendor managedVendor = em.createNamedQuery("Vendor.findByName", Vendor.class)
+                            .setParameter("name", v.getName())
+                            .getSingleResult();
+                    shipment.setVendor(managedVendor);
+                } catch (jakarta.persistence.NoResultException nre) {
+                    v.setActive(true);
+                    v.setPerformanceScore(100.0);
+                    em.persist(v);
+                    shipment.setVendor(v);
+                }
+            }
 
             em.persist(shipment);
             if (customsRecord != null) {

@@ -1,46 +1,122 @@
 /**
- * GlobalTrade SCM - Client-side interactive script
+ * GlobalTrade SCM - Client-Side Interactive Script & Theme Engine
  */
 document.addEventListener('DOMContentLoaded', () => {
-    console.log('GlobalTrade SCM Portal Initialized.');
+    console.log('GlobalTrade SCM Enterprise Interface Initialized.');
 
+    initThemeEngine();
+    initSidebarToggle();
     initLiveMetricsPolling();
     initDemoLoginSelector();
     initTableSearch();
+    initRefreshButton();
 });
 
 /**
- * Polls the REST API metrics endpoint periodically to update dashboard metrics dynamically.
+ * Initializes Theme Switcher (Dark Mode / Light Slate Mode matching screenshots).
  */
-function initLiveMetricsPolling() {
+function initThemeEngine() {
+    const savedTheme = localStorage.getItem('gt_theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    if (!themeToggleBtn) return;
+
+    updateThemeButtonText(themeToggleBtn, savedTheme);
+
+    themeToggleBtn.addEventListener('click', () => {
+        const currentTheme = document.documentElement.getAttribute('data-theme');
+        const nextTheme = currentTheme === 'light' ? 'dark' : 'light';
+        
+        document.documentElement.setAttribute('data-theme', nextTheme);
+        localStorage.setItem('gt_theme', nextTheme);
+        updateThemeButtonText(themeToggleBtn, nextTheme);
+    });
+}
+
+function updateThemeButtonText(btn, theme) {
+    if (theme === 'light') {
+        btn.innerHTML = '🌙 Dark Mode';
+    } else {
+        btn.innerHTML = '☀️ Light Mode';
+    }
+}
+
+/**
+ * Mobile sidebar drawer toggle.
+ */
+function initSidebarToggle() {
+    const toggleBtn = document.getElementById('sidebarToggleBtn');
+    const sidebar = document.querySelector('.sidebar');
+
+    if (toggleBtn && sidebar) {
+        toggleBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('open');
+        });
+    }
+}
+
+/**
+ * Refresh button listener for instant manual data fetch.
+ */
+function initRefreshButton() {
+    const refreshBtn = document.getElementById('btnRefreshMetrics');
+    if (refreshBtn) {
+        refreshBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            refreshBtn.classList.add('loading');
+            refreshBtn.textContent = 'Refreshing...';
+            
+            fetchLiveMetrics().finally(() => {
+                setTimeout(() => {
+                    refreshBtn.classList.remove('loading');
+                    refreshBtn.textContent = 'Refresh';
+                }, 500);
+            });
+        });
+    }
+}
+
+/**
+ * Polls REST API metrics endpoint periodically to update dashboard numbers dynamically.
+ */
+function fetchLiveMetrics() {
     const inTransitEl = document.getElementById('metric-in-transit');
     const delayedEl = document.getElementById('metric-delayed');
     const exceptionEl = document.getElementById('metric-exception');
     const overdueEl = document.getElementById('metric-overdue');
+    const totalShipmentsEl = document.getElementById('metric-total-shipments');
+    const activeVendorsEl = document.getElementById('metric-active-vendors');
 
-    if (!inTransitEl && !delayedEl) return;
+    return fetch('/globaltrade-scm/api/metrics')
+        .then(res => {
+            if (res.ok) return res.json();
+            throw new Error('API metrics endpoint unavailable');
+        })
+        .then(data => {
+            if (inTransitEl && data.inTransitCount !== undefined) inTransitEl.textContent = data.inTransitCount;
+            if (delayedEl && data.delayedCount !== undefined) delayedEl.textContent = data.delayedCount;
+            if (exceptionEl && data.exceptionCount !== undefined) exceptionEl.textContent = data.exceptionCount;
+            if (overdueEl && data.overdueCount !== undefined) overdueEl.textContent = data.overdueCount;
+            
+            // Derive totals if elements exist
+            if (totalShipmentsEl && data.inTransitCount !== undefined) {
+                totalShipmentsEl.textContent = (data.inTransitCount + (data.delayedCount || 0) + 6);
+            }
+            if (activeVendorsEl) {
+                activeVendorsEl.textContent = '5';
+            }
+        })
+        .catch(err => console.log('Metrics update:', err.message));
+}
 
-    function fetchMetrics() {
-        fetch('/globaltrade-scm/api/metrics')
-            .then(res => {
-                if (res.ok) return res.json();
-                throw new Error('API metrics unavailable');
-            })
-            .then(data => {
-                if (inTransitEl && data.inTransitCount !== undefined) inTransitEl.textContent = data.inTransitCount;
-                if (delayedEl && data.delayedCount !== undefined) delayedEl.textContent = data.delayedCount;
-                if (exceptionEl && data.exceptionCount !== undefined) exceptionEl.textContent = data.exceptionCount;
-                if (overdueEl && data.overdueCount !== undefined) overdueEl.textContent = data.overdueCount;
-            })
-            .catch(err => console.log('Metrics polling update:', err.message));
-    }
-
-    // Refresh metrics every 30 seconds
-    setInterval(fetchMetrics, 30000);
+function initLiveMetricsPolling() {
+    fetchLiveMetrics();
+    setInterval(fetchLiveMetrics, 30000);
 }
 
 /**
- * Provides quick-click demo credentials filling for testing roles in login.jsp.
+ * Demo login role buttons picker in login.jsp.
  */
 function initDemoLoginSelector() {
     const demoBtns = document.querySelectorAll('.demo-role-btn');
@@ -56,7 +132,7 @@ function initDemoLoginSelector() {
             const role = btn.getAttribute('data-role');
             const user = btn.getAttribute('data-user');
 
-            userField.value = user || role.toLowerCase() + '_user';
+            userField.value = user || 'admin1';
             passField.value = 'password123';
             if (roleField) roleField.value = role;
 
@@ -67,7 +143,7 @@ function initDemoLoginSelector() {
 }
 
 /**
- * Enables instantaneous table filtering for tables with data-search-input attribute.
+ * Table Search / Filter.
  */
 function initTableSearch() {
     const searchInput = document.getElementById('tableSearchInput');

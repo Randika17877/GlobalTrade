@@ -12,6 +12,10 @@
         <class>com.globaltrade.scm.ejb.entity.Vendor</class>
         <class>com.globaltrade.scm.ejb.entity.Shipment</class>
         <class>com.globaltrade.scm.ejb.entity.CustomsRecord</class>
+        <class>com.globaltrade.scm.ejb.entity.AuditLog</class>
+        <class>com.globaltrade.scm.ejb.entity.Warehouse</class>
+        <class>com.globaltrade.scm.ejb.entity.InventoryItem</class>
+        <class>com.globaltrade.scm.ejb.entity.DispatchRetryRecord</class>
 
         <exclude-unlisted-classes>true</exclude-unlisted-classes>
 

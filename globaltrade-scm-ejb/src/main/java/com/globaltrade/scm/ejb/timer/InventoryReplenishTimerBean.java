@@ -1,7 +1,9 @@
 package com.globaltrade.scm.ejb.timer;
 
+import com.globaltrade.scm.ejb.entity.InventoryItem;
 import com.globaltrade.scm.ejb.entity.Shipment;
 import com.globaltrade.scm.ejb.entity.Vendor;
+import com.globaltrade.scm.ejb.service.InventoryServiceBean;
 
 import jakarta.annotation.PostConstruct;
 import jakarta.annotation.Resource;
@@ -55,6 +57,9 @@ public class InventoryReplenishTimerBean {
     @Resource
     private TimerService timerService;
 
+    @EJB
+    private InventoryServiceBean inventoryService;
+
     @PostConstruct
     public void init() {
         boolean alreadyScheduled = timerService.getTimers().stream()
@@ -91,6 +96,17 @@ public class InventoryReplenishTimerBean {
 
         LOGGER.log(Level.INFO, "Vendor performance evaluation complete for {0} active vendor(s).",
                 activeVendors.size());
+
+        // ── Inventory reorder level check ─────────────────────────────────
+        // Delegated to InventoryServiceBean (REQUIRES_NEW) so the reorder scan
+        // runs in its own isolated transaction, independent of the vendor
+        // score update transaction above.
+        List<InventoryItem> belowReorder = inventoryService.checkReorderLevels();
+        if (!belowReorder.isEmpty()) {
+            LOGGER.log(Level.WARNING,
+                    "[TIMER] {0} inventory SKU(s) are below reorder threshold and require replenishment.",
+                    belowReorder.size());
+        }
     }
 
     /**
