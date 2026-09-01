@@ -1,8 +1,0 @@
-﻿Tables_in_global_trade
-audit_log
-customs_record
-dispatch_retry_record
-inventory_item
-shipment
-vendor
-warehouse

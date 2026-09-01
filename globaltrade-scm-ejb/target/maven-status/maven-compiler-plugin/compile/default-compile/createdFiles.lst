@@ -3,6 +3,7 @@ com\globaltrade\scm\ejb\interceptor\VendorValidationInterceptor.class
 com\globaltrade\scm\ejb\security\LogisticsSecurityManagerBean.class
 com\globaltrade\scm\ejb\security\LogisticsSecurityManagerLocal.class
 com\globaltrade\scm\ejb\entity\CustomsRecord.class
+com\globaltrade\scm\ejb\entity\UserType.class
 com\globaltrade\scm\ejb\interceptor\LogisticsAuditInterceptor.class
 com\globaltrade\scm\ejb\entity\InventoryItem.class
 com\globaltrade\scm\ejb\service\CustomsTariffServiceBean$2.class
@@ -12,6 +13,7 @@ com\globaltrade\scm\ejb\entity\DispatchRetryRecord.class
 com\globaltrade\scm\ejb\service\AsyncAuditLoggerBean.class
 com\globaltrade\scm\ejb\service\CarrierGatewayBean.class
 com\globaltrade\scm\ejb\service\TransactionalOrderProcessorBean.class
+com\globaltrade\scm\ejb\entity\User.class
 com\globaltrade\scm\ejb\timer\InventoryReplenishTimerBean.class
 com\globaltrade\scm\ejb\service\CustomsTariffServiceBean.class
 com\globaltrade\scm\ejb\service\CustomsTariffServiceBean$1.class

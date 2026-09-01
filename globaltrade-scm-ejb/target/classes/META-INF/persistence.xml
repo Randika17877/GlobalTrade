@@ -16,6 +16,8 @@
         <class>com.globaltrade.scm.ejb.entity.Warehouse</class>
         <class>com.globaltrade.scm.ejb.entity.InventoryItem</class>
         <class>com.globaltrade.scm.ejb.entity.DispatchRetryRecord</class>
+        <class>com.globaltrade.scm.ejb.entity.User</class>
+        <class>com.globaltrade.scm.ejb.entity.UserType</class>
 
         <exclude-unlisted-classes>true</exclude-unlisted-classes>
 

@@ -17,67 +17,7 @@
 
     <div class="app-wrapper">
 
-        <!-- Sidebar Navigation -->
-        <aside class="sidebar">
-            <div class="sidebar-header">
-                <div class="sidebar-brand-icon">GT</div>
-                <div class="sidebar-brand-text">
-                    <span class="brand-main">GlobalTrade</span>
-                    <span class="brand-sub">LOGISTICS CORP</span>
-                </div>
-            </div>
-
-            <nav class="sidebar-menu">
-                <div class="nav-section">
-                    <div class="nav-section-title">OVERVIEW</div>
-                    <a href="${pageContext.request.contextPath}/dashboard" class="nav-item">
-                        <span class="icon">📊</span>
-                        <span>Dashboard</span>
-                    </a>
-                </div>
-
-                <div class="nav-section">
-                    <div class="nav-section-title">OPERATIONS</div>
-                    <a href="${pageContext.request.contextPath}/shipment-tracking" class="nav-item">
-                        <span class="icon">🚚</span>
-                        <span>Shipments</span>
-                    </a>
-                </div>
-
-                <div class="nav-section">
-                    <div class="nav-section-title">COMPLIANCE</div>
-                    <a href="${pageContext.request.contextPath}/customs-clearance" class="nav-item active">
-                        <span class="icon">🛃</span>
-                        <span>Customs</span>
-                    </a>
-                    <a href="${pageContext.request.contextPath}/customs-clearance?view=compliance" class="nav-item">
-                        <span class="icon">✅</span>
-                        <span>Compliance</span>
-                    </a>
-                </div>
-
-                <div class="nav-section">
-                    <div class="nav-section-title">VENDORS</div>
-                    <a href="${pageContext.request.contextPath}/vendor-performance" class="nav-item">
-                        <span class="icon">🏬</span>
-                        <span>Vendors</span>
-                    </a>
-                </div>
-            </nav>
-
-            <div class="sidebar-footer">
-                <div class="user-profile-card">
-                    <div class="avatar-circle"><%= displayName.substring(0, 1).toUpperCase() %></div>
-                    <div class="user-details">
-                        <span class="user-name"><%= displayName %></span>
-                        <span class="user-role"><%= currentRole %></span>
-                    </div>
-                </div>
-                <a href="${pageContext.request.contextPath}/logout" class="btn-signout">
-                    <span>⏻</span> Sign out
-                </a>
-            </div>
-        </aside>
+        <jsp:include page="sidebar.jsp" />
 
         <!-- Main Workspace Area -->
         <div class="main-wrapper">

@@ -10,6 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initDemoLoginSelector();
     initTableSearch();
     initRefreshButton();
+    initSettingsView();
 });
 
 /**
@@ -110,9 +111,22 @@ function fetchLiveMetrics() {
         .catch(err => console.log('Metrics update:', err.message));
 }
 
+let liveMetricsInterval = null;
+
+function setupPolling(enabled) {
+    if (liveMetricsInterval) {
+        clearInterval(liveMetricsInterval);
+        liveMetricsInterval = null;
+    }
+    if (enabled) {
+        liveMetricsInterval = setInterval(fetchLiveMetrics, 30000);
+    }
+}
+
 function initLiveMetricsPolling() {
     fetchLiveMetrics();
-    setInterval(fetchLiveMetrics, 30000);
+    const autoRefresh = localStorage.getItem('gt_auto_refresh') !== 'false';
+    setupPolling(autoRefresh);
 }
 
 /**
@@ -160,4 +174,26 @@ function initTableSearch() {
             row.style.display = text.includes(term) ? '' : 'none';
         });
     });
+}
+
+function initSettingsView() {
+    const chkAutoRefresh = document.getElementById('chkAutoRefresh');
+    if (chkAutoRefresh) {
+        const autoRefresh = localStorage.getItem('gt_auto_refresh') !== 'false';
+        chkAutoRefresh.checked = autoRefresh;
+        chkAutoRefresh.addEventListener('change', () => {
+            const enabled = chkAutoRefresh.checked;
+            localStorage.setItem('gt_auto_refresh', enabled);
+            setupPolling(enabled);
+        });
+    }
+}
+
+function setThemePreference(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('gt_theme', theme);
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    if (themeToggleBtn) {
+        updateThemeButtonText(themeToggleBtn, theme);
+    }
 }

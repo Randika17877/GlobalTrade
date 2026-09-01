@@ -107,6 +107,23 @@ public class InventoryManagementServlet extends HttpServlet {
             } else if ("triggerVendorSweep".equalsIgnoreCase(action)) {
                 inventoryReplenishTimer.evaluateVendorPerformance(null);
                 request.setAttribute("successMessage", "Triggered manual sweep: vendor evaluation and stock reorder check completed successfully.");
+            } else if ("updateSettings".equalsIgnoreCase(action)) {
+                String username = (String) request.getSession().getAttribute("user");
+                if (username == null) {
+                    username = "admin1";
+                }
+                String email = request.getParameter("email");
+                String password = request.getParameter("password");
+                String confirmPassword = request.getParameter("confirmPassword");
+                
+                if (password != null && !password.trim().isEmpty()) {
+                    if (!password.equals(confirmPassword)) {
+                        throw new IllegalArgumentException("Passwords do not match.");
+                    }
+                }
+                
+                inventoryService.updateUserProfile(username, email, password);
+                request.setAttribute("successMessage", "User profile and SCM settings updated successfully.");
             }
         } catch (com.globaltrade.scm.common.exception.SupplyChainRollbackException ex) {
             request.setAttribute("errorMessage", "BMT Rollback: " + ex.getMessage());
@@ -151,6 +168,12 @@ public class InventoryManagementServlet extends HttpServlet {
             } else if ("alerts".equalsIgnoreCase(view)) {
                 request.setAttribute("lowStockItems", inventoryService.checkReorderLevels());
                 request.setAttribute("retryQueue", carrierGateway.findAllRetryRecords());
+            } else if ("settings".equalsIgnoreCase(view)) {
+                String username = (String) request.getSession().getAttribute("user");
+                if (username == null) {
+                    username = "admin1";
+                }
+                request.setAttribute("userProfile", inventoryService.findUser(username));
             }
 
         } catch (Exception ex) {

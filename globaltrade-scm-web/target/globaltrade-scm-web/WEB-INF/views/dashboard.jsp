@@ -23,111 +23,7 @@
 
     <div class="app-wrapper">
 
-        <!-- Sidebar Navigation (Matching Reference Layouts) -->
-        <aside class="sidebar">
-            <div class="sidebar-header">
-                <div class="sidebar-brand-icon">GT</div>
-                <div class="sidebar-brand-text">
-                    <span class="brand-main">GlobalTrade</span>
-                    <span class="brand-sub">LOGISTICS CORP</span>
-                </div>
-            </div>
-
-            <nav class="sidebar-menu">
-                <div class="nav-section">
-                    <div class="nav-section-title">OVERVIEW</div>
-                    <a href="${pageContext.request.contextPath}/dashboard" class="nav-item <%= activeView.equals("overview") ? "active" : "" %>">
-                        <span class="icon">📊</span>
-                        <span>Dashboard</span>
-                    </a>
-                    <a href="${pageContext.request.contextPath}/dashboard?view=overview" class="nav-item <%= activeView.equals("overview") ? "active" : "" %>">
-                        <span class="icon">📈</span>
-                        <span>Overview</span>
-                    </a>
-                </div>
-
-                <div class="nav-section">
-                    <div class="nav-section-title">OPERATIONS</div>
-                    <a href="${pageContext.request.contextPath}/shipment-tracking" class="nav-item">
-                        <span class="icon">🚚</span>
-                        <span>Shipments</span>
-                    </a>
-                    <a href="${pageContext.request.contextPath}/shipment-tracking?view=track" class="nav-item">
-                        <span class="icon">📍</span>
-                        <span>Track</span>
-                    </a>
-                    <a href="${pageContext.request.contextPath}/dashboard?view=inventory" class="nav-item <%= activeView.equals("inventory") ? "active" : "" %>">
-                        <span class="icon">📦</span>
-                        <span>Inventory</span>
-                    </a>
-                    <a href="${pageContext.request.contextPath}/dashboard?view=orders" class="nav-item <%= activeView.equals("orders") ? "active" : "" %>">
-                        <span class="icon">📑</span>
-                        <span>Orders</span>
-                    </a>
-                </div>
-
-                <div class="nav-section">
-                    <div class="nav-section-title">COMPLIANCE</div>
-                    <a href="${pageContext.request.contextPath}/customs-clearance" class="nav-item">
-                        <span class="icon">🛃</span>
-                        <span>Customs</span>
-                    </a>
-                    <a href="${pageContext.request.contextPath}/customs-clearance?view=compliance" class="nav-item">
-                        <span class="icon">✅</span>
-                        <span>Compliance</span>
-                    </a>
-                </div>
-
-                <div class="nav-section">
-                    <div class="nav-section-title">VENDORS</div>
-                    <a href="${pageContext.request.contextPath}/vendor-performance" class="nav-item">
-                        <span class="icon">🏬</span>
-                        <span>Vendors</span>
-                    </a>
-                    <a href="${pageContext.request.contextPath}/vendor-performance?view=carriers" class="nav-item">
-                        <span class="icon">🚢</span>
-                        <span>Carriers</span>
-                    </a>
-                </div>
-
-                <div class="nav-section">
-                    <div class="nav-section-title">SYSTEM</div>
-                    <a href="${pageContext.request.contextPath}/vendor-performance?view=audit" class="nav-item">
-                        <span class="icon">📋</span>
-                        <span>Audit Log</span>
-                    </a>
-                    <a href="${pageContext.request.contextPath}/dashboard?view=alerts" class="nav-item <%= activeView.equals("alerts") ? "active" : "" %>">
-                        <span class="icon">🔔</span>
-                        <span>Alerts</span>
-                    </a>
-                    <a href="${pageContext.request.contextPath}/api/metrics" class="nav-item" target="_blank">
-                        <span class="icon">⚡</span>
-                        <span>Metrics</span>
-                    </a>
-                    <a href="${pageContext.request.contextPath}/dashboard?view=timers" class="nav-item <%= activeView.equals("timers") ? "active" : "" %>">
-                        <span class="icon">⏱️</span>
-                        <span>Timers</span>
-                    </a>
-                    <a href="#settings" class="nav-item">
-                        <span class="icon">⚙️</span>
-                        <span>Settings</span>
-                    </a>
-                </div>
-            </nav>
-
-            <div class="sidebar-footer">
-                <div class="user-profile-card">
-                    <div class="avatar-circle"><%= displayName.substring(0, 1).toUpperCase() %></div>
-                    <div class="user-details">
-                        <span class="user-name"><%= displayName %></span>
-                        <span class="user-role"><%= currentRole %></span>
-                    </div>
-                </div>
-                <a href="${pageContext.request.contextPath}/logout" class="btn-signout">
-                    <span>⏻</span> Sign out
-                </a>
-            </div>
-        </aside>
+        <jsp:include page="sidebar.jsp" />
 
         <!-- Main Workspace Area -->
         <div class="main-wrapper">
@@ -677,6 +573,85 @@
                                 <input type="hidden" name="view" value="timers">
                                 <button type="submit" class="btn btn-secondary">Force Sweep Evaluations Now &rarr;</button>
                             </form>
+                        </div>
+                    </div>
+                <% } else if ("settings".equalsIgnoreCase(activeView)) {
+                   com.globaltrade.scm.ejb.entity.User userProfile = (com.globaltrade.scm.ejb.entity.User) request.getAttribute("userProfile");
+                   String currentEmail = (userProfile != null && userProfile.getEmail() != null) ? userProfile.getEmail() : "admin@globaltrade.local";
+                %>
+                    <!-- User Profile & Security Settings View -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">User Account & Profile Settings</h2>
+                        </div>
+                        <div class="card-body" style="padding: 1.25rem 0.6rem 0 0.6rem;">
+                            <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 2rem; line-height: 1.4;">
+                                Update your email/contact address or change your SCM console access credentials. Password updates will take effect on your next session login.
+                            </p>
+
+                            <form action="${pageContext.request.contextPath}/dashboard" method="post" class="form-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+                                <input type="hidden" name="action" value="updateSettings">
+                                <input type="hidden" name="view" value="settings">
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Username</label>
+                                    <input type="text" class="form-control" value="<%= currentUser %>" readonly disabled style="background: rgba(255,255,255,0.03); color: var(--text-muted); cursor: not-allowed; font-weight: 600;">
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Role Classification</label>
+                                    <div class="form-control" style="background: rgba(255,255,255,0.03); color: var(--accent-cyan); font-weight: 700; border-color: rgba(6,182,212,0.2);">
+                                        <%= currentRole %>
+                                    </div>
+                                </div>
+
+                                <div class="form-group" style="grid-column: 1 / -1;">
+                                    <label class="form-label">Email Address</label>
+                                    <input type="email" name="email" class="form-control" value="<%= currentEmail %>" required style="background: var(--bg-card); color: var(--text-normal);">
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">New Password</label>
+                                    <input type="password" name="password" class="form-control" placeholder="Leave empty to keep unchanged" style="background: var(--bg-card); color: var(--text-normal);">
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Confirm New Password</label>
+                                    <input type="password" name="confirmPassword" class="form-control" placeholder="Verification check" style="background: var(--bg-card); color: var(--text-normal);">
+                                </div>
+
+                                <div style="grid-column: 1 / -1; margin-top: 1.5rem; display: flex; justify-content: flex-end;">
+                                    <button type="submit" class="btn btn-primary">Save Settings &amp; Profile &rarr;</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Supply Chain Portal Preferences -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Console & System Preferences</h2>
+                        </div>
+                        <div class="card-body" style="padding: 1.25rem 0.6rem 0.6rem 0.6rem;">
+                            <div class="form-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
+                                <div>
+                                    <h3 style="font-size: 0.95rem; color: var(--text-heading); margin-bottom: 0.5rem;">Visual Theme Selection</h3>
+                                    <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1rem;">Toggle SCM Console color schemes. Your choices are immediately saved for this browser container.</p>
+                                    <div style="display: flex; gap: 0.75rem;">
+                                        <button id="btnThemeDark" class="btn btn-secondary btn-sm" onclick="setThemePreference('dark')">🌌 Deep Space Dark</button>
+                                        <button id="btnThemeLight" class="btn btn-secondary btn-sm" onclick="setThemePreference('light')">☀️ Slate light</button>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <h3 style="font-size: 0.95rem; color: var(--text-heading); margin-bottom: 0.5rem;">Auto-Refresh Metrology</h3>
+                                    <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1rem;">Automatically sweeps operational metrics every 30 seconds for live telemetry tracking.</p>
+                                    <div style="display: flex; align-items: center; gap: 0.50rem;">
+                                        <input type="checkbox" id="chkAutoRefresh" style="width: 18px; height: 18px; cursor: pointer;">
+                                        <label for="chkAutoRefresh" style="font-size: 0.85rem; color: var(--text-secondary); cursor: pointer; font-weight: 500;">Enable Automatic Telemetry Sweeping</label>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 <% } %>

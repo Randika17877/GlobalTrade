@@ -162,6 +162,33 @@ public class InventoryServiceBean {
 
     @TransactionAttribute(TransactionAttributeType.REQUIRED)
     public void seedDatabase() {
+        // Seed Users and types if empty
+        if (em.createQuery("SELECT u FROM User u", com.globaltrade.scm.ejb.entity.User.class).getResultList().isEmpty()) {
+            com.globaltrade.scm.ejb.entity.UserType adminType = new com.globaltrade.scm.ejb.entity.UserType("SYSTEM_ADMIN");
+            com.globaltrade.scm.ejb.entity.UserType coordType = new com.globaltrade.scm.ejb.entity.UserType("LOGISTICS_COORDINATOR");
+            com.globaltrade.scm.ejb.entity.UserType customsType = new com.globaltrade.scm.ejb.entity.UserType("CUSTOMS_AGENT");
+            com.globaltrade.scm.ejb.entity.UserType vendorType = new com.globaltrade.scm.ejb.entity.UserType("VENDOR_REPRESENTATIVE");
+            com.globaltrade.scm.ejb.entity.UserType whType = new com.globaltrade.scm.ejb.entity.UserType("WAREHOUSE_MANAGER");
+
+            em.persist(adminType);
+            em.persist(coordType);
+            em.persist(customsType);
+            em.persist(vendorType);
+            em.persist(whType);
+
+            com.globaltrade.scm.ejb.entity.User admin = new com.globaltrade.scm.ejb.entity.User("admin1", "password123", "admin@globaltrade.com", adminType);
+            com.globaltrade.scm.ejb.entity.User coordinator = new com.globaltrade.scm.ejb.entity.User("coordinator", "password123", "coordinator@globaltrade.com", coordType);
+            com.globaltrade.scm.ejb.entity.User customs = new com.globaltrade.scm.ejb.entity.User("customs_officer", "password123", "customs@globaltrade.com", customsType);
+            com.globaltrade.scm.ejb.entity.User acme = new com.globaltrade.scm.ejb.entity.User("Acme_Freight", "password123", "acme@globaltrade.com", vendorType);
+            com.globaltrade.scm.ejb.entity.User warehouse = new com.globaltrade.scm.ejb.entity.User("warehouse_mgr", "password123", "warehouse@globaltrade.com", whType);
+
+            em.persist(admin);
+            em.persist(coordinator);
+            em.persist(customs);
+            em.persist(acme);
+            em.persist(warehouse);
+        }
+
         if (!em.createQuery("SELECT w FROM Warehouse w", com.globaltrade.scm.ejb.entity.Warehouse.class).getResultList().isEmpty()) {
             return;
         }
@@ -235,6 +262,31 @@ public class InventoryServiceBean {
         } catch (NoResultException ex) {
             throw new jakarta.ejb.EJBException(
                     "Inventory item not found for SKU '" + skuCode + "'.");
+        }
+    }
+
+    @TransactionAttribute(TransactionAttributeType.SUPPORTS)
+    public com.globaltrade.scm.ejb.entity.User findUser(String username) {
+        try {
+            return em.createQuery("SELECT u FROM User u WHERE u.username = :username", com.globaltrade.scm.ejb.entity.User.class)
+                    .setParameter("username", username)
+                    .getSingleResult();
+        } catch (NoResultException ex) {
+            return null;
+        }
+    }
+
+    @TransactionAttribute(TransactionAttributeType.REQUIRED)
+    public void updateUserProfile(String username, String email, String newPassword) {
+        com.globaltrade.scm.ejb.entity.User user = findUser(username);
+        if (user != null) {
+            if (email != null && !email.trim().isEmpty()) {
+                user.setEmail(email.trim());
+            }
+            if (newPassword != null && !newPassword.trim().isEmpty()) {
+                user.setPassword(newPassword.trim());
+            }
+            em.merge(user);
         }
     }
 }

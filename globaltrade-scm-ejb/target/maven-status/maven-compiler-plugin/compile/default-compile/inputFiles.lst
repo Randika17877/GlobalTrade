@@ -3,6 +3,8 @@ C:\Users\User\Downloads\globaltrade-scm\globaltrade-scm\globaltrade-scm-ejb\src\
 C:\Users\User\Downloads\globaltrade-scm\globaltrade-scm\globaltrade-scm-ejb\src\main\java\com\globaltrade\scm\ejb\entity\DispatchRetryRecord.java
 C:\Users\User\Downloads\globaltrade-scm\globaltrade-scm\globaltrade-scm-ejb\src\main\java\com\globaltrade\scm\ejb\entity\InventoryItem.java
 C:\Users\User\Downloads\globaltrade-scm\globaltrade-scm\globaltrade-scm-ejb\src\main\java\com\globaltrade\scm\ejb\entity\Shipment.java
+C:\Users\User\Downloads\globaltrade-scm\globaltrade-scm\globaltrade-scm-ejb\src\main\java\com\globaltrade\scm\ejb\entity\User.java
+C:\Users\User\Downloads\globaltrade-scm\globaltrade-scm\globaltrade-scm-ejb\src\main\java\com\globaltrade\scm\ejb\entity\UserType.java
 C:\Users\User\Downloads\globaltrade-scm\globaltrade-scm\globaltrade-scm-ejb\src\main\java\com\globaltrade\scm\ejb\entity\Vendor.java
 C:\Users\User\Downloads\globaltrade-scm\globaltrade-scm\globaltrade-scm-ejb\src\main\java\com\globaltrade\scm\ejb\entity\Warehouse.java
 C:\Users\User\Downloads\globaltrade-scm\globaltrade-scm\globaltrade-scm-ejb\src\main\java\com\globaltrade\scm\ejb\interceptor\LogisticsAuditInterceptor.java
