@@ -18,13 +18,17 @@
         <class>com.globaltrade.scm.ejb.entity.DispatchRetryRecord</class>
         <class>com.globaltrade.scm.ejb.entity.User</class>
         <class>com.globaltrade.scm.ejb.entity.UserType</class>
+        <class>com.globaltrade.scm.ejb.entity.RefreshToken</class>
+        <class>com.globaltrade.scm.ejb.entity.ReplenishmentOrder</class>
+        <class>com.globaltrade.scm.ejb.entity.SupplyChainAlert</class>
 
         <exclude-unlisted-classes>true</exclude-unlisted-classes>
 
         <properties>
             <!-- EclipseLink on Payara/GlassFish -->
             <property name="eclipselink.target-database" value="MySQL"/>
-            <property name="eclipselink.ddl-generation" value="none"/>
+            <property name="eclipselink.ddl-generation" value="create-or-extend-tables"/>
+            <property name="eclipselink.ddl-generation.output-mode" value="database"/>
             <property name="eclipselink.logging.level" value="INFO"/>
             <property name="eclipselink.logging.level.sql" value="FINE"/>
             <property name="eclipselink.logging.parameters" value="true"/>

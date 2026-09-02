@@ -126,7 +126,13 @@ public class InventoryServiceBean {
     @TransactionAttribute(TransactionAttributeType.REQUIRED)
     @PermitAll
     public InventoryItem restockItem(String skuCode, String locationCode, int quantity) {
+        if (quantity <= 0) {
+            throw new IllegalArgumentException("Restock quantity must be positive: " + quantity);
+        }
         InventoryItem item = findItemBySku(skuCode);
+        if (item.getAvailableQty() + quantity > 100000) { // Capacity limit
+            throw new com.globaltrade.scm.common.exception.SupplyChainRollbackException("INVENTORY_CAPACITY_EXCEEDED", "Inventory capacity exceeded for SKU " + skuCode);
+        }
         item.setAvailableQty(item.getAvailableQty() + quantity);
         item.setLastRestocked(LocalDateTime.now());
 
@@ -287,6 +293,29 @@ public class InventoryServiceBean {
                 user.setPassword(newPassword.trim());
             }
             em.merge(user);
+            em.flush();
+        }
+    }
+
+    @TransactionAttribute(TransactionAttributeType.REQUIRES_NEW)
+    public com.globaltrade.scm.ejb.entity.ReplenishmentOrder createReplenishmentOrder(String sku, String warehouse, int qty) {
+        com.globaltrade.scm.ejb.entity.ReplenishmentOrder order =
+                new com.globaltrade.scm.ejb.entity.ReplenishmentOrder(sku, warehouse, qty, "COMPLETED");
+        em.persist(order);
+        em.flush();
+        return order;
+    }
+
+    @TransactionAttribute(TransactionAttributeType.REQUIRED)
+    public void autoReplenishLowStockItems() {
+        List<InventoryItem> items = checkReorderLevels();
+        for (InventoryItem item : items) {
+            int qtyToOrder = item.getReorderThreshold() * 2 - item.getAvailableQty();
+            if (qtyToOrder > 0) {
+                String whLocation = item.getWarehouse() != null ? item.getWarehouse().getLocationCode() : "WH-DEFAULT";
+                createReplenishmentOrder(item.getSkuCode(), whLocation, qtyToOrder);
+                restockItem(item.getSkuCode(), whLocation, qtyToOrder);
+            }
         }
     }
 }

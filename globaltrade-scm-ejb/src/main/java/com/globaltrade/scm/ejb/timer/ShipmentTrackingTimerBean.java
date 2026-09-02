@@ -64,6 +64,9 @@ public class ShipmentTrackingTimerBean {
     @Resource
     private TimerService timerService;
 
+    @EJB
+    private com.globaltrade.scm.ejb.service.AlertServiceBean alertService;
+
     @PostConstruct
     public void init() {
         LOGGER.info("ShipmentTrackingTimerBean starting - declarative sweep timer will be registered automatically; " +
@@ -88,6 +91,9 @@ public class ShipmentTrackingTimerBean {
             shipment.setStatus(ShipmentStatus.DELAYED);
             LOGGER.log(Level.WARNING, "Shipment ''{0}'' flagged DELAYED - estimated delivery {1} has passed.",
                     new Object[]{shipment.getTrackingNumber(), shipment.getEstimatedDelivery()});
+            if (alertService != null) {
+                alertService.raiseAlert("DELAY", "WARNING", "Shipment delayed: estimated delivery passed", shipment.getTrackingNumber());
+            }
         }
 
         if (!overdue.isEmpty()) {
@@ -143,6 +149,9 @@ public class ShipmentTrackingTimerBean {
                 LOGGER.log(Level.SEVERE,
                         "Customs clearance deadline EXPIRED for shipment ''{0}'' without clearance - marked EXCEPTION.",
                         trackingNumber);
+                if (alertService != null) {
+                    alertService.raiseAlert("CUSTOMS", "CRITICAL", "Customs clearance deadline expired", trackingNumber);
+                }
             }
         } catch (Exception ex) {
             // A missing shipment at timeout time is unusual but not catastrophic -

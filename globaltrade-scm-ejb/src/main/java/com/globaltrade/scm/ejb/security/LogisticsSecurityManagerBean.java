@@ -147,11 +147,26 @@ public class LogisticsSecurityManagerBean implements LogisticsSecurityManagerLoc
     }
 
     @Override
+    public void requireCustomsAccess(String trackingNumber) throws LogisticsSystemException {
+        try {
+            requireRole(UserRole.CUSTOMS_AGENT);
+        } catch (LogisticsSystemException ex) {
+            requireRole(UserRole.SYSTEM_ADMIN);
+        }
+    }
+
+    @Override
+    public void requireAdminOrCoordinator() throws LogisticsSystemException {
+        try {
+            requireRole(UserRole.SYSTEM_ADMIN);
+        } catch (LogisticsSystemException ex) {
+            requireRole(UserRole.LOGISTICS_COORDINATOR);
+        }
+    }
+
+    @Override
     @RolesAllowed({"SYSTEM_ADMIN", "LOGISTICS_COORDINATOR"})
     public boolean isCallerInEmergencyOverrideRole() {
-        // Reaching this line at all already proves the @RolesAllowed check passed;
-        // this method exists so callers can ask the question without risking an
-        // EJBAccessException being thrown for roles that are allowed to ask but not act.
         return true;
     }
 }

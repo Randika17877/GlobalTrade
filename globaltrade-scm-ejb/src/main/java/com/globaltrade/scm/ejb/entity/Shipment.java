@@ -26,7 +26,9 @@ import java.time.LocalDateTime;
         @NamedQuery(name = "Shipment.findOverdue",
                 query = "SELECT s FROM Shipment s WHERE s.estimatedDelivery < :now " +
                         "AND s.status NOT IN (com.globaltrade.scm.common.enums.ShipmentStatus.DELIVERED, " +
-                        "com.globaltrade.scm.common.enums.ShipmentStatus.CANCELLED)")
+                        "com.globaltrade.scm.common.enums.ShipmentStatus.CANCELLED)"),
+        @NamedQuery(name = "Shipment.findNeedingRouteOptimization",
+                query = "SELECT s FROM Shipment s WHERE s.status IN (:statuses) AND s.needsReroute = true")
 })
 public class Shipment implements Serializable {
 
@@ -61,6 +63,15 @@ public class Shipment implements Serializable {
 
     @Column(name = "last_updated")
     private LocalDateTime lastUpdated;
+
+    @Column(name = "route_priority")
+    private Integer routePriority = 1;
+
+    @Column(name = "route_score")
+    private Double routeScore = 100.0;
+
+    @Column(name = "needs_reroute")
+    private boolean needsReroute = false;
 
     /** Optimistic lock - guards against lost updates when the timer service and a
      *  REST client update status concurrently. */
@@ -149,6 +160,30 @@ public class Shipment implements Serializable {
 
     public LocalDateTime getLastUpdated() {
         return lastUpdated;
+    }
+
+    public Integer getRoutePriority() {
+        return routePriority;
+    }
+
+    public void setRoutePriority(Integer routePriority) {
+        this.routePriority = routePriority;
+    }
+
+    public Double getRouteScore() {
+        return routeScore;
+    }
+
+    public void setRouteScore(Double routeScore) {
+        this.routeScore = routeScore;
+    }
+
+    public boolean isNeedsReroute() {
+        return needsReroute;
+    }
+
+    public void setNeedsReroute(boolean needsReroute) {
+        this.needsReroute = needsReroute;
     }
 
     public long getVersionNo() {

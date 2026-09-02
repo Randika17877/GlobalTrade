@@ -29,6 +29,9 @@ public class MetricsResource {
     @EJB
     private ShipmentServiceLocal shipmentService;
 
+    @EJB
+    private com.globaltrade.scm.ejb.service.AlertServiceBean alertService;
+
     @GET
     public Response getMetrics() {
         Map<String, Object> metrics = new LinkedHashMap<>();
@@ -37,6 +40,11 @@ public class MetricsResource {
         metrics.put("delayedCount", shipmentService.findByStatus(ShipmentStatus.DELAYED).size());
         metrics.put("exceptionCount", shipmentService.findByStatus(ShipmentStatus.EXCEPTION).size());
         metrics.put("overdueCount", shipmentService.findOverdueShipments().size());
+        if (alertService != null) {
+            var openAlerts = alertService.findOpenAlerts();
+            metrics.put("openAlertCount", openAlerts.size());
+            metrics.put("criticalAlertCount", openAlerts.stream().filter(a -> "CRITICAL".equalsIgnoreCase(a.getSeverity())).count());
+        }
         return Response.ok(metrics).build();
     }
 }

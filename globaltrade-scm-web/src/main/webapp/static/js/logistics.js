@@ -28,7 +28,7 @@ function initThemeEngine() {
     themeToggleBtn.addEventListener('click', () => {
         const currentTheme = document.documentElement.getAttribute('data-theme');
         const nextTheme = currentTheme === 'light' ? 'dark' : 'light';
-        
+
         document.documentElement.setAttribute('data-theme', nextTheme);
         localStorage.setItem('gt_theme', nextTheme);
         updateThemeButtonText(themeToggleBtn, nextTheme);
@@ -67,7 +67,7 @@ function initRefreshButton() {
             e.preventDefault();
             refreshBtn.classList.add('loading');
             refreshBtn.textContent = 'Refreshing...';
-            
+
             fetchLiveMetrics().finally(() => {
                 setTimeout(() => {
                     refreshBtn.classList.remove('loading');
@@ -99,7 +99,7 @@ function fetchLiveMetrics() {
             if (delayedEl && data.delayedCount !== undefined) delayedEl.textContent = data.delayedCount;
             if (exceptionEl && data.exceptionCount !== undefined) exceptionEl.textContent = data.exceptionCount;
             if (overdueEl && data.overdueCount !== undefined) overdueEl.textContent = data.overdueCount;
-            
+
             // Derive totals if elements exist
             if (totalShipmentsEl && data.inTransitCount !== undefined) {
                 totalShipmentsEl.textContent = (data.inTransitCount + (data.delayedCount || 0) + 6);
@@ -138,22 +138,50 @@ function initDemoLoginSelector() {
     const roleField = document.getElementById('role');
     const passField = document.getElementById('password');
 
-    if (!demoBtns.length || !userField) return;
+    if (!userField || !passField) return;
 
-    demoBtns.forEach(btn => {
-        btn.addEventListener('click', (e) => {
-            e.preventDefault();
-            const role = btn.getAttribute('data-role');
-            const user = btn.getAttribute('data-user');
+    const roleUserMap = {
+        'SYSTEM_ADMIN': 'admin1',
+        'LOGISTICS_COORDINATOR': 'coordinator',
+        'CUSTOMS_AGENT': 'customs_officer',
+        'WAREHOUSE_MANAGER': 'warehouse_mgr',
+        'VENDOR_REPRESENTATIVE': 'Acme_Freight'
+    };
 
-            userField.value = user || 'admin1';
-            passField.value = 'password123';
-            if (roleField) roleField.value = role;
+    function applyRoleSelection(role, user) {
+        const targetUser = user || roleUserMap[role] || 'admin1';
+        if (userField) userField.value = targetUser;
+        if (passField) passField.value = 'password123';
+        if (roleField) roleField.value = role;
 
-            demoBtns.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
+        if (demoBtns.length) {
+            demoBtns.forEach(b => {
+                if (b.getAttribute('data-role') === role) {
+                    b.classList.add('active');
+                } else {
+                    b.classList.remove('active');
+                }
+            });
+        }
+    }
+
+    if (demoBtns.length) {
+        demoBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                const role = btn.getAttribute('data-role');
+                const user = btn.getAttribute('data-user');
+                applyRoleSelection(role, user);
+            });
         });
-    });
+    }
+
+    if (roleField) {
+        roleField.addEventListener('change', () => {
+            const selectedRole = roleField.value;
+            applyRoleSelection(selectedRole, roleUserMap[selectedRole]);
+        });
+    }
 }
 
 /**

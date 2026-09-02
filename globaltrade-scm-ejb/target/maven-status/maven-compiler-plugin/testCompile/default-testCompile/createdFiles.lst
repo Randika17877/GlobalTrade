@@ -1,2 +1,6 @@
-com\globaltrade\scm\ejb\service\VendorValidationInterceptorTest.class
+com\globaltrade\scm\ejb\interceptor\PerformanceMonitorInterceptorTest.class
+com\globaltrade\scm\ejb\interceptor\ComplianceCheckInterceptorTest.class
+com\globaltrade\scm\ejb\timer\RouteOptimizationTimerTest.class
 com\globaltrade\scm\ejb\timer\ShipmentLifecycleIT.class
+com\globaltrade\scm\ejb\service\InventoryReplenishLogicTest.class
+com\globaltrade\scm\ejb\service\VendorValidationInterceptorTest.class

@@ -30,5 +30,9 @@ public interface LogisticsSecurityManagerLocal {
      */
     void requireVendorOwnership(String vendorNameOnRequest) throws LogisticsSystemException;
 
+    void requireCustomsAccess(String trackingNumber) throws LogisticsSystemException;
+
+    void requireAdminOrCoordinator() throws LogisticsSystemException;
+
     boolean isCallerInEmergencyOverrideRole();
 }

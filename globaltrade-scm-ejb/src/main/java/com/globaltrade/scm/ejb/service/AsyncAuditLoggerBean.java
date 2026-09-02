@@ -95,6 +95,13 @@ public class AsyncAuditLoggerBean {
         }
     }
 
+    @Asynchronous
+    @TransactionAttribute(TransactionAttributeType.REQUIRES_NEW)
+    public void logAsync(String actionName, String principalName, String userRole, String status, String errorDetail, Long executionDurationMs) {
+        ComplianceStatus cStatus = "SUCCESS".equalsIgnoreCase(status) ? ComplianceStatus.SUCCESS : ComplianceStatus.COMPLIANCE_VIOLATION;
+        persistAuditEvent(principalName, userRole, actionName, null, executionDurationMs, cStatus, errorDetail);
+    }
+
     /**
      * Query compliance violations since a given timestamp.
      * Used by the web Audit Log dashboard panel.
