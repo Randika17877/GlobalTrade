@@ -15,42 +15,6 @@ import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-/**
- * Automates shipment-status monitoring using <b>both</b> declarative and
- * programmatic EJB timers, so the two approaches can be compared directly
- * within one bean for the critical-analysis report:
- * <ul>
- *   <li><b>Declarative timer</b> ({@link #scheduledStatusSweep()}, via
- *       {@code @Schedule}): a simple, fixed calendar-based schedule
- *       ("every 30 seconds") that needs no programmatic setup and is
- *       trivially readable from the annotation alone. It is
- *       <b>non-persistent</b> ({@code persistent = false}) because a
- *       missed sweep on server restart is harmless - the next sweep 30
- *       seconds later will catch the same overdue shipments.</li>
- *   <li><b>Programmatic timer</b> ({@link #createCustomsDeadlineTimer(Shipment)},
- *       created via {@link TimerService}): used for
- *       <em>per-shipment, data-driven</em> customs-clearance deadlines
- *       that cannot be known at deployment time (they depend on each
- *       shipment's {@code CustomsRecord.clearanceDeadline}). This is
- *       exactly the scenario where declarative {@code @Schedule} cannot
- *       help, since it has no way to parameterise a schedule per
- *       business entity at runtime.</li>
- * </ul>
- * Both timer types converge on a single {@code @Timeout} callback
- * ({@link #handleTimeout(Timer)}), which branches on
- * {@link Timer#getInfo()} to determine which logical timer fired -
- * illustrating that a Singleton bean can service multiple concurrent
- * timers of different kinds through one callback method.
- * <p>
- * <b>Reliability in a globally distributed deployment</b>: in a clustered
- * Payara deployment, EJB Timer Service (when backed by the database-based
- * persistent timer store) ensures a persistent timer fires exactly once
- * cluster-wide even if the node that created it fails over, which is why
- * the customs-deadline timer is created with {@code persistent = true}
- * despite the extra database overhead that entails - the cost is
- * justified because missing a live customs deadline has real commercial
- * and compliance consequences, unlike the routine status sweep above.
- */
 @Singleton
 @Startup
 public class ShipmentTrackingTimerBean {
@@ -73,12 +37,6 @@ public class ShipmentTrackingTimerBean {
                 "programmatic customs-deadline timers are created on demand via createCustomsDeadlineTimer().");
     }
 
-    /**
-     * Declarative, calendar-based automatic timer. Sweeps for shipments
-     * whose estimated delivery has passed and flags them as
-     * {@link ShipmentStatus#DELAYED} so downstream alerting can pick
-     * them up.
-     */
     @Schedule(second = "*/30", minute = "*", hour = "*", persistent = false,
             info = "shipment-delay-sweep")
     @TransactionAttribute(TransactionAttributeType.REQUIRED)
@@ -101,12 +59,6 @@ public class ShipmentTrackingTimerBean {
         }
     }
 
-    /**
-     * Programmatically creates a one-off, persistent timer keyed to a
-     * specific shipment's customs clearance deadline. Called by business
-     * code (e.g. {@code ShipmentServiceBean}) the moment a
-     * {@link CustomsRecord} with a deadline is attached to a shipment.
-     */
     public void createCustomsDeadlineTimer(Shipment shipment) {
         if (shipment.getCustomsRecord() == null || shipment.getCustomsRecord().getClearanceDeadline() == null) {
             return;
@@ -154,8 +106,7 @@ public class ShipmentTrackingTimerBean {
                 }
             }
         } catch (Exception ex) {
-            // A missing shipment at timeout time is unusual but not catastrophic -
-            // log and let the timer be cleaned up rather than propagating a system exception.
+
             LOGGER.log(Level.WARNING, "Customs deadline timer fired for unknown shipment ''{0}''", trackingNumber);
         }
     }

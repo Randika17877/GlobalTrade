@@ -83,7 +83,7 @@ public class LoginService {
         if (userOpt.isPresent() && userOpt.get().isActive()) {
             User u = userOpt.get();
             if (com.globaltrade.scm.common.util.PasswordHashUtil.verifyPassword(password, u.getPassword())) {
-                return u.getUserType() != null ? u.getUserType().getName() : "LOGISTICS_COORDINATOR";
+                return u.getUserType() != null ? u.getUserType() : "LOGISTICS_COORDINATOR";
             }
         }
         return null;
@@ -91,7 +91,8 @@ public class LoginService {
 
     public Set<String> getRoles(String identifier) {
         return findByUsername(identifier)
-                .map(user -> user.getUserType() != null ? Set.of(user.getUserType().getName()) : Collections.<String>emptySet())
+                .map(user -> user.getUserType() != null ? Set.of(user.getUserType()) : Collections.<String>emptySet())
                 .orElse(Collections.emptySet());
     }
 }
+

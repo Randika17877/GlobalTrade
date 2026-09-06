@@ -52,7 +52,6 @@ public class ScmLoginModule implements LoginModule {
                 throw new LoginException("Username and password required.");
             }
 
-            // Lookup LoginService EJB or validate directly
             LoginService loginService = (LoginService) new InitialContext().lookup(
                     "java:global/globaltrade-scm-ear/globaltrade-scm-ejb/LoginService!com.globaltrade.scm.ejb.service.LoginService");
 
@@ -70,7 +69,7 @@ public class ScmLoginModule implements LoginModule {
             throw new LoginException("Callback handling failed: " + ex.getMessage());
         } catch (Exception ex) {
             LOGGER.warning("ScmLoginModule authentication error: " + ex.getMessage());
-            // Fallback for local standalone testing
+
             if ("admin1".equals(username) && "password123".equals(nameCallback.getName())) {
                 this.userRole = "SYSTEM_ADMIN";
                 succeeded = true;

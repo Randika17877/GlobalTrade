@@ -39,11 +39,11 @@
 
         <div class="nav-section">
             <div class="nav-section-title">OPERATIONS</div>
-            <a href="${pageContext.request.contextPath}/shipment-tracking" class="nav-item <%= (isShipment && !query.contains("view=track")) ? "active" : "" %>">
+            <a href="${pageContext.request.contextPath}/shipment-tracking" class="nav-item <%= (isShipment && !query.contains("view=track") && !activeView.equals("track")) ? "active" : "" %>">
                 <span class="icon">🚚</span>
                 <span>Shipments</span>
             </a>
-            <a href="${pageContext.request.contextPath}/shipment-tracking?view=track" class="nav-item <%= (isShipment && query.contains("view=track")) ? "active" : "" %>">
+            <a href="${pageContext.request.contextPath}/shipment-tracking?view=track" class="nav-item <%= (isShipment && (query.contains("view=track") || activeView.equals("track"))) ? "active" : "" %>">
                 <span class="icon">📍</span>
                 <span>Track</span>
             </a>
@@ -59,11 +59,11 @@
 
         <div class="nav-section">
             <div class="nav-section-title">COMPLIANCE</div>
-            <a href="${pageContext.request.contextPath}/customs-clearance" class="nav-item <%= (isCustoms && !query.contains("view=compliance")) ? "active" : "" %>">
+            <a href="${pageContext.request.contextPath}/customs-clearance" class="nav-item <%= (isCustoms && !query.contains("view=compliance") && !activeView.equals("compliance")) ? "active" : "" %>">
                 <span class="icon">🛃</span>
                 <span>Customs</span>
             </a>
-            <a href="${pageContext.request.contextPath}/customs-clearance?view=compliance" class="nav-item <%= (isCustoms && query.contains("view=compliance")) ? "active" : "" %>">
+            <a href="${pageContext.request.contextPath}/customs-clearance?view=compliance" class="nav-item <%= (isCustoms && (query.contains("view=compliance") || activeView.equals("compliance"))) ? "active" : "" %>">
                 <span class="icon">✅</span>
                 <span>Compliance</span>
             </a>
@@ -71,11 +71,11 @@
 
         <div class="nav-section">
             <div class="nav-section-title">VENDORS</div>
-            <a href="${pageContext.request.contextPath}/vendor-performance" class="nav-item <%= (isVendor && !query.contains("view=carriers") && !query.contains("view=audit")) ? "active" : "" %>">
+            <a href="${pageContext.request.contextPath}/vendor-performance" class="nav-item <%= (isVendor && !query.contains("view=carriers") && !query.contains("view=audit") && !activeView.equals("carriers") && !activeView.equals("audit")) ? "active" : "" %>">
                 <span class="icon">🏬</span>
                 <span>Vendors</span>
             </a>
-            <a href="${pageContext.request.contextPath}/vendor-performance?view=carriers" class="nav-item <%= (isVendor && query.contains("view=carriers")) ? "active" : "" %>">
+            <a href="${pageContext.request.contextPath}/vendor-performance?view=carriers" class="nav-item <%= (isVendor && (query.contains("view=carriers") || activeView.equals("carriers"))) ? "active" : "" %>">
                 <span class="icon">🚢</span>
                 <span>Carriers</span>
             </a>
@@ -83,7 +83,7 @@
 
         <div class="nav-section">
             <div class="nav-section-title">SYSTEM</div>
-            <a href="${pageContext.request.contextPath}/vendor-performance?view=audit" class="nav-item <%= (isVendor && query.contains("view=audit")) ? "active" : "" %>">
+            <a href="${pageContext.request.contextPath}/vendor-performance?view=audit" class="nav-item <%= (isVendor && (query.contains("view=audit") || activeView.equals("audit"))) ? "active" : "" %>">
                 <span class="icon">📋</span>
                 <span>Audit Log</span>
             </a>

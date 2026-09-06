@@ -24,13 +24,6 @@ import java.time.LocalDateTime;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-/**
- * In-container integration tests that exercise real EJB container
- * behaviour that cannot be faithfully unit-tested outside a container:
- * CMT transaction commit/rollback, persistence, and interceptor chaining
- * end to end. Deployed to a managed Payara instance via the Arquillian
- * Payara adapter declared in the module POM.
- */
 @ExtendWith(ArquillianExtension.class)
 class ShipmentLifecycleIT {
 
@@ -67,8 +60,7 @@ class ShipmentLifecycleIT {
 
     @Test
     void findByTrackingNumber_unknownTrackingNumber_throwsApplicationExceptionNotEjbException() {
-        // Because LogisticsSystemException is @ApplicationException(rollback = false),
-        // the container must propagate it unchanged rather than wrapping it in an EJBException.
+
         assertThrows(LogisticsSystemException.class,
                 () -> shipmentService.findByTrackingNumber("DOES-NOT-EXIST"));
     }
@@ -82,7 +74,6 @@ class ShipmentLifecycleIT {
         assertThrows(SupplyChainRollbackException.class,
                 () -> orderProcessor.processOrder(shipment, badRecord));
 
-        // Nothing should have been persisted - the BMT transaction must have rolled back atomically.
         Long count = em.createQuery(
                         "SELECT COUNT(s) FROM Shipment s WHERE s.trackingNumber = :tn", Long.class)
                 .setParameter("tn", "GT-IT-0002")

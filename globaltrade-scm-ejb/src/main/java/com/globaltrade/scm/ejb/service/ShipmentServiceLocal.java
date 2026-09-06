@@ -8,17 +8,6 @@ import jakarta.ejb.Local;
 
 import java.util.List;
 
-/**
- * Local business interface for {@link ShipmentServiceBean}, intended for
- * same-JVM callers - primarily the JAX-RS resources in the web tier once
- * both modules are packaged together in the EAR.
- * <p>
- * A local interface is chosen here (rather than remote) as the primary
- * contract because the overwhelming majority of calls originate from the
- * co-located web module: local invocation avoids RMI marshalling and
- * pass-by-value copy overhead, which matters for the assignment's
- * time-critical shipment alert requirement.
- */
 @Local
 public interface ShipmentServiceLocal {
 

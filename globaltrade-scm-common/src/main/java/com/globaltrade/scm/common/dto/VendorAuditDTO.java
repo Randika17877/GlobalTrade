@@ -3,12 +3,6 @@ package com.globaltrade.scm.common.dto;
 import java.io.Serializable;
 import java.time.LocalDateTime;
 
-/**
- * Snapshot of an audit trail entry produced by
- * {@code LogisticsAuditInterceptor}. Used to surface compliance-relevant
- * activity (who touched what business method, and when) to customs
- * officials and system administrators via the REST API.
- */
 public class VendorAuditDTO implements Serializable {
 
     private static final long serialVersionUID = 1L;

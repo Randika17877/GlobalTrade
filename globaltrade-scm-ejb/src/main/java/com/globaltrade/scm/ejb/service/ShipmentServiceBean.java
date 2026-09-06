@@ -22,29 +22,6 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
 
-/**
- * Core shipment management service. Uses <b>container-managed
- * transactions (CMT)</b> throughout, with the transaction attribute
- * selected per method based on the nature of the operation:
- * <ul>
- *   <li>{@code REQUIRED} (the CMT default) for state-changing operations
- *       that must participate in a caller's transaction if one exists,
- *       or start a new one otherwise - appropriate for
- *       {@code createShipment}, {@code dispatchShipment} and
- *       {@code updateStatus}, since these are the operations whose ACID
- *       properties the business requirements explicitly call out.</li>
- *   <li>{@code SUPPORTS} for pure read queries - a shipment lookup does
- *       not itself need transactional guarantees, and forcing a new
- *       transaction for every read would add needless overhead under
- *       the assignment's 99.9% uptime / high-throughput requirement.</li>
- * </ul>
- * The class is annotated with {@link LogisticsAuditInterceptor} at the
- * class level, so every business method is timed and audit-logged;
- * {@link VendorValidationInterceptor} is layered on top at the
- * <em>method</em> level for {@code dispatchShipment} only, since that is
- * the one operation here that takes a {@code Vendor} and commits the
- * organisation to using it.
- */
 @Stateless
 @Interceptors(LogisticsAuditInterceptor.class)
 public class ShipmentServiceBean implements ShipmentServiceLocal, ShipmentServiceRemote {
@@ -60,7 +37,7 @@ public class ShipmentServiceBean implements ShipmentServiceLocal, ShipmentServic
         Shipment shipment = new Shipment(trackingNumber, originCountry, destinationCountry,
                 managedVendor, estimatedDelivery);
         em.persist(shipment);
-        em.flush(); // surface any constraint violation (e.g. duplicate tracking number) within this method
+        em.flush();
         return toDto(shipment);
     }
 

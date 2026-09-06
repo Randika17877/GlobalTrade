@@ -10,13 +10,6 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
-/**
- * Unit-tests {@link VendorValidationInterceptor} in isolation using a
- * mocked {@link InvocationContext}, i.e. <b>without</b> a live EJB
- * container - appropriate for testing an interceptor's business logic,
- * as opposed to container-managed concerns (transaction propagation,
- * timer persistence) which are covered by the Arquillian tests instead.
- */
 class VendorValidationInterceptorTest {
 
     private VendorValidationInterceptor interceptor;

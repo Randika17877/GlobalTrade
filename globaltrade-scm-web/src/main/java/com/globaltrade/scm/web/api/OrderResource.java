@@ -15,11 +15,6 @@ import jakarta.ws.rs.core.Response;
 import java.time.LocalDateTime;
 import java.util.Map;
 
-/**
- * REST endpoint for transactional order processing utilizing <b>Bean-Managed Transactions (BMT)</b>
- * via {@link OrderProcessorLocal}. Allows creating shipments and international customs declarations
- * as an atomic unit of work with fine-grained transaction controls.
- */
 @Path("/orders")
 @Produces(MediaType.APPLICATION_JSON)
 @Consumes(MediaType.APPLICATION_JSON)

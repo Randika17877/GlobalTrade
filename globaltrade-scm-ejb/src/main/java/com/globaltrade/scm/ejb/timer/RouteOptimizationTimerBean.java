@@ -39,18 +39,15 @@ public class RouteOptimizationTimerBean {
         for (Shipment s : activeShipments) {
             double baseScore = 100.0;
 
-            // Penalty for delayed status
             if (s.getStatus() == ShipmentStatus.DELAYED) {
                 baseScore -= 30.0;
             }
 
-            // Penalty for approaching delivery deadline
             if (s.getEstimatedDelivery() != null && LocalDateTime.now().isAfter(s.getEstimatedDelivery())) {
                 long hoursOverdue = Duration.between(s.getEstimatedDelivery(), LocalDateTime.now()).toHours();
                 baseScore -= Math.min(40.0, hoursOverdue * 2.0);
             }
 
-            // Penalty if customs record is uncleared or missing
             if (s.getCustomsRecord() != null && !s.getCustomsRecord().isCleared()) {
                 baseScore -= 20.0;
             }
@@ -59,11 +56,11 @@ public class RouteOptimizationTimerBean {
 
             if (baseScore < 60.0) {
                 s.setNeedsReroute(true);
-                s.setRoutePriority(1); // Escalated priority
+                s.setRoutePriority(1);
                 LOGGER.warning(String.format("Shipment '%s' route score dropped to %.1f! Flagged for re-routing.", s.getTrackingNumber(), baseScore));
             } else {
                 s.setNeedsReroute(false);
-                s.setRoutePriority(3); // Normal priority
+                s.setRoutePriority(3);
             }
 
             em.merge(s);

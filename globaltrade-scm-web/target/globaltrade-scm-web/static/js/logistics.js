@@ -1,6 +1,4 @@
-/**
- * GlobalTrade SCM - Client-Side Interactive Script & Theme Engine
- */
+
 document.addEventListener('DOMContentLoaded', () => {
     console.log('GlobalTrade SCM Enterprise Interface Initialized.');
 
@@ -13,9 +11,6 @@ document.addEventListener('DOMContentLoaded', () => {
     initSettingsView();
 });
 
-/**
- * Initializes Theme Switcher (Dark Mode / Light Slate Mode matching screenshots).
- */
 function initThemeEngine() {
     const savedTheme = localStorage.getItem('gt_theme') || 'dark';
     document.documentElement.setAttribute('data-theme', savedTheme);
@@ -43,9 +38,6 @@ function updateThemeButtonText(btn, theme) {
     }
 }
 
-/**
- * Mobile sidebar drawer toggle.
- */
 function initSidebarToggle() {
     const toggleBtn = document.getElementById('sidebarToggleBtn');
     const sidebar = document.querySelector('.sidebar');
@@ -57,9 +49,6 @@ function initSidebarToggle() {
     }
 }
 
-/**
- * Refresh button listener for instant manual data fetch.
- */
 function initRefreshButton() {
     const refreshBtn = document.getElementById('btnRefreshMetrics');
     if (refreshBtn) {
@@ -78,9 +67,6 @@ function initRefreshButton() {
     }
 }
 
-/**
- * Polls REST API metrics endpoint periodically to update dashboard numbers dynamically.
- */
 function fetchLiveMetrics() {
     const inTransitEl = document.getElementById('metric-in-transit');
     const delayedEl = document.getElementById('metric-delayed');
@@ -100,7 +86,6 @@ function fetchLiveMetrics() {
             if (exceptionEl && data.exceptionCount !== undefined) exceptionEl.textContent = data.exceptionCount;
             if (overdueEl && data.overdueCount !== undefined) overdueEl.textContent = data.overdueCount;
 
-            // Derive totals if elements exist
             if (totalShipmentsEl && data.inTransitCount !== undefined) {
                 totalShipmentsEl.textContent = (data.inTransitCount + (data.delayedCount || 0) + 6);
             }
@@ -129,9 +114,6 @@ function initLiveMetricsPolling() {
     setupPolling(autoRefresh);
 }
 
-/**
- * Demo login role buttons picker in login.jsp.
- */
 function initDemoLoginSelector() {
     const demoBtns = document.querySelectorAll('.demo-role-btn');
     const userField = document.getElementById('username');
@@ -184,9 +166,6 @@ function initDemoLoginSelector() {
     }
 }
 
-/**
- * Table Search / Filter.
- */
 function initTableSearch() {
     const searchInput = document.getElementById('tableSearchInput');
     const table = document.getElementById('dataTable');

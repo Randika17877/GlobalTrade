@@ -22,9 +22,6 @@ import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-/**
- * Main dashboard controller for logistics inventory management, operational metrics, and vendor performance monitoring.
- */
 @WebServlet(name = "InventoryManagementServlet", urlPatterns = {"/inventory-management", "/dashboard", "/vendor-performance"})
 public class InventoryManagementServlet extends HttpServlet {
 
@@ -59,7 +56,6 @@ public class InventoryManagementServlet extends HttpServlet {
             return;
         }
 
-        // Default handling for /dashboard and /inventory-management
         handleDashboard(request, response);
     }
 
@@ -94,7 +90,7 @@ public class InventoryManagementServlet extends HttpServlet {
                 com.globaltrade.scm.ejb.entity.Shipment shipment = new com.globaltrade.scm.ejb.entity.Shipment(
                         trackingNumber, originCountry, destinationCountry, vendor, LocalDateTime.now().plusDays(7)
                 );
-                
+
                 com.globaltrade.scm.ejb.entity.CustomsRecord customsRecord = null;
                 if (declarationNumber != null && !declarationNumber.isBlank()) {
                     customsRecord = new com.globaltrade.scm.ejb.entity.CustomsRecord(
@@ -115,15 +111,49 @@ public class InventoryManagementServlet extends HttpServlet {
                 String email = request.getParameter("email");
                 String password = request.getParameter("password");
                 String confirmPassword = request.getParameter("confirmPassword");
-                
+
                 if (password != null && !password.trim().isEmpty()) {
                     if (!password.equals(confirmPassword)) {
                         throw new IllegalArgumentException("Passwords do not match.");
                     }
                 }
-                
+
                 inventoryService.updateUserProfile(username, email, password);
                 request.setAttribute("successMessage", "User profile and SCM settings updated successfully.");
+            } else if ("addVendor".equalsIgnoreCase(action)) {
+                String vendorName = request.getParameter("vendorName");
+                String contactEmail = request.getParameter("contactEmail");
+                String country = request.getParameter("country");
+                inventoryService.createVendor(vendorName, contactEmail, country);
+                request.setAttribute("successMessage", "Vendor '" + vendorName + "' added successfully to database table.");
+            } else if ("addWarehouse".equalsIgnoreCase(action)) {
+                String locationCode = request.getParameter("locationCode");
+                String locationName = request.getParameter("locationName");
+                String country = request.getParameter("country");
+                inventoryService.createWarehouse(locationCode, locationName, country);
+                request.setAttribute("successMessage", "Warehouse '" + locationCode + "' added successfully to database table.");
+            } else if ("addInventoryItem".equalsIgnoreCase(action)) {
+                String skuCode = request.getParameter("skuCode");
+                String productName = request.getParameter("productName");
+                String locationCode = request.getParameter("locationCode");
+                int availableQty = Integer.parseInt(request.getParameter("availableQty"));
+                int reorderThreshold = Integer.parseInt(request.getParameter("reorderThreshold"));
+                inventoryService.createInventoryItem(skuCode, productName, locationCode, availableQty, reorderThreshold);
+                request.setAttribute("successMessage", "Inventory Item SKU '" + skuCode + "' added successfully to database table.");
+            } else if ("addRetryRecord".equalsIgnoreCase(action)) {
+                String trackingNumber = request.getParameter("trackingNumber");
+                String carrierCode = request.getParameter("carrierCode");
+                String originCountry = request.getParameter("originCountry");
+                String destinationCountry = request.getParameter("destinationCountry");
+                String lastError = request.getParameter("lastError");
+                carrierGateway.createManualRetryRecord(trackingNumber, carrierCode, originCountry, destinationCountry, lastError);
+                request.setAttribute("successMessage", "Carrier Dispatch Retry Record for '" + trackingNumber + "' added successfully to database table.");
+            } else if ("addReplenishmentOrder".equalsIgnoreCase(action)) {
+                String skuCode = request.getParameter("skuCode");
+                String locationCode = request.getParameter("locationCode");
+                int quantity = Integer.parseInt(request.getParameter("quantity"));
+                inventoryService.createReplenishmentOrder(skuCode, locationCode, quantity);
+                request.setAttribute("successMessage", "Replenishment Purchase Order for SKU '" + skuCode + "' added successfully to database table.");
             }
         } catch (com.globaltrade.scm.common.exception.SupplyChainRollbackException ex) {
             request.setAttribute("errorMessage", "BMT Rollback: " + ex.getMessage());
@@ -186,6 +216,13 @@ public class InventoryManagementServlet extends HttpServlet {
 
     private void handleVendorPerformance(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+
+        String view = request.getParameter("view");
+        if (view != null && !view.trim().isEmpty()) {
+            request.setAttribute("activeView", view.trim());
+        } else {
+            request.setAttribute("activeView", "vendors");
+        }
 
         String vendorCheck = request.getParameter("vendorName");
 

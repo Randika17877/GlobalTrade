@@ -16,14 +16,6 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Logistics REST API for shipment tracking. Declarative security
- * ({@code @RolesAllowed}) is applied per-method here at the web-tier
- * boundary; the EJB's own {@code VendorValidationInterceptor} still runs
- * underneath regardless of which HTTP role called in, so authorization
- * is enforced at two independent layers (web + business tier) as the
- * assignment's "multi-layered security architecture" calls for.
- */
 @Path("/shipments")
 @Produces(MediaType.APPLICATION_JSON)
 @Consumes(MediaType.APPLICATION_JSON)
@@ -79,8 +71,7 @@ public class ShipmentResource {
             ShipmentDTO dispatched = shipmentService.dispatchShipment(trackingNumber, vendor);
             return Response.ok(dispatched).build();
         } catch (LogisticsSystemException ex) {
-            // Business-rule rejection (e.g. inactive/low-performing vendor from
-            // VendorValidationInterceptor) - a client error, not a server fault.
+
             return Response.status(Response.Status.CONFLICT)
                     .entity(Map.of("errorCode", ex.getErrorCode(), "message", ex.getMessage()))
                     .build();

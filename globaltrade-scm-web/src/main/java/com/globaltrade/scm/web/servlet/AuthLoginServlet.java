@@ -15,9 +15,6 @@ import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-/**
- * Controller handling user authentication, session initiation, and secure logout.
- */
 @WebServlet(name = "AuthLoginServlet", urlPatterns = {"/login", "/logout"})
 public class AuthLoginServlet extends HttpServlet {
 
@@ -46,7 +43,6 @@ public class AuthLoginServlet extends HttpServlet {
             return;
         }
 
-        // Standard GET /login request
         request.getRequestDispatcher("/login.jsp").forward(request, response);
     }
 
@@ -66,7 +62,6 @@ public class AuthLoginServlet extends HttpServlet {
 
         username = username.trim();
 
-        // Validate credentials strictly using LoginService
         boolean isValidUser = false;
         if (loginService != null) {
             isValidUser = loginService.validate(username, password);
@@ -79,7 +74,6 @@ public class AuthLoginServlet extends HttpServlet {
             return;
         }
 
-        // Retrieve mapped user role if available from LoginService
         if (loginService != null) {
             Set<String> roles = loginService.getRoles(username);
             if (roles != null && !roles.isEmpty()) {
@@ -91,7 +85,6 @@ public class AuthLoginServlet extends HttpServlet {
             role = "LOGISTICS_COORDINATOR";
         }
 
-        // Attempt container login if supported
         try {
             if (request.getUserPrincipal() == null) {
                 try {
@@ -123,7 +116,7 @@ public class AuthLoginServlet extends HttpServlet {
         if (refreshTokenStr != null) {
             session.setAttribute("refreshToken", refreshTokenStr);
         }
-        session.setAttribute("vendorName", username); // Default vendor scoping mapping for vendor representatives
+        session.setAttribute("vendorName", username);
         session.setAttribute("loginTime", LocalDateTime.now());
 
         jakarta.servlet.http.Cookie tokenCookie = new jakarta.servlet.http.Cookie("jwt_token", jwtToken);
@@ -135,7 +128,7 @@ public class AuthLoginServlet extends HttpServlet {
             jakarta.servlet.http.Cookie refreshCookie = new jakarta.servlet.http.Cookie("refresh_token", refreshTokenStr);
             refreshCookie.setPath(request.getContextPath());
             refreshCookie.setHttpOnly(true);
-            refreshCookie.setMaxAge(7 * 24 * 60 * 60); // 7 days
+            refreshCookie.setMaxAge(7 * 24 * 60 * 60);
             response.addCookie(refreshCookie);
         }
 

@@ -3,9 +3,6 @@ package com.globaltrade.scm.common.dto;
 import java.io.Serializable;
 import java.time.LocalDateTime;
 
-/**
- * DTO representing international trade customs declaration status and audit details.
- */
 public class CustomsDTO implements Serializable {
 
     private static final long serialVersionUID = 1L;

@@ -31,6 +31,10 @@ public class RefreshToken implements Serializable {
     @Column(nullable = false, length = 150)
     private String username;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id", nullable = true)
+    private User user;
+
     @Column(name = "expiry_at", nullable = false)
     private Instant expiryAt;
 
@@ -43,6 +47,13 @@ public class RefreshToken implements Serializable {
     public RefreshToken(String token, String username, Instant expiryAt) {
         this.token = token;
         this.username = username;
+        this.expiryAt = expiryAt;
+    }
+
+    public RefreshToken(String token, User user, Instant expiryAt) {
+        this.token = token;
+        this.user = user;
+        this.username = (user != null) ? user.getUsername() : null;
         this.expiryAt = expiryAt;
     }
 
@@ -70,6 +81,17 @@ public class RefreshToken implements Serializable {
         this.username = username;
     }
 
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
+        if (user != null) {
+            this.username = user.getUsername();
+        }
+    }
+
     public Instant getExpiryAt() {
         return expiryAt;
     }
@@ -86,3 +108,4 @@ public class RefreshToken implements Serializable {
         this.createdAt = createdAt;
     }
 }
+

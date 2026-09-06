@@ -11,10 +11,6 @@ import java.security.Principal;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-/**
- * Intercepts incoming web requests to enforce authentication, log request metrics,
- * and ensure session security across protected web views and servlets.
- */
 @WebFilter(urlPatterns = {
         "/dashboard",
         "/shipment-tracking",
@@ -54,7 +50,6 @@ public class AuthenticationFilter implements Filter {
             return;
         }
 
-        // Set request timing attribute for performance audit logging
         httpRequest.setAttribute("startTime", startTime);
 
         try {

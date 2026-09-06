@@ -5,12 +5,6 @@ import jakarta.persistence.*;
 import java.io.Serializable;
 import java.time.LocalDateTime;
 
-/**
- * Customs declaration data for a shipment crossing an international
- * border. Deliberately modelled as its own entity (rather than columns
- * on {@link Shipment}) since it carries stricter audit-trail and
- * retention obligations under international trade compliance rules.
- */
 @Entity
 @Table(name = "customs_record")
 @NamedQueries({

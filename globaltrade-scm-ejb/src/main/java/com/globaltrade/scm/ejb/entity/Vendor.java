@@ -7,13 +7,6 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * A supplier / carrier participating in the GlobalTrade supply chain.
- * {@code performanceScore} is recalculated periodically by
- * {@code InventoryReplenishTimerBean} and read by
- * {@code VendorValidationInterceptor} to gate access to sensitive
- * operations.
- */
 @Entity
 @Table(name = "vendor", indexes = {
         @Index(name = "idx_vendor_country", columnList = "country")
@@ -41,7 +34,6 @@ public class Vendor implements Serializable {
     @Column(length = 80)
     private String country;
 
-    /** Rolling performance score in [0, 100], maintained by the timer service. */
     @Column(name = "performance_score")
     private double performanceScore = 100.0;
 
@@ -51,7 +43,6 @@ public class Vendor implements Serializable {
     @Column(name = "last_evaluated")
     private LocalDateTime lastEvaluated;
 
-    /** Optimistic lock - protects concurrent performance-score updates from the timer service. */
     @Version
     @Column(name = "version_no")
     private long versionNo;

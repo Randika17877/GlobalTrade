@@ -5,25 +5,6 @@ import jakarta.persistence.*;
 import java.io.Serializable;
 import java.time.LocalDateTime;
 
-/**
- * A stock-keeping unit (SKU) held in a specific warehouse location.
- * <p>
- * <b>Stock integrity fields:</b>
- * <ul>
- *   <li>{@code availableQty} – units uncommitted to any pending shipment.</li>
- *   <li>{@code reservedQty} – units committed via
- *       {@code InventoryServiceBean.reserveStockForShipment} but not yet
- *       physically dispatched.</li>
- *   <li>{@code reorderThreshold} – the quantity below which
- *       {@code InventoryReplenishTimerBean} will flag the item as
- *       requiring replenishment.</li>
- * </ul>
- * The invariant {@code availableQty >= 0} and
- * {@code reservedQty <= (availableQty + reservedQty)} is enforced by
- * {@code InventoryServiceBean.reserveStockForShipment} before the JPA flush,
- * and by the {@code @ApplicationException(rollback=true)} annotation on
- * {@code InsufficientStockException} at the container level.
- */
 @Entity
 @Table(name = "inventory_item", indexes = {
         @Index(name = "idx_inventory_sku", columnList = "sku_code"),
@@ -55,18 +36,12 @@ public class InventoryItem implements Serializable {
     @JoinColumn(name = "warehouse_id", nullable = false)
     private Warehouse warehouse;
 
-    /** Units available for new reservations. */
     @Column(name = "available_qty", nullable = false)
     private int availableQty;
 
-    /**
-     * Units already committed to pending shipments but not yet dispatched.
-     * Managed by {@code reserveStockForShipment} and released upon delivery.
-     */
     @Column(name = "reserved_qty", nullable = false)
     private int reservedQty = 0;
 
-    /** Minimum available quantity before a replenishment alert is raised. */
     @Column(name = "reorder_threshold", nullable = false)
     private int reorderThreshold;
 
@@ -76,7 +51,6 @@ public class InventoryItem implements Serializable {
     @Column(name = "last_updated")
     private LocalDateTime lastUpdated;
 
-    /** Optimistic lock to prevent concurrent reservation races under high load. */
     @Version
     @Column(name = "version_no")
     private long versionNo;
@@ -92,8 +66,6 @@ public class InventoryItem implements Serializable {
         this.reorderThreshold = reorderThreshold;
         this.lastUpdated = LocalDateTime.now();
     }
-
-    // ── Getters & Setters ────────────────────────────────────────────────────
 
     public Long getId() { return id; }
     public String getSkuCode() { return skuCode; }
@@ -118,7 +90,6 @@ public class InventoryItem implements Serializable {
     public LocalDateTime getLastUpdated() { return lastUpdated; }
     public long getVersionNo() { return versionNo; }
 
-    /** Convenience check used by the timer reorder evaluation. */
     public boolean isBelowReorderThreshold() {
         return availableQty <= reorderThreshold;
     }

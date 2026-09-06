@@ -13,14 +13,6 @@ import jakarta.ws.rs.core.Response;
 
 import java.util.Map;
 
-/**
- * Vendor-portal facing endpoint. Demonstrates the <b>programmatic</b>
- * authorization path: {@code @RolesAllowed} alone cannot express "a
- * vendor representative may only view their own vendor's audit data",
- * so this resource delegates to
- * {@link LogisticsSecurityManagerLocal#requireVendorOwnership(String)}
- * for that data-dependent check.
- */
 @Path("/vendors")
 @Produces(MediaType.APPLICATION_JSON)
 public class VendorResource {

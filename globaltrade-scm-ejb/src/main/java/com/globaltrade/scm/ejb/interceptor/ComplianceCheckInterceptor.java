@@ -37,7 +37,6 @@ public class ComplianceCheckInterceptor {
             throw new LogisticsSystemException("INVALID_ROUTE", "Shipment origin and destination countries must be specified.");
         }
 
-        // International trade check
         if (!shipment.getOriginCountry().equalsIgnoreCase(shipment.getDestinationCountry())) {
             CustomsRecord customs = shipment.getCustomsRecord();
             if (customs == null) {

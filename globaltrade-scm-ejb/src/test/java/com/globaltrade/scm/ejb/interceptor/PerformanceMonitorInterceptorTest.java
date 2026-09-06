@@ -38,7 +38,7 @@ class PerformanceMonitorInterceptorTest {
     @Test
     void tracksSlowInvocationsWhenExecutionExceedsThreshold() throws Exception {
         when(context.proceed()).thenAnswer(invocation -> {
-            Thread.sleep(220); // Exceeds SLOW_CALL_THRESHOLD_MS (200ms)
+            Thread.sleep(220);
             return "SLOW_RESULT";
         });
 

@@ -41,7 +41,6 @@ public class JWTAuthMechanism implements HttpAuthenticationMechanism {
             }
         }
 
-        // Fallback: Check if active session user exists
         HttpSession session = request.getSession(false);
         if (session != null && session.getAttribute("user") != null) {
             String username = (String) session.getAttribute("user");
@@ -58,13 +57,12 @@ public class JWTAuthMechanism implements HttpAuthenticationMechanism {
     }
 
     private String extractToken(HttpServletRequest request) {
-        // 1. Authorization: Bearer <token> header
+
         String authHeader = request.getHeader("Authorization");
         if (authHeader != null && authHeader.startsWith("Bearer ")) {
             return authHeader.substring(7).trim();
         }
 
-        // 2. Cookie jwt_token
         if (request.getCookies() != null) {
             for (Cookie cookie : request.getCookies()) {
                 if ("jwt_token".equals(cookie.getName())) {
@@ -73,7 +71,6 @@ public class JWTAuthMechanism implements HttpAuthenticationMechanism {
             }
         }
 
-        // 3. Session attribute jwtToken
         HttpSession session = request.getSession(false);
         if (session != null && session.getAttribute("jwtToken") != null) {
             return (String) session.getAttribute("jwtToken");

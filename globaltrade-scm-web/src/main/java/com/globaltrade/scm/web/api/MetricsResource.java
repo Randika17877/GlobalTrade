@@ -14,14 +14,6 @@ import java.time.LocalDateTime;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/**
- * Lightweight operational endpoint exposing counts that matter for the
- * assignment's performance-monitoring and reliability-assessment
- * requirements (in-transit volume, overdue/exception counts). Intended
- * to be polled by an external monitoring tool rather than to replace a
- * full metrics system such as Micrometer/Prometheus, which is out of
- * scope for this coursework prototype.
- */
 @Path("/metrics")
 @Produces(MediaType.APPLICATION_JSON)
 public class MetricsResource {

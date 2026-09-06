@@ -20,9 +20,6 @@ import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-/**
- * Controller for shipment lifecycle tracking, status management, dispatching, and creation.
- */
 @WebServlet(name = "ShipmentTrackingServlet", urlPatterns = {"/shipment-tracking", "/shipment-details"})
 public class ShipmentTrackingServlet extends HttpServlet {
 
@@ -38,6 +35,13 @@ public class ShipmentTrackingServlet extends HttpServlet {
         String trackingNumber = request.getParameter("trackingNumber");
         String statusParam = request.getParameter("status");
         String filter = request.getParameter("filter");
+        String view = request.getParameter("view");
+
+        if (view != null && !view.trim().isEmpty()) {
+            request.setAttribute("activeView", view.trim());
+        } else {
+            request.setAttribute("activeView", "shipments");
+        }
 
         try {
             if (trackingNumber != null && !trackingNumber.trim().isEmpty()) {

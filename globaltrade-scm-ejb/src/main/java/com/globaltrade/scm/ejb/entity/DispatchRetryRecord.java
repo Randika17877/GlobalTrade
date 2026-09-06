@@ -5,19 +5,6 @@ import jakarta.persistence.*;
 import java.io.Serializable;
 import java.time.LocalDateTime;
 
-/**
- * Queued record for a carrier dispatch request that failed due to a
- * transient carrier service outage ({@code CarrierServiceUnavailableException}).
- * <p>
- * <b>Retry mechanism design:</b> Rather than blocking the caller thread
- * in a spin-retry loop (which would exhaust EJB thread pool resources
- * during a prolonged carrier outage), the system persists the failed
- * request as a {@code DispatchRetryRecord} and returns a partial-success
- * response to the caller. A separate timer callback in
- * {@code CarrierGatewayBean} scans this table on an interval and re-submits
- * outstanding records, providing jitter-aware exponential back-off via
- * the {@code attemptCount} field.
- */
 @Entity
 @Table(name = "dispatch_retry_record", indexes = {
         @Index(name = "idx_retry_status", columnList = "retry_status"),
@@ -51,7 +38,6 @@ public class DispatchRetryRecord implements Serializable {
     @Column(name = "destination_country", length = 80)
     private String destinationCountry;
 
-    /** Current retry state: PENDING, SUCCEEDED, FAILED_PERMANENTLY. */
     @Column(name = "retry_status", nullable = false, length = 30)
     private String retryStatus = "PENDING";
 
@@ -84,11 +70,9 @@ public class DispatchRetryRecord implements Serializable {
         this.destinationCountry = destinationCountry;
         this.lastError = initialError;
         this.createdAt = LocalDateTime.now();
-        // First retry after 2 minutes
+
         this.nextRetryAt = LocalDateTime.now().plusMinutes(2);
     }
-
-    // ── Getters ──────────────────────────────────────────────────────────────
 
     public Long getId() { return id; }
     public String getTrackingNumber() { return trackingNumber; }
@@ -103,12 +87,10 @@ public class DispatchRetryRecord implements Serializable {
     public LocalDateTime getCreatedAt() { return createdAt; }
     public LocalDateTime getResolvedAt() { return resolvedAt; }
 
-    // ── Mutators used by the retry loop ───────────────────────────────────────
-
     public void incrementAttempt(String errorMessage) {
         this.attemptCount++;
         this.lastError = errorMessage;
-        // Exponential back-off: 2^attempt minutes, capped at 60 min
+
         long backoffMinutes = Math.min((long) Math.pow(2, attemptCount), 60L);
         this.nextRetryAt = LocalDateTime.now().plusMinutes(backoffMinutes);
         if (this.attemptCount >= this.maxAttempts) {

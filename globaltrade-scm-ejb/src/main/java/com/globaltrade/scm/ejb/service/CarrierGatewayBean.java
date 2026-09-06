@@ -133,6 +133,14 @@ public class CarrierGatewayBean {
                 .getResultList();
     }
 
+    @TransactionAttribute(TransactionAttributeType.REQUIRED)
+    public DispatchRetryRecord createManualRetryRecord(String trackingNumber, String carrierCode, String originCountry, String destinationCountry, String lastError) {
+        DispatchRetryRecord retryRecord = new DispatchRetryRecord(trackingNumber, carrierCode, originCountry, destinationCountry, lastError);
+        em.persist(retryRecord);
+        em.flush();
+        return retryRecord;
+    }
+
     private void simulateCarrierApiCall(String carrierCode) throws CarrierServiceUnavailableException, WeatherDisruptionException {
         Random rng = new Random();
         int simulatedLatencyMs = 50 + rng.nextInt(350);

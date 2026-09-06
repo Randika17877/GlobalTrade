@@ -20,7 +20,6 @@
 
         <jsp:include page="sidebar.jsp" />
 
-        <!-- Main Workspace Area -->
         <div class="main-wrapper">
             <header class="top-header">
                 <div class="header-title-group">

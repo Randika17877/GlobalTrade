@@ -48,7 +48,7 @@ class RouteOptimizationTimerTest {
     void flagsRerouteForDelayedAndUnclearedShipment() {
         Shipment shipment = new Shipment("GT-SCORE-2", "SG", "US", vendor, LocalDateTime.now().minusDays(1));
         CustomsRecord customs = new CustomsRecord(shipment, "CR-2", "HS-1234", LocalDateTime.now().plusDays(2));
-        customs.setCleared(false); // Not cleared (-20)
+        customs.setCleared(false);
         shipment.setCustomsRecord(customs);
 
         double score = 100.0;

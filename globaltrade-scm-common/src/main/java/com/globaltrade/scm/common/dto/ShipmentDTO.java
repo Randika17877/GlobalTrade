@@ -5,12 +5,6 @@ import com.globaltrade.scm.common.enums.ShipmentStatus;
 import java.io.Serializable;
 import java.time.LocalDateTime;
 
-/**
- * Transfer object exposed across the EJB remote boundary and serialized
- * over JAX-RS to the web/vendor portal tier. Kept deliberately free of
- * any JPA annotations so the web tier never needs a persistence unit on
- * its classpath.
- */
 public class ShipmentDTO implements Serializable {
 
     private static final long serialVersionUID = 1L;

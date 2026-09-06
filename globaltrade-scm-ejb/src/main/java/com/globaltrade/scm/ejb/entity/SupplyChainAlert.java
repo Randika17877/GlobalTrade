@@ -24,10 +24,10 @@ public class SupplyChainAlert implements Serializable {
     private Long id;
 
     @Column(name = "alert_type", nullable = false, length = 40)
-    private String alertType; // DELAY, LOW_STOCK, VENDOR_PERFORMANCE, CUSTOMS
+    private String alertType;
 
     @Column(nullable = false, length = 20)
-    private String severity; // INFO, WARNING, CRITICAL
+    private String severity;
 
     @Column(nullable = false, length = 500)
     private String message;

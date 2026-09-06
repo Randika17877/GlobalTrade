@@ -6,13 +6,6 @@ import jakarta.persistence.*;
 import java.io.Serializable;
 import java.time.LocalDateTime;
 
-/**
- * Core aggregate of the supply chain domain. A shipment moves through the
- * {@link ShipmentStatus} lifecycle driven by
- * {@code ShipmentTrackingTimerBean}, is linked to the {@link Vendor}
- * fulfilling it, and carries an optional {@link CustomsRecord} once it
- * crosses a border.
- */
 @Entity
 @Table(name = "shipment", indexes = {
         @Index(name = "idx_shipment_tracking", columnList = "trackingNumber", unique = true),
@@ -73,8 +66,6 @@ public class Shipment implements Serializable {
     @Column(name = "needs_reroute")
     private boolean needsReroute = false;
 
-    /** Optimistic lock - guards against lost updates when the timer service and a
-     *  REST client update status concurrently. */
     @Version
     @Column(name = "version_no")
     private long versionNo;

@@ -1,11 +1,5 @@
 package com.globaltrade.scm.common.enums;
 
-/**
- * Lifecycle states of a shipment as it moves through the GlobalTrade
- * logistics network. Used by {@code ShipmentTrackingTimerBean} to drive
- * automated status transitions and by the audit interceptor to log
- * state changes for customs compliance.
- */
 public enum ShipmentStatus {
 
     CREATED,

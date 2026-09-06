@@ -24,7 +24,7 @@ public class ReplenishmentOrder implements Serializable {
     private int requestedQty;
 
     @Column(nullable = false, length = 30)
-    private String status; // PENDING, COMPLETED, FAILED
+    private String status;
 
     @Column(name = "created_at", nullable = false)
     private LocalDateTime createdAt = LocalDateTime.now();

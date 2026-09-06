@@ -5,12 +5,18 @@
     String currentRole = session.getAttribute("role") != null ? (String) session.getAttribute("role") : "SYSTEM_ADMIN";
     String displayName = currentUser.equalsIgnoreCase("admin1") || currentUser.equalsIgnoreCase("admin") ? "Ravi Perera" : currentUser;
 %>
+<%
+    String activeViewAttr = request.getAttribute("activeView") != null ? (String) request.getAttribute("activeView") : request.getParameter("view");
+    if (activeViewAttr == null) activeViewAttr = "vendors";
+    boolean isAuditView = "audit".equalsIgnoreCase(activeViewAttr);
+    boolean isCarrierView = "carriers".equalsIgnoreCase(activeViewAttr);
+%>
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vendors & Audit — GlobalTrade Logistics Corp</title>
+    <title><%= isAuditView ? "Security Audit Log" : (isCarrierView ? "Carrier Gateway" : "Vendor Performance") %> — GlobalTrade Logistics Corp</title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/static/css/main.css">
 </head>
 <body>
@@ -19,12 +25,11 @@
 
         <jsp:include page="sidebar.jsp" />
 
-        <!-- Main Workspace Area -->
         <div class="main-wrapper">
             <header class="top-header">
                 <div class="header-title-group">
-                    <h1>Vendor Audit & Performance</h1>
-                    <p class="header-subtitle">Automated evaluation matrix and data-dependent ownership security verification.</p>
+                    <h1><%= isAuditView ? "System Audit Log & Ownership Controls" : (isCarrierView ? "Carrier Gateway & Performance" : "Vendor Audit & Performance") %></h1>
+                    <p class="header-subtitle"><%= isAuditView ? "Programmatic security inspection and identity-based access control audit log." : (isCarrierView ? "Carrier route reliability matrix and dispatch performance tracking." : "Automated evaluation matrix and data-dependent ownership security verification.") %></p>
                 </div>
                 <div class="header-actions">
                     <button id="themeToggleBtn" class="btn btn-outline btn-sm">☀️ Light Mode</button>
@@ -42,7 +47,10 @@
                         Demonstrates vendor identity authorization. <code>VENDOR_REPRESENTATIVE</code> users can only inspect audit records bound to their vendor account.
                     </p>
 
-                    <form action="${pageContext.request.contextPath}/vendor-performance" method="get" class="form-grid">
+                    <form action="${pageContext.request.contextPath}/vendor-performance<%= activeViewAttr != null ? "?view=" + activeViewAttr : "" %>" method="get" class="form-grid">
+                        <% if (activeViewAttr != null) { %>
+                            <input type="hidden" name="view" value="<%= activeViewAttr %>">
+                        <% } %>
                         <div class="form-group">
                             <label class="form-label">Vendor Identity to Audit</label>
                             <input type="text" name="vendorName" class="form-control" placeholder="e.g. Acme_Freight or Global_Logistics" required value="<%= request.getParameter("vendorName") != null ? request.getParameter("vendorName") : "" %>">

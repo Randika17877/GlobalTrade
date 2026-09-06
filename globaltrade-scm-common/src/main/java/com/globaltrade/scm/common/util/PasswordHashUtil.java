@@ -25,7 +25,7 @@ public class PasswordHashUtil {
 
     public static boolean verifyPassword(String rawPassword, String storedPasswordOrHash) {
         if (rawPassword == null || storedPasswordOrHash == null) return false;
-        // Direct comparison for legacy unhashed passwords or hash comparison
+
         if (rawPassword.equals(storedPasswordOrHash)) return true;
         return hashPassword(rawPassword).equalsIgnoreCase(storedPasswordOrHash);
     }

@@ -15,9 +15,6 @@ import java.io.IOException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-/**
- * Controller for international trade customs declarations lookup and status clearance.
- */
 @WebServlet(name = "CustomsClearanceServlet", urlPatterns = {"/customs-clearance"})
 public class CustomsClearanceServlet extends HttpServlet {
 
@@ -31,6 +28,12 @@ public class CustomsClearanceServlet extends HttpServlet {
             throws ServletException, IOException {
 
         String declarationNumber = request.getParameter("declarationNumber");
+        String view = request.getParameter("view");
+        if (view != null && !view.trim().isEmpty()) {
+            request.setAttribute("activeView", view.trim());
+        } else {
+            request.setAttribute("activeView", "customs");
+        }
 
         if (declarationNumber != null && !declarationNumber.trim().isEmpty()) {
             try {

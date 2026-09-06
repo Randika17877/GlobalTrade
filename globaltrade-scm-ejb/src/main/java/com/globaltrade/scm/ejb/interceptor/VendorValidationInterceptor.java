@@ -8,26 +8,6 @@ import jakarta.interceptor.InvocationContext;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-/**
- * Method-level interceptor that enforces a business/regulatory
- * pre-condition before a business method is allowed to run: the
- * {@link Vendor} argument of the intercepted method must be
- * {@code active} and hold a minimum performance score.
- * <p>
- * This is deliberately bound at the <b>method level</b> (applied only to
- * {@code ShipmentServiceBean#dispatchShipment} and
- * {@code TransactionalOrderProcessorBean#processOrder}) rather than the
- * class level, because most methods on those beans (e.g. read-only
- * lookups) do not need vendor validation and paying its cost there would
- * be wasted work - an example of the method-level vs. class-level
- * interceptor trade-off called for in the assignment brief.
- * <p>
- * Throws the checked {@link LogisticsSystemException} (an
- * {@code @ApplicationException(rollback = false)}), so a failed
- * validation is treated as an expected business-rule rejection rather
- * than a system failure: the caller receives a clear, typed reason and
- * any surrounding audit-log transaction is still allowed to commit.
- */
 public class VendorValidationInterceptor {
 
     private static final Logger LOGGER = Logger.getLogger(VendorValidationInterceptor.class.getName());
@@ -38,8 +18,7 @@ public class VendorValidationInterceptor {
         Vendor vendor = findVendorArgument(context.getParameters());
 
         if (vendor == null) {
-            // No Vendor parameter on this particular overload - nothing to validate,
-            // let the call proceed rather than failing closed on an unrelated method.
+
             return context.proceed();
         }
 

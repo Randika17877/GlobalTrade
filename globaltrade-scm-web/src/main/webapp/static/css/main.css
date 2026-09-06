@@ -1,8 +1,8 @@
-/* GlobalTrade SCM Modernization Design System - Enterprise Sidebar & Multi-Theme Layout */
+
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
 
 :root {
-  /* Default Dark Mode (Matching Reference Screenshot 2) */
+
   --bg-app: #0d111d;
   --bg-sidebar: #13192b;
   --bg-sidebar-hover: #1c253d;
@@ -41,7 +41,6 @@
   --transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Light Slate Theme Option (Matching Reference Screenshot 1) */
 [data-theme="light"] {
   --bg-app: #f4f6fa;
   --bg-sidebar: #0f172a;
@@ -71,6 +70,25 @@
   padding: 0;
 }
 
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-sidebar);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-blue);
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.15) var(--bg-sidebar);
+}
+
 body {
   font-family: var(--font-main);
   background-color: var(--bg-app);
@@ -79,13 +97,11 @@ body {
   min-height: 100vh;
 }
 
-/* Layout Wrapper */
 .app-wrapper {
   display: flex;
   min-height: 100vh;
 }
 
-/* Sidebar Navigation */
 .sidebar {
   width: var(--sidebar-width);
   background: var(--bg-sidebar);
@@ -197,7 +213,6 @@ body {
   text-align: center;
 }
 
-/* Sidebar Footer / User Profile */
 .sidebar-footer {
   padding: 1rem 1.25rem;
   border-top: 1px solid rgba(255, 255, 255, 0.05);
@@ -262,7 +277,6 @@ body {
   color: var(--accent-rose);
 }
 
-/* Main Content Area */
 .main-wrapper {
   margin-left: var(--sidebar-width);
   flex: 1;
@@ -271,7 +285,6 @@ body {
   min-width: 0;
 }
 
-/* Top Header Bar */
 .top-header {
   background: var(--bg-surface);
   border-bottom: 1px solid var(--border-color);
@@ -305,13 +318,11 @@ body {
   gap: 0.75rem;
 }
 
-/* Content Container */
 .content-area {
   padding: 2rem;
   flex: 1;
 }
 
-/* Metric Cards Grid */
 .metrics-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -371,7 +382,6 @@ body {
   margin-top: 0.4rem;
 }
 
-/* Grid Layout for Tables & Widgets */
 .dashboard-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -385,7 +395,6 @@ body {
   }
 }
 
-/* Card Component */
 .card {
   background: var(--bg-card);
   border: 1px solid var(--border-color);
@@ -411,7 +420,6 @@ body {
   color: var(--text-heading);
 }
 
-/* Tables */
 .table-responsive {
   width: 100%;
   overflow-x: auto;
@@ -446,7 +454,6 @@ body {
   background: rgba(255, 255, 255, 0.02);
 }
 
-/* Status Pills & Badges */
 .badge {
   display: inline-flex;
   align-items: center;
@@ -467,7 +474,6 @@ body {
 .badge-EXCEPTION { background: rgba(139, 92, 246, 0.15); color: #a78bfa; border: 1px solid rgba(167, 139, 250, 0.3); }
 .badge-DELIVERED { background: rgba(16, 185, 129, 0.25); color: #10b981; border: 1px solid #10b981; }
 
-/* Forms & Controls */
 .form-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -503,7 +509,6 @@ body {
   box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
 }
 
-/* Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -557,7 +562,6 @@ body {
   font-size: 0.8rem;
 }
 
-/* Alert Banners */
 .alert {
   padding: 0.9rem 1.1rem;
   border-radius: 8px;
@@ -580,7 +584,6 @@ body {
   color: #fb7185;
 }
 
-/* Timeline component */
 .timeline {
   display: flex;
   justify-content: space-between;
@@ -634,7 +637,6 @@ body {
   color: var(--text-secondary);
 }
 
-/* Login Page Styling */
 .login-container {
   max-width: 440px;
   margin: 4rem auto;
@@ -648,7 +650,6 @@ body {
   box-shadow: var(--shadow-lg);
 }
 
-/* Responsive adjustments */
 @media (max-width: 992px) {
   .sidebar {
     transform: translateX(-100%);

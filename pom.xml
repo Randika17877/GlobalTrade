@@ -63,7 +63,7 @@
                 <artifactId>java-jwt</artifactId>
                 <version>4.6.0</version>
             </dependency>
-            <!-- Testing Dependencies -->
+
             <dependency>
                 <groupId>org.junit.jupiter</groupId>
                 <artifactId>junit-jupiter</artifactId>

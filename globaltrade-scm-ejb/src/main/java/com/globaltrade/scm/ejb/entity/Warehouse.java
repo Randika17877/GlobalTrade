@@ -5,14 +5,6 @@ import jakarta.persistence.*;
 import java.io.Serializable;
 import java.time.LocalDateTime;
 
-/**
- * Physical warehouse location holding inventory items.
- * <p>
- * {@code InventoryItem} instances reference a {@code Warehouse} via a
- * many-to-one relationship, supporting multi-warehouse stock queries
- * (e.g. "which warehouse has sufficient stock of SKU X to fulfil
- * shipment Y?").
- */
 @Entity
 @Table(name = "warehouse", indexes = {
         @Index(name = "idx_warehouse_location_code", columnList = "location_code")

@@ -25,10 +25,8 @@
 
         <jsp:include page="sidebar.jsp" />
 
-        <!-- Main Workspace Area -->
         <div class="main-wrapper">
-            
-            <!-- Top Header Bar -->
+
             <header class="top-header">
                 <div class="header-title-group">
                     <h1>Dashboard</h1>
@@ -40,7 +38,6 @@
                 </div>
             </header>
 
-            <!-- Main Content Area -->
             <main class="content-area">
 
                 <% Map<String, Integer> metrics = (Map<String, Integer>) request.getAttribute("metrics");
@@ -50,7 +47,6 @@
                    int overdue = metrics != null && metrics.get("overdueCount") != null ? metrics.get("overdueCount") : 2;
                 %>
 
-                <!-- Metric Stat Cards Grid (Matching Reference Screenshot Layout) -->
                 <div class="metrics-grid">
                     <div class="metric-card">
                         <div class="metric-header">
@@ -115,12 +111,10 @@
                     </div>
                 <% } %>
 
-                <!-- Dual Table Grid Layout (Matching Screenshot 2) -->
                        <% if ("overview".equalsIgnoreCase(activeView)) { %>
-                    <!-- Dual Table Grid Layout (Matching Screenshot 2) -->
+
                     <div class="dashboard-grid">
-                        
-                        <!-- Recent Shipments Table -->
+
                         <div class="card">
                             <div class="card-header">
                                 <h2 class="card-title">Recent Shipments</h2>
@@ -176,7 +170,6 @@
                             </div>
                         </div>
 
-                        <!-- Compliance Overview Table -->
                         <div class="card">
                             <div class="card-header">
                                 <h2 class="card-title">Compliance Overview</h2>
@@ -223,7 +216,6 @@
 
                     </div>
 
-                    <!-- Quick Shipment Initiation Panel -->
                     <div class="card">
                         <div class="card-header">
                             <h2 class="card-title">Quick Dispatch & Shipment Creation</h2>
@@ -254,7 +246,7 @@
                         </form>
                     </div>
                 <% } else if ("inventory".equalsIgnoreCase(activeView)) { %>
-                    <!-- Inventory Management View -->
+
                     <div class="card">
                         <div class="card-header">
                             <h2 class="card-title">Warehouse Inventory Stock Levels</h2>
@@ -275,7 +267,7 @@
                                 <tbody>
                                     <% List<InventoryItem> invList = (List<InventoryItem>) request.getAttribute("inventoryList");
                                        if (invList != null && !invList.isEmpty()) {
-                                           for (InventoryItem item : invList) { 
+                                           for (InventoryItem item : invList) {
                                                boolean lowStock = item.getAvailableQty() <= item.getReorderThreshold();
                                     %>
                                            <tr>
@@ -304,7 +296,6 @@
                         </div>
                     </div>
 
-                    <!-- Restock Panel -->
                     <div class="card">
                         <div class="card-header">
                             <h2 class="card-title">Replenish Warehouse Stock</h2>
@@ -345,8 +336,97 @@
                         </form>
                     </div>
 
+                    <div class="card" style="margin-top: 1.5rem;">
+                        <div class="card-header">
+                            <h2 class="card-title">Create Replenishment Purchase Order (replenishment_order Table)</h2>
+                        </div>
+                        <form action="${pageContext.request.contextPath}/dashboard" method="post">
+                            <input type="hidden" name="action" value="addReplenishmentOrder">
+                            <input type="hidden" name="view" value="inventory">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label class="form-label">SKU Code</label>
+                                    <input type="text" name="skuCode" class="form-control" placeholder="SKU-ELEC-9923" required style="background: var(--bg-card); color: var(--text-normal);">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Warehouse (Location Code)</label>
+                                    <input type="text" name="locationCode" class="form-control" placeholder="WH-US-001" required style="background: var(--bg-card); color: var(--text-normal);">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Requested Quantity</label>
+                                    <input type="number" name="quantity" class="form-control" value="200" min="1" required style="background: var(--bg-card); color: var(--text-normal);">
+                                </div>
+                            </div>
+                            <div style="margin-top: 1.25rem; display: flex; justify-content: flex-end;">
+                                <button type="submit" class="btn btn-primary">Create Replenishment Order &rarr;</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="card" style="margin-top: 1.5rem;">
+                        <div class="card-header">
+                            <h2 class="card-title">Add Brand New Item to Inventory Table</h2>
+                        </div>
+                        <form action="${pageContext.request.contextPath}/dashboard" method="post">
+                            <input type="hidden" name="action" value="addInventoryItem">
+                            <input type="hidden" name="view" value="inventory">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label class="form-label">SKU Code</label>
+                                    <input type="text" name="skuCode" class="form-control" placeholder="SKU-NEW-1001" required style="background: var(--bg-card); color: var(--text-normal);">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Product Name</label>
+                                    <input type="text" name="productName" class="form-control" placeholder="Solar Inverter Unit" required style="background: var(--bg-card); color: var(--text-normal);">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Warehouse (Location Code)</label>
+                                    <input type="text" name="locationCode" class="form-control" placeholder="WH-US-001" required style="background: var(--bg-card); color: var(--text-normal);">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Available Qty</label>
+                                    <input type="number" name="availableQty" class="form-control" value="100" min="1" required style="background: var(--bg-card); color: var(--text-normal);">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Reorder Threshold</label>
+                                    <input type="number" name="reorderThreshold" class="form-control" value="15" min="1" required style="background: var(--bg-card); color: var(--text-normal);">
+                                </div>
+                            </div>
+                            <div style="margin-top: 1.25rem; display: flex; justify-content: flex-end;">
+                                <button type="submit" class="btn btn-primary">Add Item to Database Table &rarr;</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="card" style="margin-top: 1.5rem;">
+                        <div class="card-header">
+                            <h2 class="card-title">Add Brand New Vendor to Vendor Table</h2>
+                        </div>
+                        <form action="${pageContext.request.contextPath}/dashboard" method="post">
+                            <input type="hidden" name="action" value="addVendor">
+                            <input type="hidden" name="view" value="inventory">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label class="form-label">Vendor / Carrier Name</label>
+                                    <input type="text" name="vendorName" class="form-control" placeholder="DHL Express" required style="background: var(--bg-card); color: var(--text-normal);">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Contact Email</label>
+                                    <input type="email" name="contactEmail" class="form-control" placeholder="contact@dhl.com" required style="background: var(--bg-card); color: var(--text-normal);">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Country</label>
+                                    <input type="text" name="country" class="form-control" placeholder="GERMANY" required style="background: var(--bg-card); color: var(--text-normal);">
+                                </div>
+                            </div>
+                            <div style="margin-top: 1.25rem; display: flex; justify-content: flex-end;">
+                                <button type="submit" class="btn btn-primary">Add Vendor to Database Table &rarr;</button>
+                            </div>
+                        </form>
+                    </div>
+
                 <% } else if ("orders".equalsIgnoreCase(activeView)) { %>
-                    <!-- Orders View with BMT processOrder transaction demonstration -->
+
                     <div class="card">
                         <div class="card-header">
                             <h2 class="card-title">Atomic Order Processing &amp; Customs Bond Creation</h2>
@@ -393,7 +473,6 @@
                         </form>
                     </div>
 
-                    <!-- In-Transit Shipments list for reference -->
                     <div class="card">
                         <div class="card-header">
                             <h2 class="card-title">In-Transit Shipments</h2>
@@ -430,7 +509,7 @@
                     </div>
 
                 <% } else if ("alerts".equalsIgnoreCase(activeView)) { %>
-                    <!-- Low Stock Alerts & Carrier Retry Queue Alerts -->
+
                     <div class="card">
                         <div class="card-header">
                             <h2 class="card-title">Active Low Stock Alerts</h2>
@@ -515,8 +594,43 @@
                         </div>
                     </div>
 
+                    <div class="card" style="margin-top: 1.5rem;">
+                        <div class="card-header">
+                            <h2 class="card-title">Add Dispatch Retry Record to Table (dispatch_retry_record)</h2>
+                        </div>
+                        <form action="${pageContext.request.contextPath}/dashboard" method="post">
+                            <input type="hidden" name="action" value="addRetryRecord">
+                            <input type="hidden" name="view" value="alerts">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label class="form-label">Tracking Number</label>
+                                    <input type="text" name="trackingNumber" class="form-control" placeholder="RETRY-TRK-8801" required style="background: var(--bg-card); color: var(--text-normal);">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Carrier Code</label>
+                                    <input type="text" name="carrierCode" class="form-control" placeholder="FEDEX_EXPRESS" required style="background: var(--bg-card); color: var(--text-normal);">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Origin Country</label>
+                                    <input type="text" name="originCountry" class="form-control" placeholder="JAPAN" required style="background: var(--bg-card); color: var(--text-normal);">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Destination Country</label>
+                                    <input type="text" name="destinationCountry" class="form-control" placeholder="USA" required style="background: var(--bg-card); color: var(--text-normal);">
+                                </div>
+                                <div class="form-group" style="grid-column: 1 / -1;">
+                                    <label class="form-label">Last Error Message</label>
+                                    <input type="text" name="lastError" class="form-control" placeholder="503 Service Unavailable: Carrier Gateway Timeout" required style="background: var(--bg-card); color: var(--text-normal);">
+                                </div>
+                            </div>
+                            <div style="margin-top: 1.25rem; display: flex; justify-content: flex-end;">
+                                <button type="submit" class="btn btn-primary">Add Retry Record to Database Table &rarr;</button>
+                            </div>
+                        </form>
+                    </div>
+
                 <% } else if ("timers".equalsIgnoreCase(activeView)) { %>
-                    <!-- Timers & Sweeps View -->
+
                     <div class="card">
                         <div class="card-header">
                             <h2 class="card-title">EJB Timers Audit &amp; Controls</h2>
@@ -559,7 +673,6 @@
                         </div>
                     </div>
 
-                    <!-- Trigger Manual Evaluation card -->
                     <div class="card">
                         <div class="card-header">
                             <h2 class="card-title">Trigger Manual Auditing Evaluators</h2>
@@ -579,7 +692,7 @@
                    com.globaltrade.scm.ejb.entity.User userProfile = (com.globaltrade.scm.ejb.entity.User) request.getAttribute("userProfile");
                    String currentEmail = (userProfile != null && userProfile.getEmail() != null) ? userProfile.getEmail() : "admin@globaltrade.local";
                 %>
-                    <!-- User Profile & Security Settings View -->
+
                     <div class="card">
                         <div class="card-header">
                             <h2 class="card-title">User Account & Profile Settings</h2>
@@ -592,7 +705,7 @@
                             <form action="${pageContext.request.contextPath}/dashboard" method="post" class="form-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
                                 <input type="hidden" name="action" value="updateSettings">
                                 <input type="hidden" name="view" value="settings">
-                                
+
                                 <div class="form-group">
                                     <label class="form-label">Username</label>
                                     <input type="text" class="form-control" value="<%= currentUser %>" readonly disabled style="background: rgba(255,255,255,0.03); color: var(--text-muted); cursor: not-allowed; font-weight: 600;">
@@ -627,7 +740,6 @@
                         </div>
                     </div>
 
-                    <!-- Supply Chain Portal Preferences -->
                     <div class="card">
                         <div class="card-header">
                             <h2 class="card-title">Console & System Preferences</h2>

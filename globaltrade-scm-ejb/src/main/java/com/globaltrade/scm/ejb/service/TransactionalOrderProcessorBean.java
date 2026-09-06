@@ -19,26 +19,6 @@ import jakarta.transaction.UserTransaction;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-/**
- * Demonstrates <b>bean-managed transactions (BMT)</b> as the deliberate
- * counterpoint to the CMT approach used in {@link ShipmentServiceBean}.
- * <p>
- * BMT is chosen here - rather than the CMT default used elsewhere -
- * because order processing needs explicit, fine-grained control over
- * the transaction boundary: the shipment and its customs record must be
- * persisted as a single atomic unit, but a validation step (checking the
- * customs declaration number is well-formed) is deliberately performed
- * <b>before</b> the transaction is even started, so that a malformed
- * request never has to pay the cost of beginning/committing a
- * transaction it was always going to reject.
- * <p>
- * Trade-off analysis: BMT gives this precision, but pushes the
- * responsibility for correct begin/commit/rollback pairing (including on
- * every exception path) onto the developer - CMT's declarative
- * {@code @TransactionAttribute} is safer by default and is therefore
- * still preferred for {@code ShipmentServiceBean}, which has no similar
- * pre-transaction validation requirement.
- */
 @Stateless
 @TransactionManagement(TransactionManagementType.BEAN)
 @Interceptors(LogisticsAuditInterceptor.class)
@@ -54,7 +34,7 @@ public class TransactionalOrderProcessorBean implements OrderProcessorLocal {
 
     @Override
     public Long processOrder(Shipment shipment, CustomsRecord customsRecord) throws SupplyChainRollbackException {
-        // Pre-transaction validation - deliberately outside the transaction boundary (see class Javadoc).
+
         validateOrder(shipment, customsRecord);
 
         UserTransaction utx = sessionContext.getUserTransaction();
@@ -116,8 +96,7 @@ public class TransactionalOrderProcessorBean implements OrderProcessorLocal {
                 LOGGER.log(Level.WARNING, "Order processing transaction rolled back.");
             }
         } catch (Exception rollbackEx) {
-            // Rolling back is a best-effort recovery step; a failure here must not
-            // mask the original failure that triggered the rollback.
+
             LOGGER.log(Level.SEVERE, "Failed to roll back order-processing transaction cleanly.", rollbackEx);
         }
     }

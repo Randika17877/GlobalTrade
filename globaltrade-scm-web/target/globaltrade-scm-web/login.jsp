@@ -13,7 +13,6 @@
 
     <div style="min-height: 100vh; display: flex; flex-direction: column; background: var(--bg-app);">
 
-        <!-- Top bar for login page -->
         <header class="top-header" style="background: var(--bg-sidebar);">
             <div style="display: flex; align-items: center; gap: 0.75rem;">
                 <div class="sidebar-brand-icon">GT</div>

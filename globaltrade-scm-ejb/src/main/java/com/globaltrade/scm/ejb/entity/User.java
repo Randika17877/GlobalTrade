@@ -28,17 +28,23 @@ public class User implements Serializable {
     @Column(name = "created_at")
     private LocalDateTime createdAt = LocalDateTime.now();
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "user_type_id", nullable = false)
-    private UserType userType;
+    @Column(name = "user_type", nullable = false, length = 100)
+    private String userType = "LOGISTICS_COORDINATOR";
 
     public User() {}
 
-    public User(String username, String password, String email, UserType userType) {
+    public User(String username, String password, String email, String userType) {
         this.username = username;
         this.password = password;
         this.email = email;
-        this.userType = userType;
+        this.userType = (userType != null) ? userType : "LOGISTICS_COORDINATOR";
+    }
+
+    public User(String username, String password, String email, UserType userTypeObj) {
+        this.username = username;
+        this.password = password;
+        this.email = email;
+        this.userType = (userTypeObj != null) ? userTypeObj.getName() : "LOGISTICS_COORDINATOR";
     }
 
     public Long getId() { return id; }
@@ -53,6 +59,7 @@ public class User implements Serializable {
     public void setActive(boolean active) { this.active = active; }
     public LocalDateTime getCreatedAt() { return createdAt; }
     public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
-    public UserType getUserType() { return userType; }
-    public void setUserType(UserType userType) { this.userType = userType; }
+    public String getUserType() { return userType; }
+    public void setUserType(String userType) { this.userType = userType; }
 }
+
